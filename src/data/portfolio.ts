@@ -11,6 +11,11 @@ export type PortfolioLink = {
   label: string;
 };
 
+export type PortfolioShot = {
+  src: string;
+  label: string;
+};
+
 export type PortfolioItem = {
   id: string;
   title: string;
@@ -19,6 +24,7 @@ export type PortfolioItem = {
   stack: string[];
   href?: string;
   links?: PortfolioLink[];
+  shots?: PortfolioShot[];
   image?: string;
   video?: string;
   poster?: string;
@@ -41,24 +47,31 @@ export const portfolioItems: PortfolioItem[] = [
     title: "OSK AUDIO",
     category: "Продукты",
     description:
-      "Нативное macOS-приложение: саундборд поверх всех окон. Профили, хоткеи, запись, текст на кнопке. React, TypeScript, Tauri/Rust, Core Audio. Свой десктоп, не лендинг.",
-    stack: ["Desktop", "Tauri", "React", "macOS"]
+      "Нативное приложение под macOS, не сайт. Окно саундборда висит поверх всего, включая созвон: профили под разные разговоры, глобальные хоткеи, запись своего звука и текст прямо на кнопке. Нажал — фраза ушла в эфир. Собрал сам на React, TypeScript, Tauri/Rust и Core Audio и довёл до рабочего бинаря.",
+    stack: ["Desktop", "Tauri", "React", "macOS"],
+    shots: [{ src: asset("/works/osk-audio.jpg"), label: "Саундборд" }]
   },
   {
     id: "osk-leads",
     title: "OSK Leads",
     category: "Продукты",
     description:
-      "Десктоп на macOS: компании без сайта в 2ГИС, Яндекс Картах и Telegram. AI-скоринг, воронка, аудит сайтов, кампании. Рядом OSK Leads Click — жмёт «Отправить» в WhatsApp, Telegram и MAX. Python, десктопный UI, автоматизация через Accessibility.",
-    stack: ["Desktop", "Python", "2GIS", "Automation"]
+      "Десктоп на macOS, который сам ищет компании без сайта в 2ГИС, Яндекс Картах и Telegram, скорит их и держит воронку: статус, аудит сайта, кампания. Отдельная программа OSK Leads Click жмёт «Отправить» в WhatsApp, Telegram и MAX — ручной проклик заменён кодом. Python, свой интерфейс и автоматизация macOS через Accessibility.",
+    stack: ["Desktop", "Python", "2GIS", "Automation"],
+    shots: [{ src: asset("/works/osk-leads.jpg"), label: "Воронка" }]
   },
   {
     id: "osk-platform",
     title: "Platform · Genesis · Control",
     category: "Продукты",
     description:
-      "Конвейер студии, клиентам не продаётся. Platform — внутренняя ОС: лиды, скрипты, роли, КП. Genesis — фабрика сайтов: шаблон отрасли → пакет Старт/Бизнес → ZIP независимого сайта. Control — CMS на хосте клиента, сайт работает без фабрики.",
+      "Конвейер, на котором студия реально работает. Клиентам это не продаётся. Platform — внутренняя система: лиды, задачи, скрипты, роли и КП на одном экране, без таблиц в мессенджере. Genesis собирает сайт из шаблона отрасли в пакет Старт или Бизнес и отдаёт ZIP, который живёт сам. Control — CMS уже на хосте клиента, фабрика для работы сайта не нужна. От лида до запущенного сайта цепочку собрал сам.",
     stack: ["PHP", "Factory", "CMS", "VPS"],
+    shots: [
+      { src: asset("/works/osk-platform.jpg"), label: "Platform" },
+      { src: asset("/works/osk-platform-leads.jpg"), label: "Лиды" },
+      { src: asset("/works/osk-genesis.jpg"), label: "Genesis" }
+    ],
     links: [
       { href: "https://osk-studio.com/genesis/m/furn", label: "Макет мебели →" },
       { href: "https://osk-studio.com/genesis/m/dealer", label: "Макет дилера →" }

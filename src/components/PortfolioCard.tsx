@@ -11,7 +11,18 @@ type Props = {
 
 export default function PortfolioCard({ item, index, onOpen }: Props) {
   const subtitle = useMemo(() => item.stack.slice(0, 3).join(" · "), [item.stack]);
+  const shots = item.shots ?? [];
+  const hasShots = shots.length > 0;
+  const [shotIndex, setShotIndex] = useState(0);
+  const activeShot = shots[Math.min(shotIndex, Math.max(shots.length - 1, 0))];
+  const dragX = useRef<number | null>(null);
   const reverse = index % 2 === 1;
+  const showMedia = Boolean(item.video) || hasShots;
+
+  const stepShot = (delta: number) => {
+    if (shots.length < 2) return;
+    setShotIndex((current) => (current + delta + shots.length) % shots.length);
+  };
   const mediaRef = useRef<HTMLDivElement | null>(null);
   const previewVideoRef = useRef<HTMLVideoElement | null>(null);
   const [allowPreviewVideo, setAllowPreviewVideo] = useState(false);
@@ -56,7 +67,8 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
       <div
         className={cn(
           "glass-panel group w-full min-w-0 max-w-full rounded-[24px] p-3 transition duration-300 hover:-translate-y-1 hover:shadow-neon md:rounded-[32px] md:p-6",
-          "xl:grid xl:min-h-[34rem] xl:grid-cols-2 xl:items-stretch xl:gap-8"
+          item.video && "xl:grid xl:min-h-[34rem] xl:grid-cols-2 xl:items-stretch xl:gap-8",
+          hasShots && "xl:grid xl:grid-cols-2 xl:items-center xl:gap-8"
         )}
       >
         <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -64,6 +76,7 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
           <div className="absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-neonPink/10 blur-2xl" />
         </div>
 
+        {showMedia ? (
         <div
           ref={mediaRef}
           className={cn(
@@ -115,25 +128,76 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
                 </div>
               )}
             </button>
-          ) : (
-            <div className="glass-soft relative flex h-full w-full max-w-full overflow-hidden rounded-[28px] border border-white/10">
-              <div className="flex aspect-[16/10] h-full min-h-[13rem] w-full flex-col justify-between bg-[radial-gradient(circle_at_top,rgba(0,243,255,0.14),transparent_42%),linear-gradient(180deg,#101924_0%,#070b10_100%)] p-4 md:min-h-[18rem] md:p-6 xl:min-h-[31rem]">
-                <span className="glass-pill inline-flex w-fit items-center gap-2 rounded-full px-3 py-1.5 text-xs text-white/85 md:px-4 md:py-2 md:text-sm">
-                  <span className="h-2.5 w-2.5 rounded-full bg-neonPink shadow-[0_0_16px_rgba(255,0,229,0.75)]" />
-                  {item.category}
-                </span>
-                <div className="font-display text-2xl font-semibold text-white/92 md:text-5xl">
-                  {item.title}
+          ) : activeShot ? (
+            <div
+              className="glass-soft relative overflow-hidden rounded-[28px] border border-white/10 bg-black"
+              onPointerDown={(event) => {
+                dragX.current = event.clientX;
+              }}
+              onPointerUp={(event) => {
+                if (dragX.current === null) return;
+                const delta = event.clientX - dragX.current;
+                dragX.current = null;
+                if (delta > 48) stepShot(-1);
+                else if (delta < -48) stepShot(1);
+              }}
+              onPointerCancel={() => {
+                dragX.current = null;
+              }}
+            >
+              <img
+                key={activeShot.src}
+                src={activeShot.src}
+                alt={`${item.title}: ${activeShot.label}`}
+                className="max-h-[32rem] w-full object-contain"
+                loading="lazy"
+                draggable={false}
+              />
+              {shots.length > 1 ? (
+                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/80 to-transparent px-3 pb-3 pt-10">
+                  <button
+                    type="button"
+                    onClick={() => stepShot(-1)}
+                    className="glass-pill grid h-9 w-9 place-items-center rounded-full text-sm text-white/85"
+                    aria-label="Предыдущий скриншот"
+                  >
+                    ←
+                  </button>
+                  <div className="flex items-center gap-2">
+                    {shots.map((shot, shotIdx) => (
+                      <button
+                        key={shot.src}
+                        type="button"
+                        onClick={() => setShotIndex(shotIdx)}
+                        aria-label={shot.label}
+                        className={cn(
+                          "h-1.5 rounded-full transition",
+                          shotIdx === shotIndex ? "w-6 bg-neonCyan" : "w-1.5 bg-white/40"
+                        )}
+                      />
+                    ))}
+                    <span className="ml-1 text-[11px] text-white/70">{activeShot.label}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => stepShot(1)}
+                    className="glass-pill grid h-9 w-9 place-items-center rounded-full text-sm text-white/85"
+                    aria-label="Следующий скриншот"
+                  >
+                    →
+                  </button>
                 </div>
-              </div>
+              ) : null}
             </div>
-          )}
+          ) : null}
         </div>
+        ) : null}
 
         <div
           className={cn(
-            "relative flex min-w-0 h-full flex-col justify-between pt-4 xl:pt-0",
-            reverse ? "xl:order-1" : "xl:order-2"
+            "relative flex min-w-0 flex-col justify-between",
+            showMedia && "pt-4 xl:pt-0",
+            showMedia && (reverse ? "xl:order-1" : "xl:order-2")
           )}
         >
           <div className="flex items-start justify-between gap-3">
