@@ -229,6 +229,9 @@ export default function App() {
                   <li>Pet-проект: Telegram-сервис подписки с автопровижинингом</li>
                   <li>HR CRM: воронка кандидатов, аналитика, hh.ru API</li>
                   <li>Playwright, LLM-инструменты, AI в ежедневном delivery</li>
+                  <li>
+                    Нативные macOS-продукты и конвейер сайтов: Leads → Platform → Genesis → Control
+                  </li>
                 </ul>
               </div>
             </div>
@@ -306,9 +309,11 @@ export default function App() {
               4 года в продакшене. Основатель OSK Studio — веду клиентов, сметы, сроки
               и приёмку без посредников. Параллельно строю продукты: Telegram-сервис
               подписки, HR CRM на Django, автоматизацию на Playwright, LLM-инструменты.
-              Fullstack end-to-end: интерфейс, backend, PostgreSQL, платёжки, VPS, деплой
-              и поддержка. 100+ проектов за 4 года. Ищу удалёнку, где ценят ownership:
-              от задачи до результата в проде.
+              Кроме сайтов и ботов — нативные macOS-продукты и конвейер производства
+              сайтов: Leads → Platform → Genesis → Control. Fullstack end-to-end:
+              интерфейс, backend, PostgreSQL, платёжки, VPS, деплой и поддержка. 100+
+              проектов за 4 года. Ищу удалёнку, где ценят ownership: от задачи до
+              результата в проде.
             </div>
           </div>
         </Section>

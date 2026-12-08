@@ -6,6 +6,11 @@ export type PortfolioCategory =
   | "Админ‑панели"
   | "Telegram‑боты";
 
+export type PortfolioLink = {
+  href: string;
+  label: string;
+};
+
 export type PortfolioItem = {
   id: string;
   title: string;
@@ -13,6 +18,7 @@ export type PortfolioItem = {
   description: string;
   stack: string[];
   href?: string;
+  links?: PortfolioLink[];
   image?: string;
   video?: string;
   poster?: string;
@@ -30,6 +36,34 @@ export const portfolioCategories: PortfolioCategory[] = [
 ];
 
 export const portfolioItems: PortfolioItem[] = [
+  {
+    id: "osk-audio",
+    title: "OSK AUDIO",
+    category: "Продукты",
+    description:
+      "Нативное macOS-приложение: саундборд поверх всех окон. Профили, хоткеи, запись, текст на кнопке. React, TypeScript, Tauri/Rust, Core Audio. Свой десктоп, не лендинг.",
+    stack: ["Desktop", "Tauri", "React", "macOS"]
+  },
+  {
+    id: "osk-leads",
+    title: "OSK Leads",
+    category: "Продукты",
+    description:
+      "Десктоп на macOS: компании без сайта в 2ГИС, Яндекс Картах и Telegram. AI-скоринг, воронка, аудит сайтов, кампании. Рядом OSK Leads Click — жмёт «Отправить» в WhatsApp, Telegram и MAX. Python, десктопный UI, автоматизация через Accessibility.",
+    stack: ["Desktop", "Python", "2GIS", "Automation"]
+  },
+  {
+    id: "osk-platform",
+    title: "Platform · Genesis · Control",
+    category: "Продукты",
+    description:
+      "Конвейер студии, клиентам не продаётся. Platform — внутренняя ОС: лиды, скрипты, роли, КП. Genesis — фабрика сайтов: шаблон отрасли → пакет Старт/Бизнес → ZIP независимого сайта. Control — CMS на хосте клиента, сайт работает без фабрики.",
+    stack: ["PHP", "Factory", "CMS", "VPS"],
+    links: [
+      { href: "https://osk-studio.com/genesis/m/furn", label: "Макет мебели →" },
+      { href: "https://osk-studio.com/genesis/m/dealer", label: "Макет дилера →" }
+    ]
+  },
   {
     id: "subscription-service",
     title: "Telegram-сервис подписки",

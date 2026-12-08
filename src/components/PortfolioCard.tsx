@@ -194,6 +194,17 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
                   {item.href.includes("t.me") ? "Открыть бота →" : "Открыть сайт →"}
                 </a>
               ) : null}
+              {item.links?.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="glass-pill w-full rounded-3xl px-5 py-3 text-center text-sm text-neonCyan transition hover:bg-white/10 hover:text-white/92 sm:w-auto md:text-base"
+                >
+                  {link.label}
+                </a>
+              ))}
             </div>
           </div>
         </div>
