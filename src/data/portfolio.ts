@@ -42,39 +42,12 @@ export const portfolioCategories: PortfolioCategory[] = [
 ];
 
 export const portfolioItems: PortfolioItem[] = [
-  {
-    id: "osk-audio",
-    title: "OSK AUDIO",
-    category: "Продукты",
-    description:
-      "Нативное приложение под macOS, не сайт. Окно саундборда висит поверх всего, включая созвон: профили под разные разговоры, глобальные хоткеи, запись своего звука и текст прямо на кнопке. Нажал — фраза ушла в эфир. Собрал сам на React, TypeScript, Tauri/Rust и Core Audio и довёл до рабочего бинаря.",
-    stack: ["Desktop", "Tauri", "React", "macOS"],
-    shots: [{ src: asset("/works/osk-audio.jpg"), label: "Саундборд" }]
-  },
-  {
-    id: "osk-ai",
-    title: "OSK AI — Оскар",
-    category: "Продукты",
-    description:
-      "Собственное desktop-приложение для macOS с AI-ассистентом и агентным режимом. Поддерживает подключение локальных моделей через Ollama и облачных моделей через OpenRouter; режимы Ask, Agent, Plan и Auto; работу с проектами и файлами, терминалом, HTTP-запросами и локальными серверами. Агент умеет выполнять задачи по проекту, редактировать код и работать с браузером через Playwright. Есть голосовой интерфейс: распознавание речи и озвучивание ответов. Разработка продолжается: часть интеграций и сценариев ещё требует тестирования и доработки, поэтому это не законченный коммерческий продукт.",
-    stack: ["macOS", "Tauri", "React", "Rust", "Ollama", "OpenRouter", "Playwright"],
-    shots: [{ src: asset("/works/osk-ai-assistant.webp"), label: "Оскар — рабочее пространство" }]
-  },
-  {
-    id: "osk-leads",
-    title: "OSK Leads",
-    category: "Продукты",
-    description:
-      "Десктоп на macOS, который сам ищет компании без сайта в 2ГИС, Яндекс Картах и Telegram, скорит их и держит воронку: статус, аудит сайта, кампания. Отдельная программа OSK Leads Click жмёт «Отправить» в WhatsApp, Telegram и MAX — ручной проклик заменён кодом. Python, свой интерфейс и автоматизация macOS через Accessibility.",
-    stack: ["Desktop", "Python", "2GIS", "Automation"],
-    shots: [{ src: asset("/works/osk-leads.jpg"), label: "Воронка" }]
-  },
-  {
+{
     id: "osk-platform",
     title: "Platform · Genesis · Control",
     category: "Продукты",
     description:
-      "Конвейер, на котором студия реально работает. Клиентам это не продаётся. Platform — внутренняя система: лиды, задачи, скрипты, роли и КП на одном экране, без таблиц в мессенджере. Genesis собирает сайт из шаблона отрасли в пакет Старт или Бизнес и отдаёт ZIP, который живёт сам. Control — CMS уже на хосте клиента, фабрика для работы сайта не нужна. От лида до запущенного сайта цепочку собрал сам.",
+      "Внутренняя экосистема OSK Studio. Platform объединяет лиды, задачи, команду, скрипты и коммерческие предложения. Genesis превращает отраслевые шаблоны в готовые сайты и собирает проект для передачи клиенту. Control позволяет управлять контентом сайта уже на стороне клиента. Вместе эти инструменты связывают работу студии — от первого контакта до поддержки запущенного сайта.",
     stack: ["PHP", "Factory", "CMS", "VPS"],
     shots: [
       { src: asset("/works/osk-platform.jpg"), label: "Platform" },
@@ -86,139 +59,166 @@ export const portfolioItems: PortfolioItem[] = [
       { href: "https://osk-studio.com/genesis/m/dealer", label: "Макет дилера →" }
     ]
   },
-  {
-    id: "subscription-service",
-    title: "Telegram-сервис подписки",
+{
+    id: "osk-leads",
+    title: "OSK Leads",
     category: "Продукты",
     description:
-      "Pet-проект: бот с подпиской и автовыдачей доступа. Python/FastAPI, PostgreSQL, webhooks оплаты, провижининг на нескольких VPS, Docker, nginx, healthcheck.",
-    stack: ["Python", "FastAPI", "PostgreSQL", "Docker", "Telegram Bot API"],
-    href: "https://t.me/mogged_vpn_bot"
+      "Инструмент для поиска и обработки потенциальных клиентов. Собирает компании из 2ГИС, Яндекс Карт и Telegram, помогает находить бизнесы без сайта, оценивает лиды с помощью AI и ведёт их по этапам работы. Дополнительный модуль автоматизирует отправку подготовленных сообщений в поддерживаемых каналах. Проект используется в рабочих процессах OSK Studio.",
+    stack: ["Desktop", "Python", "2GIS", "Automation"],
+    shots: [{ src: asset("/works/osk-leads.jpg"), label: "Воронка" }]
   },
-  {
-    id: "osk-studio",
-    title: "OSK Studio",
+{
+    id: "osk-ai",
+    title: "OSK AI — Оскар",
     category: "Продукты",
     description:
-      "Основатель веб-студии: клиенты, сметы, сроки, приёмка. White-label React/Next для EU. Delivery под ключ — от брифа до поддержки.",
-    stack: ["React", "Next.js", "Delivery", "B2B"],
-    href: "https://osk-studio.com"
+      "Собственное приложение для macOS с AI-ассистентом Оскар. Подключает локальные модели через Ollama и облачные модели через OpenRouter. Есть режимы Ask, Agent, Plan и Auto, работа с проектами и файлами, терминалом, HTTP-запросами и локальными серверами. Агент может анализировать и изменять код, выполнять задачи в проекте и взаимодействовать с браузером через Playwright. Реализован голосовой интерфейс с распознаванием речи и озвучиванием ответов. Продукт уже запускается и выполняет рабочие задачи, но остаётся в активной разработке: отдельные интеграции, голосовые сценарии и установка требуют дополнительной проверки и полировки.",
+    stack: ["macOS", "Tauri", "React", "Rust", "Ollama", "OpenRouter", "Playwright"],
+    shots: [{ src: asset("/works/osk-ai-assistant.webp"), label: "Оскар — рабочее пространство" }]
   },
-  {
+{
     id: "hr-crm",
     title: "HR CRM / Recruiting",
     category: "Админ‑панели",
     description:
-      "Крупная админ-панель для набора на работу на Django: воронка кандидатов, статистика по фото, парсинг и интеграция API hh.ru, REST, PostgreSQL.",
+      "CRM для рекрутинга на Django. Помогает вести кандидатов по этапам, хранить информацию о подборе, просматривать статистику и работать с данными из hh.ru через API. Backend построен на Django и PostgreSQL.",
     stack: ["Python", "Django", "PostgreSQL", "hh.ru"]
   },
-  {
+{
     id: "llm-assistant",
     title: "LLM Real-time Assistant",
     category: "Продукты",
     description:
-      "Десктоп-приложение с контекстом экрана и звука ПК: локальный деплой, стриминг в LLM API, ответы в реальном времени.",
+      "Экспериментальный desktop-помощник с обработкой контекста экрана и звука и передачей данных в LLM API для ответов в реальном времени. Прототип направления AI-инструментов; отдельные сценарии требуют дальнейшей проверки.",
     stack: ["Python", "LLM API", "Desktop", "Real-time"]
   },
-  {
+{
     id: "tiktok-publisher",
     title: "TikTok Publisher",
     category: "Продукты",
     description:
-      "Автоматизация публикации в TikTok: Python + Playwright, загрузка видео, очередь, cookies и планировщик без ручной рутины.",
+      "Инструмент автоматизации публикаций: подготовка видео, очередь задач и управление загрузкой через браузерную автоматизацию на Python и Playwright. Проектный инструмент, не публичный сервис.",
     stack: ["Python", "Playwright", "Automation"]
   },
-  {
+{
+    id: "subscription-service",
+    title: "Telegram-сервис подписки",
+    category: "Продукты",
+    description:
+      "Telegram-бот с подписочной моделью: принимает оплату, управляет сроком доступа и автоматически выдаёт подключение. Backend на Python и FastAPI, PostgreSQL, webhooks, Docker и nginx.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Docker", "Telegram Bot API"],
+    href: "https://t.me/mogged_vpn_bot"
+  },
+{
+    id: "osk-studio",
+    title: "OSK Studio",
+    category: "Продукты",
+    description:
+      "Веб-студия, которую я основал и развиваю. Отвечаю за полный цикл проектов: переговоры, оценку, разработку, запуск и дальнейшую поддержку. В работе — сайты, веб-сервисы и автоматизация бизнес-процессов.",
+    stack: ["React", "Next.js", "Delivery", "B2B"],
+    href: "https://osk-studio.com"
+  },
+{
     id: "centr-shtor",
     title: "Центр штор",
     category: "Интернет‑магазины",
     description:
-      "Большой многостраничный интернет-магазин штор и текстиля с каталогом, карточками товара и полноценной структурой разделов.",
+      "Многостраничный интернет-магазин штор и текстиля с каталогом, карточками товаров и адаптивной структурой разделов.",
     stack: ["E-commerce", "Каталог", "Наш дизайн"],
     href: "https://pavlin-nsk.ru/",
     video: asset("/works/centr-shtor.mp4"),
     poster: asset("/works/posters/centr-shtor.mp4.png")
   },
-  {
+{
+    id: "elisheba",
+    title: "ELISHEBA",
+    category: "Интернет‑магазины",
+    description:
+      "Интернет-магазин с каталогом и карточками товаров, адаптированный для мобильных устройств.",
+    stack: ["E-commerce", "Каталог", "Mobile First"],
+    video: asset("/works/elisheba.mp4")
+  },
+{
+    id: "clothes-custom",
+    title: "Одежда на заказ",
+    category: "Интернет‑магазины",
+    description:
+      "Сайт заказа одежды с интерактивным конструктором принта для футболок.",
+    stack: ["Каталог", "Конструктор", "UI"],
+    video: asset("/works/clothes-custom.mp4"),
+    poster: asset("/works/posters/clothes-custom.mp4.png")
+  },
+{
     id: "kislorod",
     title: "KISLOROD",
     category: "Лендинги",
     description:
-      "Сайт блогера-миллионника Максима Анубиса с огромной аудиторией. Профиль Likee: 1.26 миллиона подписчиков.",
+      "Промо-сайт для медийного проекта. Адаптивная посадочная страница с акцентом на визуальную подачу и аудиторию автора.",
     stack: ["Landing", "Адаптив", "Наш дизайн"],
     href: "https://kislorodmedia.ru/",
     video: asset("/works/kislorod.mp4"),
     poster: asset("/works/posters/kislorod.mp4.png")
   },
-  {
+{
     id: "sib-lombard",
     title: "Сиб Ломбард",
     category: "Лендинги",
     description:
-      "Одностраничный сайт ломбарда с адаптивным дизайном и калькулятором расчёта залога.",
+      "Сайт ломбарда с адаптивной версткой и калькулятором предварительного расчёта залога.",
     stack: ["Landing", "Калькулятор", "Адаптив"],
     href: "https://sib-lombard.ru",
     video: asset("/works/sib-lombard.mp4"),
     poster: asset("/works/posters/sib-lombard.mp4.png")
   },
-  {
+{
     id: "billposter",
     title: "BillPoster",
     category: "Лендинги",
     description:
-      "Сайт сервиса по расклейке объявлений и размещению рекламы со сложным калькулятором тарифов на расклейку.",
+      "Сайт сервиса наружного размещения объявлений с калькулятором расчёта стоимости услуг.",
     stack: ["Landing", "Калькулятор", "UI"],
     href: "https://bill-poster.ru",
     video: asset("/works/billposter.mp4"),
     poster: asset("/works/posters/billposter.mp4.png")
   },
-  {
-    id: "elisheba",
-    title: "ELISHEBA",
-    category: "Интернет‑магазины",
-    description:
-      "Интернет-магазин ELISHEBA с акцентом на каталог, карточки товара и уверенную подачу на мобильных устройствах.",
-    stack: ["E-commerce", "Каталог", "Mobile First"],
-    video: asset("/works/elisheba.mp4")
-  },
-  {
-    id: "clothes-custom",
-    title: "Одежда на заказ",
-    category: "Интернет‑магазины",
-    description:
-      "Сайт для заказа одежды с онлайн-конструктором принта для футболок.",
-    stack: ["Каталог", "Конструктор", "UI"],
-    video: asset("/works/clothes-custom.mp4"),
-    poster: asset("/works/posters/clothes-custom.mp4.png")
-  },
-  {
+{
     id: "master-sborki",
     title: "Мастер Сборки",
     category: "Лендинги",
     description:
-      "Профессиональный сайт для компании по сборке мебели и оборудования.",
+      "Сайт компании по сборке мебели и оборудования с описанием услуг и формой обращения.",
     stack: ["Landing", "Услуги", "Быстрый запуск"],
     video: asset("/works/master-sborki.mp4"),
     poster: asset("/works/posters/master-sborki.mp4.png")
   },
-  {
+{
     id: "pobeda-cinema",
     title: "Кинотеатр",
     category: "Лендинги",
     description:
-      "Сайт для кинотеатра с расписанием сеансов и онлайн-бронированием билетов.",
+      "Сайт кинотеатра с расписанием сеансов и сценарием онлайн-бронирования билетов.",
     stack: ["Landing", "Расписание", "Бронирование"],
     video: asset("/works/pobeda kinoteatr.mp4"),
     poster: asset("/works/posters/pobeda kinoteatr.mp4.png")
   },
-  {
+{
     id: "portfolio-site",
     title: "Портфолио сайт",
     category: "Лендинги",
     description:
-      "Персональный портфолио сайт с современным дизайном и презентацией работ.",
+      "Персональный сайт-портфолио с презентацией работ и анимацией интерфейса.",
     stack: ["Portfolio", "Motion", "UI"],
     video: asset("/works/portfolio-site.mp4"),
     poster: asset("/works/posters/portfolio-site.mp4.png")
+  },
+{
+    id: "osk-audio",
+    title: "OSK AUDIO",
+    category: "Продукты",
+    description:
+      "Приложение для macOS, которое помогает вести разговоры и холодные звонки с помощью настраиваемых аудиоблоков. Можно создавать профили под разные сценарии, назначать фразы на кнопки и запускать их глобальными сочетаниями клавиш, не переключаясь между окнами. Есть управление воспроизведением и собственными звуковыми фрагментами. Проект развивается: набор сценариев и интеграций постепенно расширяется.",
+    stack: ["Desktop", "Tauri", "React", "macOS"],
+    shots: [{ src: asset("/works/osk-audio.jpg"), label: "Саундборд" }]
   }
-];
+]
