@@ -43,6 +43,24 @@ export const portfolioCategories: PortfolioCategory[] = [
 
 export const portfolioItems: PortfolioItem[] = [
 {
+    id: "osk-ai",
+    title: "OSK AI — Оскар",
+    category: "Продукты",
+    description:
+      "Собственное приложение для macOS с AI-ассистентом Оскар. Подключает локальные модели через Ollama и облачные модели через OpenRouter. Есть режимы Ask, Agent, Plan и Auto, работа с проектами и файлами, терминалом, HTTP-запросами и локальными серверами. Агент может анализировать и изменять код, выполнять задачи в проекте и взаимодействовать с браузером через Playwright. Реализован голосовой интерфейс с распознаванием речи и озвучиванием ответов. Продукт уже запускается и выполняет рабочие задачи, но остаётся в активной разработке: отдельные интеграции, голосовые сценарии и установка требуют дополнительной проверки и полировки.",
+    stack: ["macOS", "Tauri", "React", "Rust", "Ollama", "OpenRouter", "Playwright"],
+    shots: [{ src: asset("/works/osk-ai-assistant.webp"), label: "Оскар — рабочее пространство" }]
+  },
+{
+    id: "osk-studio",
+    title: "OSK Studio",
+    category: "Продукты",
+    description:
+      "Веб-студия, которую я основал и развиваю. Отвечаю за полный цикл проектов: переговоры, оценку, разработку, запуск и дальнейшую поддержку. В работе — сайты, веб-сервисы и автоматизация бизнес-процессов.",
+    stack: ["React", "Next.js", "Delivery", "B2B"],
+    href: "https://osk-studio.com"
+  },
+{
     id: "osk-platform",
     title: "Platform · Genesis · Control",
     category: "Продукты",
@@ -69,13 +87,13 @@ export const portfolioItems: PortfolioItem[] = [
     shots: [{ src: asset("/works/osk-leads.jpg"), label: "Воронка" }]
   },
 {
-    id: "osk-ai",
-    title: "OSK AI — Оскар",
+    id: "osk-audio",
+    title: "OSK AUDIO",
     category: "Продукты",
     description:
-      "Собственное приложение для macOS с AI-ассистентом Оскар. Подключает локальные модели через Ollama и облачные модели через OpenRouter. Есть режимы Ask, Agent, Plan и Auto, работа с проектами и файлами, терминалом, HTTP-запросами и локальными серверами. Агент может анализировать и изменять код, выполнять задачи в проекте и взаимодействовать с браузером через Playwright. Реализован голосовой интерфейс с распознаванием речи и озвучиванием ответов. Продукт уже запускается и выполняет рабочие задачи, но остаётся в активной разработке: отдельные интеграции, голосовые сценарии и установка требуют дополнительной проверки и полировки.",
-    stack: ["macOS", "Tauri", "React", "Rust", "Ollama", "OpenRouter", "Playwright"],
-    shots: [{ src: asset("/works/osk-ai-assistant.webp"), label: "Оскар — рабочее пространство" }]
+      "Приложение для macOS, которое помогает вести разговоры и холодные звонки с помощью настраиваемых аудиоблоков. Можно создавать профили под разные сценарии, назначать фразы на кнопки и запускать их глобальными сочетаниями клавиш, не переключаясь между окнами. Есть управление воспроизведением и собственными звуковыми фрагментами. Проект развивается: набор сценариев и интеграций постепенно расширяется.",
+    stack: ["Desktop", "Tauri", "React", "macOS"],
+    shots: [{ src: asset("/works/osk-audio.jpg"), label: "Саундборд" }]
   },
 {
     id: "hr-crm",
@@ -109,15 +127,6 @@ export const portfolioItems: PortfolioItem[] = [
       "Telegram-бот с подписочной моделью: принимает оплату, управляет сроком доступа и автоматически выдаёт подключение. Backend на Python и FastAPI, PostgreSQL, webhooks, Docker и nginx.",
     stack: ["Python", "FastAPI", "PostgreSQL", "Docker", "Telegram Bot API"],
     href: "https://t.me/mogged_vpn_bot"
-  },
-{
-    id: "osk-studio",
-    title: "OSK Studio",
-    category: "Продукты",
-    description:
-      "Веб-студия, которую я основал и развиваю. Отвечаю за полный цикл проектов: переговоры, оценку, разработку, запуск и дальнейшую поддержку. В работе — сайты, веб-сервисы и автоматизация бизнес-процессов.",
-    stack: ["React", "Next.js", "Delivery", "B2B"],
-    href: "https://osk-studio.com"
   },
 {
     id: "centr-shtor",
@@ -211,14 +220,5 @@ export const portfolioItems: PortfolioItem[] = [
     stack: ["Portfolio", "Motion", "UI"],
     video: asset("/works/portfolio-site.mp4"),
     poster: asset("/works/posters/portfolio-site.mp4.png")
-  },
-{
-    id: "osk-audio",
-    title: "OSK AUDIO",
-    category: "Продукты",
-    description:
-      "Приложение для macOS, которое помогает вести разговоры и холодные звонки с помощью настраиваемых аудиоблоков. Можно создавать профили под разные сценарии, назначать фразы на кнопки и запускать их глобальными сочетаниями клавиш, не переключаясь между окнами. Есть управление воспроизведением и собственными звуковыми фрагментами. Проект развивается: набор сценариев и интеграций постепенно расширяется.",
-    stack: ["Desktop", "Tauri", "React", "macOS"],
-    shots: [{ src: asset("/works/osk-audio.jpg"), label: "Саундборд" }]
   }
 ]
