@@ -87,7 +87,7 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
         className={cn(
           "glass-panel group w-full min-w-0 max-w-full rounded-[24px] p-3 transition duration-300 hover:-translate-y-1 hover:shadow-neon md:rounded-[32px] md:p-6",
           item.video && "xl:grid xl:min-h-[34rem] xl:grid-cols-2 xl:items-stretch xl:gap-8",
-          hasShots && "xl:grid xl:grid-cols-2 xl:items-center xl:gap-8"
+          hasShots && "xl:grid xl:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] xl:items-center xl:gap-8"
         )}
       >
         <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -149,7 +149,7 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
             </button>
           ) : activeShot ? (
             <div
-              className="glass-soft relative overflow-hidden rounded-[28px] border border-white/10 bg-black"
+              className="glass-soft relative min-w-0 overflow-hidden rounded-[28px] border border-white/10 bg-[#080b12]"
               onPointerDown={(event) => {
                 dragX.current = event.clientX;
               }}
@@ -164,12 +164,12 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
                 dragX.current = null;
               }}
             >
-              <button type="button" className="block w-full cursor-zoom-in" onClick={() => setZoomOpen(true)} aria-label="Увеличить скриншот">
+              <button type="button" className="flex w-full items-center justify-center cursor-zoom-in" onClick={() => setZoomOpen(true)} aria-label="Увеличить скриншот">
                 <img
                   key={activeShot.src}
                   src={activeShot.src}
                   alt={`${item.title}: ${activeShot.label}`}
-                  className="max-h-[32rem] w-full object-contain"
+                  className="block max-h-[34rem] w-full object-contain"
                   loading="lazy"
                   draggable={false}
                 />
@@ -222,7 +222,7 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
 
         <div
           className={cn(
-            "relative flex min-w-0 flex-col justify-between",
+            "relative flex min-w-0 max-w-full flex-col justify-between",
             showMedia && "pt-4 xl:pt-0",
             showMedia && (reverse ? "xl:order-1" : "xl:order-2")
           )}
@@ -244,7 +244,7 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
               </button>
             ) : null}
           </div>
-          <p className="mt-3 max-w-2xl break-words text-[15px] leading-relaxed text-white/74 md:mt-5 md:text-2xl">
+          <p className="mt-3 max-w-2xl break-words text-[15px] leading-relaxed text-white/74 md:mt-5 md:text-xl">
             {item.description}
           </p>
           {item.stack.includes("Наш дизайн") ? (
