@@ -44,6 +44,7 @@ export default function Section({ id, title, subtitle, children, variant }: Prop
           </div>
         </motion.div>
         <motion.div
+          className="min-w-0 w-full"
           style={{ willChange: "transform, opacity" }}
           initial={{ opacity: 0, y: 34, scale: 0.992 }}
           animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 34, scale: 0.992 }}
