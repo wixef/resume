@@ -52,6 +52,15 @@ export const portfolioItems: PortfolioItem[] = [
     shots: [{ src: asset("/works/osk-audio.jpg"), label: "Саундборд" }]
   },
   {
+    id: "osk-ai",
+    title: "OSK AI — Оскар",
+    category: "Продукты",
+    description:
+      "Собственное desktop-приложение для macOS с AI-ассистентом и агентным режимом. Поддерживает подключение локальных моделей через Ollama и облачных моделей через OpenRouter; режимы Ask, Agent, Plan и Auto; работу с проектами и файлами, терминалом, HTTP-запросами и локальными серверами. Агент умеет выполнять задачи по проекту, редактировать код и работать с браузером через Playwright. Есть голосовой интерфейс: распознавание речи и озвучивание ответов. Разработка продолжается: часть интеграций и сценариев ещё требует тестирования и доработки, поэтому это не законченный коммерческий продукт.",
+    stack: ["macOS", "Tauri", "React", "Rust", "Ollama", "OpenRouter", "Playwright"],
+    shots: [{ src: asset("/works/osk-ai-assistant.webp"), label: "Оскар — рабочее пространство" }]
+  },
+  {
     id: "osk-leads",
     title: "OSK Leads",
     category: "Продукты",

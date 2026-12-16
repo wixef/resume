@@ -14,6 +14,8 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
   const shots = item.shots ?? [];
   const hasShots = shots.length > 0;
   const [shotIndex, setShotIndex] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+  const [zoomOpen, setZoomOpen] = useState(false);
   const activeShot = shots[Math.min(shotIndex, Math.max(shots.length - 1, 0))];
   const dragX = useRef<number | null>(null);
   const reverse = index % 2 === 1;
@@ -23,6 +25,23 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
     if (shots.length < 2) return;
     setShotIndex((current) => (current + delta + shots.length) % shots.length);
   };
+  useEffect(() => {
+    if (!autoPlay || shots.length < 2) return;
+    const timer = window.setInterval(() => {
+      setShotIndex((current) => (current + 1) % shots.length);
+    }, 2000);
+    return () => window.clearInterval(timer);
+  }, [autoPlay, shots.length]);
+
+  useEffect(() => {
+    if (!zoomOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setZoomOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [zoomOpen]);
+
   const mediaRef = useRef<HTMLDivElement | null>(null);
   const previewVideoRef = useRef<HTMLVideoElement | null>(null);
   const [allowPreviewVideo, setAllowPreviewVideo] = useState(false);
@@ -145,19 +164,27 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
                 dragX.current = null;
               }}
             >
-              <img
-                key={activeShot.src}
-                src={activeShot.src}
-                alt={`${item.title}: ${activeShot.label}`}
-                className="max-h-[32rem] w-full object-contain"
-                loading="lazy"
-                draggable={false}
-              />
+              <button type="button" className="block w-full cursor-zoom-in" onClick={() => setZoomOpen(true)} aria-label="Увеличить скриншот">
+                <img
+                  key={activeShot.src}
+                  src={activeShot.src}
+                  alt={`${item.title}: ${activeShot.label}`}
+                  className="max-h-[32rem] w-full object-contain"
+                  loading="lazy"
+                  draggable={false}
+                />
+              </button>
+              {zoomOpen ? (
+                <div className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-black/90 p-4 backdrop-blur-xl" onClick={() => setZoomOpen(false)}>
+                  <button type="button" className="absolute right-5 top-5 rounded-full bg-white/10 px-4 py-2 text-white" onClick={() => setZoomOpen(false)}>Закрыть ✕</button>
+                  <img src={activeShot.src} alt={`${item.title}: ${activeShot.label}`} className="max-h-full max-w-full object-contain" onClick={(event) => event.stopPropagation()} />
+                </div>
+              ) : null}
               {shots.length > 1 ? (
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/80 to-transparent px-3 pb-3 pt-10">
                   <button
                     type="button"
-                    onClick={() => stepShot(-1)}
+                    onClick={() => { setAutoPlay(false); stepShot(-1); }}
                     className="glass-pill grid h-9 w-9 place-items-center rounded-full text-sm text-white/85"
                     aria-label="Предыдущий скриншот"
                   >
@@ -168,7 +195,7 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
                       <button
                         key={shot.src}
                         type="button"
-                        onClick={() => setShotIndex(shotIdx)}
+                        onClick={() => { setAutoPlay(false); setShotIndex(shotIdx); }}
                         aria-label={shot.label}
                         className={cn(
                           "h-1.5 rounded-full transition",
@@ -180,7 +207,7 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
                   </div>
                   <button
                     type="button"
-                    onClick={() => stepShot(1)}
+                    onClick={() => { setAutoPlay(false); stepShot(1); }}
                     className="glass-pill grid h-9 w-9 place-items-center rounded-full text-sm text-white/85"
                     aria-label="Следующий скриншот"
                   >
