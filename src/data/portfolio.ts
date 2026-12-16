@@ -1,5 +1,8 @@
 export type PortfolioCategory =
   | "Все"
+  | "AI & LLM"
+  | "AI & автоматизация"
+  | "Автоматизация"
   | "Продукты"
   | "Лендинги"
   | "Интернет‑магазины"
@@ -34,6 +37,9 @@ const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+
 
 export const portfolioCategories: PortfolioCategory[] = [
   "Все",
+  "AI & LLM",
+  "AI & автоматизация",
+  "Автоматизация",
   "Продукты",
   "Лендинги",
   "Интернет‑магазины",
@@ -45,28 +51,44 @@ export const portfolioItems: PortfolioItem[] = [
 {
     id: "osk-ai",
     title: "OSK AI — Оскар",
-    category: "Продукты",
+    category: "AI & LLM",
     description:
-      "Собственное приложение для macOS с AI-ассистентом Оскар. Подключает локальные модели через Ollama и облачные модели через OpenRouter. Есть режимы Ask, Agent, Plan и Auto, работа с проектами и файлами, терминалом, HTTP-запросами и локальными серверами. Агент может анализировать и изменять код, выполнять задачи в проекте и взаимодействовать с браузером через Playwright. Реализован голосовой интерфейс с распознаванием речи и озвучиванием ответов. Продукт уже запускается и выполняет рабочие задачи, но остаётся в активной разработке: отдельные интеграции, голосовые сценарии и установка требуют дополнительной проверки и полировки.",
-    stack: ["macOS", "Tauri", "React", "Rust", "Ollama", "OpenRouter", "Playwright"],
+      "Desktop AI-ассистент для macOS с поддержкой локальных моделей через Ollama и облачных моделей через OpenRouter. Объединяет режимы Ask, Agent, Plan и Auto; умеет работать с контекстом проекта и файлами, выполнять действия через терминал и HTTP, обращаться к локальным серверам и браузеру через Playwright. Есть голосовой ввод и озвучивание ответов. Продукт находится в активной разработке: отдельные интеграции и голосовые сценарии продолжают дорабатываться.",
+    stack: ["AI Assistant","Local & Cloud LLM","Agent Workflows","Voice Interface"],
     shots: [{ src: asset("/works/osk-ai-assistant.webp"), label: "Оскар — рабочее пространство" }]
   },
 {
-    id: "osk-studio",
-    title: "OSK Studio",
-    category: "Продукты",
+    id: "osk-leads",
+    title: "OSK Leads",
+    category: "AI & автоматизация",
     description:
-      "Веб-студия, которую я основал и развиваю. Отвечаю за полный цикл проектов: переговоры, оценку, разработку, запуск и дальнейшую поддержку. В работе — сайты, веб-сервисы и автоматизация бизнес-процессов.",
-    stack: ["React", "Next.js", "Delivery", "B2B"],
-    href: "https://osk-studio.com"
+      "Инструмент поиска и обработки потенциальных клиентов. Собирает компании из 2ГИС, Яндекс Карт и Telegram, помогает находить бизнесы без сайта, оценивает лиды с помощью AI и ведёт их по этапам работы. Дополнительный модуль автоматизирует отправку подготовленных сообщений в поддерживаемых каналах. Используется в рабочих процессах OSK Studio.",
+    stack: ["AI Lead Scoring","Lead Generation","Workflow Automation","Data Collection"],
+    shots: [{ src: asset("/works/osk-leads.jpg"), label: "Воронка" }]
+  },
+{
+    id: "llm-assistant",
+    title: "LLM Real-time Assistant",
+    category: "AI & LLM",
+    description:
+      "Экспериментальный desktop-прототип, который обрабатывает контекст экрана и звука и передаёт данные в LLM API для ответов в реальном времени. Показывает направление работы с мультимодальным контекстом; прототип требует дальнейшей проверки и развития.",
+    stack: ["LLM Integration","Realtime Context","Audio & Screen Context","Prototype"]
+  },
+{
+    id: "tiktok-publisher",
+    title: "TikTok Publisher",
+    category: "Автоматизация",
+    description:
+      "Инструмент автоматизации публикаций: подготовка видео, очередь задач и управление загрузкой через браузерную автоматизацию на Python и Playwright. Проектный внутренний инструмент, не публичный сервис.",
+    stack: ["Browser Automation","Task Queue","Publishing Workflow","Python"]
   },
 {
     id: "osk-platform",
     title: "Platform · Genesis · Control",
-    category: "Продукты",
+    category: "Автоматизация",
     description:
-      "Внутренняя экосистема OSK Studio. Platform объединяет лиды, задачи, команду, скрипты и коммерческие предложения. Genesis превращает отраслевые шаблоны в готовые сайты и собирает проект для передачи клиенту. Control позволяет управлять контентом сайта уже на стороне клиента. Вместе эти инструменты связывают работу студии — от первого контакта до поддержки запущенного сайта.",
-    stack: ["PHP", "Factory", "CMS", "VPS"],
+      "Внутренняя операционная система OSK Studio. Platform объединяет лиды, задачи, команду, скрипты и коммерческие предложения. Genesis превращает отраслевые шаблоны в готовые сайты и собирает проект для передачи клиенту. Control позволяет управлять контентом сайта после запуска. Вместе инструменты связывают процессы студии от первого контакта до поддержки сайта.",
+    stack: ["CRM & Operations","Workflow Automation","Site Production","Content Control"],
     shots: [
       { src: asset("/works/osk-platform.jpg"), label: "Platform" },
       { src: asset("/works/osk-platform-leads.jpg"), label: "Лиды" },
@@ -78,55 +100,39 @@ export const portfolioItems: PortfolioItem[] = [
     ]
   },
 {
-    id: "osk-leads",
-    title: "OSK Leads",
-    category: "Продукты",
+    id: "hr-crm",
+    title: "HR CRM / Recruiting",
+    category: "Автоматизация",
     description:
-      "Инструмент для поиска и обработки потенциальных клиентов. Собирает компании из 2ГИС, Яндекс Карт и Telegram, помогает находить бизнесы без сайта, оценивает лиды с помощью AI и ведёт их по этапам работы. Дополнительный модуль автоматизирует отправку подготовленных сообщений в поддерживаемых каналах. Проект используется в рабочих процессах OSK Studio.",
-    stack: ["Desktop", "Python", "2GIS", "Automation"],
-    shots: [{ src: asset("/works/osk-leads.jpg"), label: "Воронка" }]
+      "CRM для рекрутинга на Django. Помогает вести кандидатов по этапам, хранить информацию о подборе, просматривать статистику и работать с данными из hh.ru через API. Backend построен на Django и PostgreSQL.",
+    stack: ["Recruiting CRM","Candidate Pipeline","Analytics","API Integration"]
+  },
+{
+    id: "subscription-service",
+    title: "Telegram-сервис подписки",
+    category: "Автоматизация",
+    description:
+      "Telegram-бот с подписочной моделью: принимает оплату, управляет сроком доступа и автоматически выдаёт подключение. Backend на Python и FastAPI, PostgreSQL, webhooks, Docker и nginx.",
+    stack: ["Payment Automation","Webhooks","Auto Provisioning","Telegram Bot"],
+    href: "https://t.me/mogged_vpn_bot"
   },
 {
     id: "osk-audio",
     title: "OSK AUDIO",
     category: "Продукты",
     description:
-      "Приложение для macOS, которое помогает вести разговоры и холодные звонки с помощью настраиваемых аудиоблоков. Можно создавать профили под разные сценарии, назначать фразы на кнопки и запускать их глобальными сочетаниями клавиш, не переключаясь между окнами. Есть управление воспроизведением и собственными звуковыми фрагментами. Проект развивается: набор сценариев и интеграций постепенно расширяется.",
-    stack: ["Desktop", "Tauri", "React", "macOS"],
+      "Desktop-приложение для разговоров и холодных звонков с настраиваемыми аудиоблоками. Фразы назначаются на кнопки и запускаются глобальными сочетаниями клавиш без переключения между окнами. Инструмент автоматизирует повторяющиеся действия во время коммуникации.",
+    stack: ["Desktop Productivity","Hotkey Automation","Audio Workflows","macOS"],
     shots: [{ src: asset("/works/osk-audio.jpg"), label: "Саундборд" }]
   },
 {
-    id: "hr-crm",
-    title: "HR CRM / Recruiting",
-    category: "Админ‑панели",
-    description:
-      "CRM для рекрутинга на Django. Помогает вести кандидатов по этапам, хранить информацию о подборе, просматривать статистику и работать с данными из hh.ru через API. Backend построен на Django и PostgreSQL.",
-    stack: ["Python", "Django", "PostgreSQL", "hh.ru"]
-  },
-{
-    id: "llm-assistant",
-    title: "LLM Real-time Assistant",
+    id: "osk-studio",
+    title: "OSK Studio",
     category: "Продукты",
     description:
-      "Экспериментальный desktop-помощник с обработкой контекста экрана и звука и передачей данных в LLM API для ответов в реальном времени. Прототип направления AI-инструментов; отдельные сценарии требуют дальнейшей проверки.",
-    stack: ["Python", "LLM API", "Desktop", "Real-time"]
-  },
-{
-    id: "tiktok-publisher",
-    title: "TikTok Publisher",
-    category: "Продукты",
-    description:
-      "Инструмент автоматизации публикаций: подготовка видео, очередь задач и управление загрузкой через браузерную автоматизацию на Python и Playwright. Проектный инструмент, не публичный сервис.",
-    stack: ["Python", "Playwright", "Automation"]
-  },
-{
-    id: "subscription-service",
-    title: "Telegram-сервис подписки",
-    category: "Продукты",
-    description:
-      "Telegram-бот с подписочной моделью: принимает оплату, управляет сроком доступа и автоматически выдаёт подключение. Backend на Python и FastAPI, PostgreSQL, webhooks, Docker и nginx.",
-    stack: ["Python", "FastAPI", "PostgreSQL", "Docker", "Telegram Bot API"],
-    href: "https://t.me/mogged_vpn_bot"
+      "Веб-студия, которую я основал и развиваю. Работаю с клиентами и командой, выстраиваю процессы и отвечаю за путь проекта от задачи и оценки до запуска и поддержки. Это предпринимательская база, на которой создаются внутренние продукты и инструменты автоматизации.",
+    stack: ["Product Ownership","B2B","Business Operations"],
+    href: "https://osk-studio.com"
   },
 {
     id: "centr-shtor",

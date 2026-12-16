@@ -7,7 +7,7 @@ type Props = {
 
 export default function MetricsGrid({ items }: Props) {
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
       {items.map((item) => {
         const accentText = item.accent === "cyan" ? "text-neonCyan" : "text-neonPink";
 

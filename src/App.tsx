@@ -14,7 +14,7 @@ import BotChatDemo from "@/components/BotChatDemo";
 import MetricsGrid from "@/components/MetricsGrid";
 import Toast from "@/components/Toast";
 import { config } from "@/config";
-import { managementPoints, metrics } from "@/data/metrics";
+import { metrics } from "@/data/metrics";
 import { portfolioItems } from "@/data/portfolio";
 import { tech } from "@/data/tech";
 
@@ -68,26 +68,24 @@ export default function App() {
             >
               <div className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-white/70">
                 <span className="h-2.5 w-2.5 rounded-full bg-neonCyan shadow-[0_0_20px_rgba(0,243,255,0.75)]" />
-                <span className="font-display tracking-wide">Основатель OSK Studio</span>
+                <span className="font-display tracking-wide">AI Automation / Applied AI</span>
                 <span className="text-white/35">/</span>
-                <span className="text-white/55">удалёнка</span>
+                <span className="text-white/55">Основатель OSK Studio · удалёнка</span>
               </div>
 
               <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-white md:mt-7 md:text-7xl">
                 <span
                   className="glitch glitch-static"
-                  data-text="Олег. Основатель · Tech Lead."
+                  data-text="Олег. AI Automation Engineer."
                 >
-                  Олег. Основатель · Tech Lead.
+                  Олег. AI Automation Engineer.
                 </span>
               </h1>
 
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70 md:mt-5 md:text-xl">
-                Веду продукты и delivery под ключ: клиенты, сроки, scope, релизы и
-                поддержка.
+                Проектирую и собираю AI-инструменты и автоматизацию бизнес-процессов: интегрирую LLM в приложения, связываю модели с API и рабочими сценариями, создаю AI-ассистентов и browser-автоматизацию.
                 <span className="text-white/45">
-                  {" "}4 года в продакшене, 100+ проектов.
-                  Fullstack — от интерфейса и API до платёжек, VPS и деплоя.
+                  {" "}Практика — собственные AI-продукты, AI-оценка лидов и автоматизация реальных операций. 100+ проектов, 4 года разработки и запуска цифровых продуктов.
                 </span>
               </p>
 
@@ -95,7 +93,7 @@ export default function App() {
                 <div className="glass-panel rounded-[24px] px-4 py-3 md:rounded-[28px] md:px-5 md:py-4">
                   <div className="text-sm text-white/50">Специализация</div>
                   <div className="mt-2 min-h-[2.5rem] font-display text-base tracking-tight text-white/90 md:min-h-[3rem] md:text-xl">
-                    Операционка
+                    AI-автоматизация
                   </div>
                 </div>
 
@@ -149,13 +147,13 @@ export default function App() {
 
               <div className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-xl">
                 <div className="flex flex-wrap gap-x-6 gap-y-2">
-                  <span className="text-white/85">Операционка</span>
+                  <span className="text-white/85">LLM-ассистенты</span>
                   <span className="text-white/35">/</span>
-                  <span className="text-white/85">B2B white-label</span>
+                  <span className="text-white/85">AI-интеграции</span>
                   <span className="text-white/35">/</span>
-                  <span className="text-white/85">Продукты & CRM</span>
+                  <span className="text-white/85">Бизнес-автоматизация</span>
                   <span className="text-white/35">/</span>
-                  <span className="text-white/85">Инфра & платёжки</span>
+                  <span className="text-white/85">API и инструменты</span>
                 </div>
               </div>
             </motion.div>
@@ -178,96 +176,18 @@ export default function App() {
         {/* METRICS */}
         <Section
           id="metrics"
-          title="Метрики & управление"
-          subtitle="Цифры, за которыми — клиенты, сроки, scope и результат. Не только пишу код, а веду delivery."
+          title="Опыт в цифрах"
+          subtitle="Практический опыт создания и запуска продуктов. Отдельный фокус — прикладной AI, LLM-интеграции и автоматизация процессов."
           variant="section-metrics"
         >
           <MetricsGrid items={metrics} />
-          <div className="mt-6 grid gap-3 md:mt-8 md:grid-cols-2 md:gap-4">
-            {managementPoints.map((point) => (
-              <div
-                key={point}
-                className="glass-panel rounded-[24px] px-5 py-4 text-sm leading-relaxed text-white/72 md:rounded-[28px] md:px-6 md:py-5 md:text-lg"
-              >
-                {point}
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        {/* WHAT I DO */}
-        <Section
-          id="do"
-          title="Направления"
-          subtitle="Три слоя: управление и delivery, продуктовая разработка, инфраструктура и интеграции."
-          variant="section-do"
-        >
-          <div className="grid gap-5 lg:grid-cols-3">
-            <div className="glass-panel relative rounded-[32px] p-8 transition hover:shadow-neon">
-              <div className="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-neonPink/8 blur-2xl" />
-              <div className="relative">
-                <div className="font-display text-2xl font-semibold text-white/90 md:text-3xl">
-                  Управление & delivery
-                </div>
-                <ul className="mt-4 grid gap-3 text-lg text-white/70">
-                  <li>OSK Studio: клиенты, сметы, приёмка, пострелизная поддержка</li>
-                  <li>Scope и сроки: фикс за задачу, приоритеты без лишних созвонов</li>
-                  <li>White-label для студий EU — NDA, без контакта с end-client</li>
-                  <li>Коммуникация с клиентом — от брифа до приёмки</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="glass-panel relative rounded-[32px] p-8 transition hover:shadow-neon">
-              <div className="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-neonCyan/8 blur-2xl" />
-              <div className="relative">
-                <div className="font-display text-2xl font-semibold text-white/90 md:text-3xl">
-                  Продукт & разработка
-                </div>
-                <ul className="mt-4 grid gap-3 text-lg text-white/70">
-                  <li>Лендинги, магазины, CRM — React, Next.js, Django, FastAPI</li>
-                  <li>Pet-проект: Telegram-сервис подписки с автопровижинингом</li>
-                  <li>HR CRM: воронка кандидатов, аналитика, hh.ru API</li>
-                  <li>Playwright, LLM-инструменты, AI в ежедневном delivery</li>
-                  <li>
-                    Нативные macOS-продукты и конвейер сайтов: Leads → Platform → Genesis → Control
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="glass-panel relative rounded-[32px] p-8 transition hover:shadow-neon lg:col-span-1">
-              <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-neonPink/8 blur-2xl" />
-              <div className="relative">
-                <div className="font-display text-2xl font-semibold text-white/90 md:text-3xl">
-                  Инфра & серверы
-                </div>
-                <ul className="mt-4 grid gap-3 text-lg text-white/70">
-                  <li>Платёжки: Robokassa, ЮKassa, webhooks, автовыдача доступа</li>
-                  <li>VPS, Docker, nginx, healthcheck, мониторинг инцидентов</li>
-                  <li>PostgreSQL, миграции, продакшн-данные, REST API</li>
-                  <li>Деплой, поддержка, техдолг — закрываю сам, без перекладывания</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </Section>
-
-        {/* TECH */}
-        <Section
-          id="tech"
-          title="Технологии"
-          subtitle="Стек на реальных проектах — и инструменты, через которые держу сроки и качество поставки."
-          variant="section-tech"
-        >
-          <TechGrid items={tech} />
         </Section>
 
         {/* PORTFOLIO */}
         <Section
           id="portfolio"
           title="Портфолио"
-          subtitle="Кейсы с цифрами за спиной: продукты, студия, CRM и коммерческие сайты."
+          subtitle="Сначала — собственные AI-продукты, LLM-интеграции и автоматизация. Далее — CRM, сервисы и коммерческие проекты, показывающие полный цикл внедрения."
           variant="section-portfolio"
         >
           <div className="grid gap-6">
@@ -289,11 +209,66 @@ export default function App() {
           />
         </Section>
 
+        {/* WHAT I DO */}
+        <Section
+          id="do"
+          title="AI и автоматизация"
+          subtitle="Прикладные задачи, которые уже решал в собственных продуктах и рабочих процессах."
+          variant="section-do"
+        >
+          <div className="grid gap-5 lg:grid-cols-3">
+            <div className="glass-panel relative rounded-[32px] p-8 transition hover:shadow-neon">
+              <div className="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-neonPink/8 blur-2xl" />
+              <div className="relative">
+                <div className="font-display text-2xl font-semibold text-white/90 md:text-3xl">
+                  LLM и AI-ассистенты
+                </div>
+                <ul className="mt-4 grid gap-3 text-lg text-white/70">
+                  <li>Подключение локальных моделей через Ollama и облачных моделей через OpenRouter.</li>
+                  <li>AI-ассистент с режимами Ask, Agent, Plan и Auto, работой с файлами, проектами, терминалом и HTTP.</li>
+                  <li>Голосовой интерфейс: распознавание речи и озвучивание ответов.</li>
+                  <li>Отдельный realtime-прототип с передачей контекста экрана и звука в LLM API.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="glass-panel relative rounded-[32px] p-8 transition hover:shadow-neon">
+              <div className="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-neonCyan/8 blur-2xl" />
+              <div className="relative">
+                <div className="font-display text-2xl font-semibold text-white/90 md:text-3xl">
+                  Автоматизация операций
+                </div>
+                <ul className="mt-4 grid gap-3 text-lg text-white/70">
+                  <li>OSK Leads: сбор компаний, AI-оценка потенциальных клиентов и ведение лидов по этапам.</li>
+                  <li>Playwright: автоматизация браузерных действий и повторяющихся операций.</li>
+                  <li>TikTok Publisher: подготовка видео, очередь задач и автоматизация публикаций.</li>
+                  <li>Внутренние инструменты OSK объединяют лиды, задачи, команду, предложения и производство сайтов.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="glass-panel relative rounded-[32px] p-8 transition hover:shadow-neon">
+              <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-neonPink/8 blur-2xl" />
+              <div className="relative">
+                <div className="font-display text-2xl font-semibold text-white/90 md:text-3xl">
+                  Интеграции и внедрение
+                </div>
+                <ul className="mt-4 grid gap-3 text-lg text-white/70">
+                  <li>Связка сервисов через API, webhooks и базы данных.</li>
+                  <li>Сценарий оплаты и автоматической выдачи доступа в Telegram-сервисе.</li>
+                  <li>CRM и внутренние инструменты для рекрутинга и операционных процессов.</li>
+                  <li>Довожу решения до использования: тестирование, деплой, мониторинг и поддержка.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </Section>
+
         {/* PET */}
         <Section
           id="pet"
-          title="Telegram‑бот"
-          subtitle="Демо сценария подписки: пробный доступ, оплата, выдача конфига — как в рабочем pet-проекте."
+          title="Автоматизация оплаты и доступа"
+          subtitle="Интерактивный сценарий подписочного сервиса: оплата запускает обработку заказа и автоматическую выдачу доступа."
           variant="section-pet"
         >
           <BotChatDemo />
@@ -301,28 +276,34 @@ export default function App() {
 
         {/* ABOUT */}
         <Section id="about" title="Обо мне" variant="section-about">
-          <div className="glass-panel relative rounded-[32px] p-10 transition hover:shadow-neon">
+          <div className="glass-panel relative rounded-[32px] p-8 md:p-10 transition hover:shadow-neon">
             <div className="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-neonCyan/10 blur-2xl" />
             <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-neonPink/10 blur-2xl" />
 
-            <div className="relative max-w-3xl text-lg leading-relaxed text-white/75 md:text-xl">
-              4 года в продакшене. Основатель OSK Studio — веду клиентов, сметы, сроки
-              и приёмку без посредников. Параллельно строю продукты: Telegram-сервис
-              подписки, HR CRM на Django, автоматизацию на Playwright, LLM-инструменты.
-              Кроме сайтов и ботов — нативные macOS-продукты и конвейер производства
-              сайтов: Leads → Platform → Genesis → Control. Fullstack end-to-end:
-              интерфейс, backend, PostgreSQL, платёжки, VPS, деплой и поддержка. 100+
-              проектов за 4 года. Ищу удалёнку, где ценят ownership: от задачи до
-              результата в проде.
+            <div className="relative max-w-4xl text-lg leading-relaxed text-white/75 md:text-xl">
+              Мой профессиональный фокус — прикладной AI и автоматизация: интеграция готовых LLM-моделей, проектирование AI-ассистентов и подключение моделей к реальным рабочим процессам. В OSK AI я создаю desktop-ассистента с локальными и облачными моделями, контекстом проекта и инструментами для выполнения задач. В OSK Leads использую AI-оценку потенциальных клиентов и автоматизацию их обработки. Также разрабатывал realtime-прототип с контекстом экрана и звука, браузерную автоматизацию и внутренние системы для бизнеса.
+              <br />
+              <br />
+              Моя специализация — не обучение фундаментальных моделей с нуля, а их практическое применение: спроектировать сценарий, связать LLM с API и данными, собрать интерфейс и backend, протестировать, внедрить и поддерживать решение. Ищу удалённую позицию AI Automation Engineer / Applied AI Engineer, где смогу создавать полезные AI-системы и автоматизации.
             </div>
           </div>
+        </Section>
+
+        {/* TECH */}
+        <Section
+          id="tech"
+          title="Инструменты реализации"
+          subtitle="Подбираю инструменты под AI-задачу, интеграции и требования к эксплуатации. Стек — средство собрать надёжное решение, а не самоцель."
+          variant="section-tech"
+        >
+          <TechGrid items={tech} />
         </Section>
 
         {/* CONTACTS */}
         <Section
           id="contacts"
           title="Контакты"
-          subtitle="Связаться можно напрямую в Telegram или по email."
+          subtitle="Обсудить AI-автоматизацию, LLM-интеграцию или разработку внутреннего инструмента можно напрямую в Telegram или по email."
           variant="section-contacts"
         >
           <div className="grid items-start gap-4 md:grid-cols-2">
@@ -484,7 +465,7 @@ export default function App() {
                     <span className="text-sm text-white/55">Сообщение</span>
                     <textarea
                       name="message"
-                      placeholder="Напишите задачу / сроки / бюджет…"
+                      placeholder="Опишите процесс, AI-задачу или интеграцию, которую нужно реализовать…"
                       rows={5}
                       className="glass-soft resize-none rounded-3xl border border-white/10 px-4 py-3.5 text-sm text-white/85 outline-none transition focus:border-white/20 focus:shadow-[0_0_0_1px_rgba(255,0,229,0.18),0_0_26px_rgba(255,0,229,0.10)] md:px-5 md:py-4 md:text-base"
                     />
@@ -506,7 +487,7 @@ export default function App() {
       <footer className="w-full px-3 pb-8 pt-4 md:px-8 md:pb-14 md:pt-8 xl:px-14">
         <div className="glass-panel rounded-[22px] p-4 text-center text-xs text-white/55 md:rounded-[28px] md:p-5 md:text-sm">
           <span className="font-display text-white/75">{config.person.name}</span>{" "}
-          — {config.person.title}. Сделано на React + Tailwind + Framer Motion.
+          — {config.person.title} · AI Automation & Applied AI.
         </div>
       </footer>
 

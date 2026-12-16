@@ -1,7 +1,7 @@
 export const config = {
   person: {
     name: "Олег",
-    title: "Основатель · Tech Lead · Fullstack"
+    title: "AI Automation Engineer · Applied AI"
   },
   links: {
     telegram: "https://t.me/wixef08",

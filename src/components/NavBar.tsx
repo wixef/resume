@@ -7,12 +7,12 @@ type NavItem = { id: string; label: string };
 
 const items: NavItem[] = [
   { id: "hero", label: "Главная" },
-  { id: "metrics", label: "Метрики" },
-  { id: "do", label: "Направления" },
-  { id: "tech", label: "Технологии" },
+  { id: "metrics", label: "Опыт" },
   { id: "portfolio", label: "Портфолио" },
-  { id: "pet", label: "Telegram‑бот" },
-  { id: "about", label: "Обо мне" },
+  { id: "do", label: "AI-направления" },
+  { id: "pet", label: "Демо" },
+  { id: "about", label: "Профиль" },
+  { id: "tech", label: "Инструменты" },
   { id: "contacts", label: "Контакты" }
 ];
 
@@ -69,7 +69,7 @@ export default function NavBar() {
             <span className="block truncate font-display text-sm font-semibold text-white/90">
               {config.person.name}
             </span>
-            <span className="block truncate text-xs text-white/55">tech lead</span>
+            <span className="block truncate text-xs text-white/55">AI Automation</span>
           </span>
         </button>
 
