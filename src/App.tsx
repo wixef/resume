@@ -66,7 +66,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-white/70">
+              <div className="glass-pill inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full px-3 py-2 text-xs text-white/70 sm:px-4 sm:text-sm">
                 <span className="h-2.5 w-2.5 rounded-full bg-neonCyan shadow-[0_0_20px_rgba(0,243,255,0.75)]" />
                 <span className="font-display tracking-wide">AI Automation / Applied AI</span>
                 <span className="text-white/35">/</span>
