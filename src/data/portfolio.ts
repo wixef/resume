@@ -120,7 +120,7 @@ export const portfolioItems: PortfolioItem[] = [
       validationTitle: "Проверяемая реализация",
       validation: "Независимо проверено: 19 из 19 автотестов и сквозные сценарии на компьютере и телефоне. Живой ответ модели пока не подтверждён: бесплатный провайдер возвращал 429 и 502.",
       availability: "Открытое рабочее пространство работает на локальных правилах и базе знаний; живой AI требует отдельного локального backend с ключом OpenRouter.",
-      contribution: "Автор проекта — Данил Беженарь. Моё участие: совместная линейка OSK, участие в GitHub-репозитории и независимая техническая приёмка с AI-инструментами."
+      contribution: "Командная работа в рамках OSK Studio совместно с Данилом Беженарём."
     },
     stack: ["Node.js", "OpenRouter", "Knowledge Base", "Human-in-the-loop"],
     shots: [{ src: asset("/works/osk-ai-support-workspace.png"), label: "Обработка обращения и черновик ответа" }, { src: asset("/works/osk-ai-support-mobile.png"), label: "Рабочий экран на телефоне" }],
@@ -143,7 +143,7 @@ export const portfolioItems: PortfolioItem[] = [
       validationTitle: "Статус проекта",
       validation: "Рабочий локальный прототип. Исходники и материалы внутренней приёмки пока закрыты; публичное рабочее пространство не размещено.",
       availability: "Показана схема пользовательского процесса, а не скриншот закрытого интерфейса.",
-      contribution: "Автор проекта — Данил Беженарь. Моё участие: совместная линейка OSK, участие в GitHub-репозитории и независимая техническая приёмка с AI-инструментами.",
+      contribution: "Командная работа в рамках OSK Studio совместно с Данилом Беженарём.",
       diagram: true
     },
     stack: ["Document AI", "OpenRouter", "Validation Rules", "CSV Export"]
