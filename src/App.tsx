@@ -16,8 +16,16 @@ import MetricsGrid from "@/components/MetricsGrid";
 import Toast from "@/components/Toast";
 import { config } from "@/config";
 import { metrics } from "@/data/metrics";
-import { portfolioItems } from "@/data/portfolio";
+import { portfolioItems, portfolioCategories, type PortfolioCategory } from "@/data/portfolio";
 import { tech } from "@/data/tech";
+
+// Recruiter-first: visual, technically substantial AI and automation projects first.
+// Works without actual screenshots or video always remain at the end.
+const projectPriority = [
+  "osk-ai", "osk-ai-code-reviewer", "osk-ai-logistics", "osk-leads", "osk-platform", "osk-ai-support", "osk-audio",
+  "clothes-custom", "centr-shtor", "elisheba", "pobeda-cinema", "billposter", "sib-lombard", "kislorod", "master-sborki", "portfolio-site",
+  "subscription-service", "hr-crm", "tiktok-publisher", "llm-assistant", "osk-studio", "osk-ai-documents"
+];
 
 function scrollToId(id: string) {
   const el = document.getElementById(id);
@@ -42,7 +50,15 @@ export default function App() {
     return () => window.clearTimeout(t);
   }, []);
 
-  const filtered = useMemo(() => portfolioItems, []);
+  const [category, setCategory] = useState<PortfolioCategory>("Все");
+  const ordered = useMemo(() => [...portfolioItems].sort((a, b) => {
+    const hasMedia = (item: typeof a) => Boolean(item.video || item.image || item.shots?.length);
+    const mediaOrder = Number(hasMedia(b)) - Number(hasMedia(a));
+    const rank = (id: string) => { const i = projectPriority.indexOf(id); return i < 0 ? projectPriority.length : i; };
+    return mediaOrder || rank(a.id) - rank(b.id);
+  }), []);
+  const availableCategories = useMemo(() => portfolioCategories.filter(c => c === "Все" || ordered.some(p => p.category === c)), [ordered]);
+  const filtered = useMemo(() => category === "Все" ? ordered : ordered.filter(p => p.category === category), [category, ordered]);
 
   return (
     <div className="min-h-screen">
@@ -191,6 +207,14 @@ export default function App() {
           subtitle="Сначала — собственные AI-продукты, совместные инженерные кейсы OSK, LLM-интеграции и автоматизация. Далее — CRM, сервисы и коммерческие проекты."
           variant="section-portfolio"
         >
+          <div role="group" aria-label="Категории портфолио" className="mb-6 flex flex-wrap items-center gap-2 md:mb-8 md:gap-3">
+            {availableCategories.map(c => {
+              const count = c === "Все" ? ordered.length : ordered.filter(p => p.category === c).length;
+              return <button key={c} type="button" aria-pressed={category === c} onClick={() => {setCategory(c); setViewerIndex(null);}} className={`glass-pill min-h-11 rounded-2xl border px-3 py-2 text-sm transition hover:bg-white/10 md:px-4 md:text-base ${category === c ? "border-neonCyan/50 bg-neonCyan/10 text-neonCyan" : "border-white/10 text-white/75"}`}>
+                {c} <span className="ml-1 text-xs text-white/55">{count}</span>
+              </button>;
+            })}
+          </div>
           <div className="grid gap-6">
             {filtered.map((it, itemIndex) => (
               it.caseStudy ? <FeaturedCaseCard key={it.id} item={it} /> : <PortfolioCard
