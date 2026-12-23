@@ -462,3 +462,8 @@ html.cursor-none .shot-gallery-dialog button * {
 @media (prefers-reduced-motion: reduce) {
   .shot-gallery-dialog[open] .photo-viewer-frame { animation: none; }
 }
+
+/* Keep content readable during fast touch scrolling and respect reduced motion. */
+@media (max-width: 767px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .section-heading { transform: none !important; }
+}
