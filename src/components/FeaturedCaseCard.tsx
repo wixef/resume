@@ -8,10 +8,15 @@ export default function FeaturedCaseCard({ item }: {item: PortfolioItem}) {
   const [selected, setSelected] = useState(() => shots.length > 1 && window.matchMedia("(max-width: 640px)").matches ? 1 : 0);
   const dialog = useRef<HTMLDialogElement>(null);
   const shot = shots[selected];
-  const route = info.accent === "route";
-  const accent = route ? "text-emerald-300" : "text-indigo-300";
+  const palette = {
+    route: { text: "text-emerald-300", border: "border-emerald-300/20", panel: "bg-emerald-300/[0.045]", button: "border-emerald-300/35 bg-emerald-300/10 text-emerald-100" },
+    review: { text: "text-indigo-300", border: "border-indigo-300/20", panel: "bg-indigo-300/[0.045]", button: "border-indigo-300/35 bg-indigo-300/10 text-indigo-100" },
+    support: { text: "text-amber-300", border: "border-amber-300/20", panel: "bg-amber-300/[0.045]", button: "border-amber-300/35 bg-amber-300/10 text-amber-100" },
+    documents: { text: "text-cyan-300", border: "border-cyan-300/20", panel: "bg-cyan-300/[0.045]", button: "border-cyan-300/35 bg-cyan-300/10 text-cyan-100" }
+  }[info.accent];
+  const accent = palette.text;
   return (
-    <article id={item.id} className={cn("glass-panel relative min-w-0 overflow-hidden rounded-[24px] border p-4 md:rounded-[30px] md:p-7", route ? "border-emerald-300/20" : "border-indigo-300/20")}>
+    <article id={item.id} className={cn("glass-panel relative min-w-0 overflow-hidden rounded-[24px] border p-4 md:rounded-[30px] md:p-7", palette.border)}>
       <header className="relative flex min-w-0 items-center gap-3 md:gap-4">
         <img src={info.icon} alt="" width={58} height={58} className="h-12 w-12 shrink-0 rounded-xl md:h-[58px] md:w-[58px]" />
         <div className="min-w-0 flex-1">
@@ -34,6 +39,12 @@ export default function FeaturedCaseCard({ item }: {item: PortfolioItem}) {
               <img src={shot.src} alt={`${item.title}: ${shot.label}`} className="mx-auto max-h-[80dvh] max-w-full object-contain" />
             </dialog>
           </>}
+          {info.diagram && <div className={cn("rounded-2xl border bg-[#101316] p-5 md:p-8", palette.border)} aria-label="Схема процесса проекта">
+            <div className="flex items-center justify-between gap-3"><span className={cn("text-xs font-semibold tracking-widest uppercase", accent)}>OSK AI / WORKFLOW</span><span className="rounded-full border border-white/15 px-3 py-1 text-[11px] text-white/65">Закрытый репозиторий</span></div>
+            <div className="mt-4 flex items-center gap-3"><img src={info.icon} alt="" width={44} height={44}/><h4 className="text-lg font-semibold text-white/95 md:text-2xl">Обработка документов</h4></div>
+            <ol className="mt-5 grid gap-2">{info.workflow.map((step, i) => <li key={step} className="rounded-xl border border-white/10 bg-white/[0.04] p-4"><span className={cn("mr-3 font-mono text-sm", accent)}>0{i+1}</span><span className="font-medium text-white/90">{step}</span></li>)}</ol>
+            <p className="mt-4 text-xs leading-relaxed text-white/60">Схема процесса · интерфейс не публикуется</p>
+          </div>}
           <div className="mt-4 flex flex-wrap gap-2">{item.stack.map(s => <span key={s} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/75 md:text-sm">{s}</span>)}</div>
         </div>
         <div className="min-w-0">
@@ -43,13 +54,13 @@ export default function FeaturedCaseCard({ item }: {item: PortfolioItem}) {
           </ol>
           <h4 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-widest text-white/60">Инженерный подход</h4>
           <ul className="grid gap-2 text-sm leading-relaxed text-white/80 md:text-base">{info.engineering.map(point => <li key={point} className="flex gap-2"><span aria-hidden="true" className={accent}>✓</span><span>{point}</span></li>)}</ul>
-          <div className={cn("mt-5 rounded-xl border p-3 md:p-4", route ? "border-emerald-300/20 bg-emerald-300/[0.045]" : "border-indigo-300/20 bg-indigo-300/[0.045]")}>
-            <h4 className={cn("text-xs font-semibold tracking-wide uppercase", accent)}>Проверка на живой модели</h4>
+          <div className={cn("mt-5 rounded-xl border p-3 md:p-4", palette.border, palette.panel)}>
+            <h4 className={cn("text-xs font-semibold tracking-wide uppercase", accent)}>{info.validationTitle ?? "Проверка на живой модели"}</h4>
             <p className="mt-1.5 text-sm leading-relaxed text-white/85">{info.validation}</p>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-white/60 md:text-sm">{info.availability}</p>
-          <p className="mt-2 text-xs leading-relaxed text-white/55 md:text-sm">Мой вклад: требования, разработка и приёмка с AI-инструментами.</p>
-          <div className="mt-5 flex flex-wrap gap-2">{item.links?.map((link, index) => <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className={cn("inline-flex min-h-11 items-center justify-center rounded-xl border px-4 py-2 text-sm font-medium transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white", index === 0 ? route ? "border-emerald-300/35 bg-emerald-300/10 text-emerald-100" : "border-indigo-300/35 bg-indigo-300/10 text-indigo-100" : "border-white/15 text-white/80")}>{link.label}</a>)}</div>
+          <p className="mt-2 text-xs leading-relaxed text-white/55 md:text-sm">{info.contribution ?? "Мой вклад: требования, разработка и приёмка с AI-инструментами."}</p>
+          <div className="mt-5 flex flex-wrap gap-2">{item.links?.map((link, index) => <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className={cn("inline-flex min-h-11 items-center justify-center rounded-xl border px-4 py-2 text-sm font-medium transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white", index === 0 ? palette.button : "border-white/15 text-white/80")}>{link.label}</a>)}</div>
         </div>
       </div>
     </article>

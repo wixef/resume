@@ -21,12 +21,15 @@ export type PortfolioShot = {
 
 export type PortfolioCaseStudy = {
   icon: string;
-  accent: "route" | "review";
+  accent: "route" | "review" | "support" | "documents";
   role: string;
   workflow: string[];
   engineering: string[];
   validation: string;
   availability: string;
+  validationTitle?: string;
+  contribution?: string;
+  diagram?: boolean;
 };
 
 export type PortfolioItem = {
@@ -102,6 +105,48 @@ export const portfolioItems: PortfolioItem[] = [
       { href: "https://wixef.github.io/osk-ai-code-reviewer/", label: "Открыть интерактивный сценарий →" },
       { href: "https://github.com/wixef/osk-ai-code-reviewer", label: "GitHub · код и тесты →" }
     ]
+  },
+  {
+    id: "osk-ai-support",
+    title: "OSK AI Support",
+    category: "AI & автоматизация",
+    description: "Рабочее пространство оператора поддержки: принимает обращения, подбирает статьи базы знаний, формирует классификацию и черновик ответа. Спорные или неизвестные запросы передаются человеку; автоматической отправки сообщений клиентам нет.",
+    caseStudy: {
+      icon: asset("/works/osk-support-mark.svg"),
+      accent: "support",
+      role: "Клиентская поддержка · Совместный кейс OSK",
+      workflow: ["Обращение", "База знаний и черновик", "Решение оператора"],
+      engineering: ["Поиск релевантных статей и ограниченный контекст для модели", "Проверка структуры, источников и защитная эскалация", "Черновики, история обработки и ручное подтверждение"],
+      validationTitle: "Проверяемая реализация",
+      validation: "Независимо проверено: 19 из 19 автотестов и сквозные сценарии на компьютере и телефоне. Живой ответ модели пока не подтверждён: бесплатный провайдер возвращал 429 и 502.",
+      availability: "Открытое рабочее пространство работает на локальных правилах и базе знаний; живой AI требует отдельного локального backend с ключом OpenRouter.",
+      contribution: "Автор проекта — Данил Беженарь. Моё участие: совместная линейка OSK, участие в GitHub-репозитории и независимая техническая приёмка с AI-инструментами."
+    },
+    stack: ["Node.js", "OpenRouter", "Knowledge Base", "Human-in-the-loop"],
+    shots: [{ src: asset("/works/osk-ai-support-workspace.png"), label: "Обработка обращения и черновик ответа" }, { src: asset("/works/osk-ai-support-mobile.png"), label: "Рабочий экран на телефоне" }],
+    links: [
+      { href: "https://daniilbezhenar.github.io/osk-ai-support/", label: "Открыть интерактивный сценарий →" },
+      { href: "https://github.com/DaniilBezhenar/osk-ai-support", label: "GitHub · код и тесты →" }
+    ]
+  },
+  {
+    id: "osk-ai-documents",
+    title: "OSK AI Documents",
+    category: "AI & автоматизация",
+    description: "Локальный инструмент обработки счетов и накладных: извлечение данных из PDF или изображения, сверка с оригиналом, ручное подтверждение и выгрузка в CSV. Не заменяет бухгалтерскую систему или юридически значимый ЭДО.",
+    caseStudy: {
+      icon: asset("/works/osk-documents-mark.svg"),
+      accent: "documents",
+      role: "Обработка документов · Совместный кейс OSK",
+      workflow: ["Загрузка документа", "Извлечение и сверка", "Подтверждение и CSV"],
+      engineering: ["Структурированное извлечение реквизитов и строк", "Детерминированная проверка сумм, обязательных полей и дубликатов", "Оригинал для ручной сверки; экспорт после подтверждения"],
+      validationTitle: "Статус проекта",
+      validation: "Рабочий локальный прототип. Исходники и материалы внутренней приёмки пока закрыты; публичное рабочее пространство не размещено.",
+      availability: "Показана схема пользовательского процесса, а не скриншот закрытого интерфейса.",
+      contribution: "Автор проекта — Данил Беженарь. Моё участие: совместная линейка OSK, участие в GitHub-репозитории и независимая техническая приёмка с AI-инструментами.",
+      diagram: true
+    },
+    stack: ["Document AI", "OpenRouter", "Validation Rules", "CSV Export"]
   },
 {
     id: "osk-ai",
