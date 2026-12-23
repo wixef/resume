@@ -60,11 +60,6 @@ export default function NavBar() {
           className="group flex min-w-0 items-center gap-2 text-left"
           onClick={() => scrollToId("hero")}
         >
-          <span className="glass-pill grid h-9 w-9 shrink-0 place-items-center rounded-xl">
-            <span className="font-display text-sm tracking-wide text-white/85">
-              O
-            </span>
-          </span>
           <span className="min-w-0">
             <span className="block truncate font-display text-sm font-semibold text-white/90">
               {config.person.name}
