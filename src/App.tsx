@@ -50,6 +50,29 @@ export default function App() {
     return () => window.clearTimeout(t);
   }, []);
 
+  // The fragment can be resolved before React has rendered the target.
+  // Position the initial link after the loader and first layout are ready.
+  useEffect(() => {
+    if (loading || !window.location.hash) return;
+    let id: string;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+      return;
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
+    const frame = window.requestAnimationFrame(() => {
+      const header = document.querySelector(".glass-header");
+      const offset = (header?.getBoundingClientRect().bottom ?? 76) + 12;
+      window.scrollTo({
+        top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset),
+        behavior: "auto"
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [loading]);
+
   const [category, setCategory] = useState<PortfolioCategory>("Все");
   const ordered = useMemo(() => [...portfolioItems].sort((a, b) => {
     const hasMedia = (item: typeof a) => Boolean(item.video || item.image || item.shots?.length);
