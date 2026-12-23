@@ -8,10 +8,10 @@ type NavItem = { id: string; label: string };
 const items: NavItem[] = [
   { id: "hero", label: "Главная" },
   { id: "metrics", label: "Опыт" },
+  { id: "about", label: "Обо мне" },
   { id: "portfolio", label: "Портфолио" },
   { id: "do", label: "AI-направления" },
   { id: "pet", label: "Платежи" },
-  { id: "about", label: "Профиль" },
   { id: "tech", label: "Инструменты" },
   { id: "contacts", label: "Контакты" }
 ];
