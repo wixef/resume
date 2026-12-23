@@ -69,10 +69,10 @@ export default function BackgroundGrid({ intensity = 14 }: Props) {
         className="absolute inset-0"
         style={{
           background: `
-            radial-gradient(1200px 800px at -10% 12%, rgba(131,189,243,0.12), transparent 60%),
-            radial-gradient(1000px 760px at 110% 14%, rgba(165,169,223,0.10), transparent 62%),
-            radial-gradient(900px 720px at 50% 100%, rgba(70,110,255,0.08), transparent 65%),
-            linear-gradient(180deg, rgba(6,10,16,0.98), rgba(8,11,17,0.98))
+            radial-gradient(1200px 800px at -10% 12%, rgba(235,235,235,0.12), transparent 60%),
+            radial-gradient(1000px 760px at 110% 14%, rgba(188,188,188,0.10), transparent 62%),
+            radial-gradient(900px 720px at 50% 100%, rgba(112,112,112,0.08), transparent 65%),
+            linear-gradient(180deg, rgba(10,10,10,0.98), rgba(11,11,11,0.98))
           `
         }}
       />
@@ -95,8 +95,8 @@ export default function BackgroundGrid({ intensity = 14 }: Props) {
         style={{
           transform: "translate3d(var(--mx, 0px), var(--my, 0px), 0)",
           backgroundImage: [
-            "linear-gradient(90deg, rgba(125,175,220,0.10) 1px, transparent 1px)",
-            "linear-gradient(180deg, rgba(125,175,220,0.04) 1px, transparent 1px)"
+            "linear-gradient(90deg, rgba(168,168,168,0.10) 1px, transparent 1px)",
+            "linear-gradient(180deg, rgba(168,168,168,0.04) 1px, transparent 1px)"
           ].join(", "),
           backgroundSize: "120px 100%, 100% 120px"
         }}
@@ -107,7 +107,7 @@ export default function BackgroundGrid({ intensity = 14 }: Props) {
         style={{
           transform: "translate3d(calc(var(--mx, 0px) * 0.35), calc(var(--my, 0px) * 0.35), 0)",
           backgroundImage:
-            "radial-gradient(circle at 1px 1px, rgba(170, 210, 255, 0.45) 1px, transparent 0)",
+            "radial-gradient(circle at 1px 1px, rgba(205, 205, 205, 0.45) 1px, transparent 0)",
           backgroundSize: "26px 26px"
         }}
       />

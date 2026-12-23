@@ -11,8 +11,8 @@ export default function TechGrid({ items }: Props) {
       {items.map((t) => {
         const glow =
           t.accent === "cyan"
-            ? "shadow-[0_0_0_1px_rgba(131,189,243,0.35),0_0_28px_rgba(131,189,243,0.12)]"
-            : "shadow-[0_0_0_1px_rgba(165,169,223,0.30),0_0_28px_rgba(165,169,223,0.10)]";
+            ? "shadow-[0_0_0_1px_rgba(235,235,235,0.35),0_0_28px_rgba(235,235,235,0.12)]"
+            : "shadow-[0_0_0_1px_rgba(188,188,188,0.30),0_0_28px_rgba(188,188,188,0.10)]";
         const accentText = t.accent === "cyan" ? "text-neonCyan" : "text-neonPink";
 
         return (
@@ -30,8 +30,8 @@ export default function TechGrid({ items }: Props) {
                 style={{
                   background:
                     t.accent === "cyan"
-                      ? "rgba(131,189,243,0.10)"
-                      : "rgba(165,169,223,0.10)"
+                      ? "rgba(235,235,235,0.10)"
+                      : "rgba(188,188,188,0.10)"
                 }}
               />
             </div>

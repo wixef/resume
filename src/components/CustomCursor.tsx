@@ -78,7 +78,7 @@ export default function CustomCursor() {
         className="custom-cursor-ring pointer-events-none fixed left-0 top-0 z-[60] hidden h-9 w-9 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm md:block"
         style={{
           boxShadow:
-            "0 0 0 1px rgba(131,189,243,0.25), 0 0 18px rgba(131,189,243,0.14), 0 0 26px rgba(165,169,223,0.10)",
+            "0 0 0 1px rgba(235,235,235,0.25), 0 0 18px rgba(235,235,235,0.14), 0 0 26px rgba(188,188,188,0.10)",
           mixBlendMode: "screen"
         }}
       />
@@ -87,9 +87,9 @@ export default function CustomCursor() {
         aria-hidden
         className="custom-cursor-dot pointer-events-none fixed left-0 top-0 z-[60] hidden h-2 w-2 rounded-full md:block"
         style={{
-          background: "linear-gradient(90deg, rgba(131,189,243,1), rgba(165,169,223,1))",
+          background: "linear-gradient(90deg, rgba(235,235,235,1), rgba(188,188,188,1))",
           boxShadow:
-            "0 0 10px rgba(131,189,243,0.45), 0 0 14px rgba(165,169,223,0.25)"
+            "0 0 10px rgba(235,235,235,0.45), 0 0 14px rgba(188,188,188,0.25)"
         }}
       />
     </>

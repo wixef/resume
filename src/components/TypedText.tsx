@@ -47,7 +47,7 @@ export default function TypedText({ words, className }: Props) {
   return (
     <span className={className}>
       <span className="text-white/90">{text}</span>
-      <span className="ml-0.5 inline-block h-[1em] w-[1px] translate-y-[2px] bg-neonCyan shadow-[0_0_16px_rgba(131,189,243,0.65)]" />
+      <span className="ml-0.5 inline-block h-[1em] w-[1px] translate-y-[2px] bg-neonCyan shadow-[0_0_16px_rgba(235,235,235,0.65)]" />
     </span>
   );
 }

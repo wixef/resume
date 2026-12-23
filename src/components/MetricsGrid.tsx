@@ -26,8 +26,8 @@ export default function MetricsGrid({ items }: Props) {
                 style={{
                   background:
                     item.accent === "cyan"
-                      ? "rgba(131,189,243,0.10)"
-                      : "rgba(165,169,223,0.10)"
+                      ? "rgba(235,235,235,0.10)"
+                      : "rgba(188,188,188,0.10)"
                 }}
               />
             </div>

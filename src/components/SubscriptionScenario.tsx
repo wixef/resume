@@ -267,12 +267,12 @@ export default function SubscriptionScenario() {
 
       <div className="order-1 mx-auto w-full max-w-[340px] sm:max-w-[390px] xl:order-2">
         <div className="relative">
-          <div className="pointer-events-none absolute -inset-4 rounded-[40px] bg-[radial-gradient(circle_at_50%_20%,rgba(131,189,243,0.10),transparent_40%),radial-gradient(circle_at_50%_85%,rgba(165,169,223,0.08),transparent_42%)] blur-2xl" />
-        <div className="relative flex h-[min(68svh,640px)] min-h-[500px] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#17212b] shadow-[0_26px_70px_rgba(0,0,0,0.42)] sm:h-[min(74svh,760px)] sm:min-h-[560px] sm:rounded-[34px]">
-          <div className="border-b border-white/6 bg-[#223242] px-3 py-2 sm:px-4">
+          <div className="pointer-events-none absolute -inset-4 rounded-[40px] bg-[radial-gradient(circle_at_50%_20%,rgba(235,235,235,0.10),transparent_40%),radial-gradient(circle_at_50%_85%,rgba(188,188,188,0.08),transparent_42%)] blur-2xl" />
+        <div className="relative flex h-[min(68svh,640px)] min-h-[500px] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#202020] shadow-[0_26px_70px_rgba(0,0,0,0.42)] sm:h-[min(74svh,760px)] sm:min-h-[560px] sm:rounded-[34px]">
+          <div className="border-b border-white/6 bg-[#303030] px-3 py-2 sm:px-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="grid h-9 w-9 place-items-center rounded-full bg-[#2b5278] text-sm font-semibold text-white shadow-[0_6px_18px_rgba(0,0,0,0.16)] sm:h-10 sm:w-10">
+                <div className="grid h-9 w-9 place-items-center rounded-full bg-[#4c4c4c] text-sm font-semibold text-white shadow-[0_6px_18px_rgba(0,0,0,0.16)] sm:h-10 sm:w-10">
                   OA
                 </div>
                 <div>
@@ -291,14 +291,14 @@ export default function SubscriptionScenario() {
             </div>
           </div>
 
-          <div className="flex min-h-0 flex-1 flex-col bg-[#0f1720] p-2.5 sm:p-3">
+          <div className="flex min-h-0 flex-1 flex-col bg-[#161616] p-2.5 sm:p-3">
             <div className="overflow-hidden rounded-[24px] border border-white/8 bg-black">
-              <div className="flex w-full aspect-[16/9] max-h-[7rem] items-center justify-center bg-[radial-gradient(circle_at_top,rgba(78,138,255,0.28),transparent_42%),linear-gradient(180deg,#132130_0%,#070b10_100%)] sm:max-h-[8.5rem]">
+              <div className="flex w-full aspect-[16/9] max-h-[7rem] items-center justify-center bg-[radial-gradient(circle_at_top,rgba(134,134,134,0.28),transparent_42%),linear-gradient(180deg,#1f1f1f_0%,#0b0b0b_100%)] sm:max-h-[8.5rem]">
                 <div className="text-center">
-                  <div className="text-2xl font-black uppercase tracking-[-0.05em] text-white drop-shadow-[0_0_18px_rgba(78,138,255,0.35)] md:text-4xl">
+                  <div className="text-2xl font-black uppercase tracking-[-0.05em] text-white drop-shadow-[0_0_18px_rgba(134,134,134,0.35)] md:text-4xl">
                     SUBSCRIPTION
                   </div>
-                  <div className="mt-1 text-xs font-semibold uppercase tracking-[0.35em] text-[#7ec8ff] md:mt-2 md:text-base">
+                  <div className="mt-1 text-xs font-semibold uppercase tracking-[0.35em] text-[#bcbcbc] md:mt-2 md:text-base">
                     access
                   </div>
                 </div>
@@ -318,13 +318,13 @@ export default function SubscriptionScenario() {
                       transition={{ duration: 0.2 }}
                       className={
                         message.from === "user"
-                        ? "ml-auto max-w-[88%] rounded-[18px] rounded-br-md bg-[#2b5278] px-3 py-2 text-white shadow-[0_8px_18px_rgba(0,0,0,0.14)] sm:px-3.5 sm:py-2.5"
-                        : "mr-auto max-w-[88%] rounded-[18px] rounded-bl-md bg-[#1f2c39] px-3 py-2 text-white shadow-[0_8px_18px_rgba(0,0,0,0.14)] sm:px-3.5 sm:py-2.5"
+                        ? "ml-auto max-w-[88%] rounded-[18px] rounded-br-md bg-[#4c4c4c] px-3 py-2 text-white shadow-[0_8px_18px_rgba(0,0,0,0.14)] sm:px-3.5 sm:py-2.5"
+                        : "mr-auto max-w-[88%] rounded-[18px] rounded-bl-md bg-[#2a2a2a] px-3 py-2 text-white shadow-[0_8px_18px_rgba(0,0,0,0.14)] sm:px-3.5 sm:py-2.5"
                       }
                     >
                       <div className="whitespace-pre-line text-[13px] leading-relaxed text-white/92 sm:text-[14px]">
                         {message.accent === "violet" ? (
-                          <span className="inline-block rounded-xl bg-[#5b478f] px-3 py-2 text-white">
+                          <span className="inline-block rounded-xl bg-[#505050] px-3 py-2 text-white">
                             {message.text}
                           </span>
                         ) : (
@@ -345,7 +345,7 @@ export default function SubscriptionScenario() {
                     key={button.id}
                     type="button"
                     onClick={button.onClick}
-                    className="rounded-[14px] border border-white/6 bg-[#223242] px-4 py-2 text-center text-[14px] font-semibold text-white/94 transition hover:bg-[#284056] sm:py-2.5 sm:text-[15px]"
+                    className="rounded-[14px] border border-white/6 bg-[#303030] px-4 py-2 text-center text-[14px] font-semibold text-white/94 transition hover:bg-[#3c3c3c] sm:py-2.5 sm:text-[15px]"
                   >
                     {button.label}
                   </button>

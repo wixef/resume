@@ -139,7 +139,7 @@ export default function NavBar() {
               onClick={() => setOpen(false)}
             />
             <div className="relative z-10 px-3 pb-3 md:px-8 xl:px-14">
-              <div className="glass-panel rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(28,36,50,0.98),rgba(18,24,35,0.96))] p-3">
+              <div className="glass-panel rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(35,35,35,0.98),rgba(24,24,24,0.96))] p-3">
                 <div className="grid gap-1">
                   {nav.map((it) => (
                     <button
