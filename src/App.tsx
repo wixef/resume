@@ -129,7 +129,11 @@ export default function App() {
             </div>
 
             <motion.div initial={false} animate={{ opacity: 1 }} className="order-2 min-w-0 w-full lg:order-none">
-              <HeroShowcase onCase={(id) => {
+              <HeroShowcase items={ordered} onVideo={(id) => {
+                setCategory("Все");
+                const videoIndex = ordered.findIndex(item => item.id === id && item.video);
+                if (videoIndex >= 0) setViewerIndex(videoIndex);
+              }} onCase={(id) => {
                 setCategory("Все");
                 setViewerIndex(null);
                 window.requestAnimationFrame(() => window.requestAnimationFrame(() => scrollToId(id, "auto")));

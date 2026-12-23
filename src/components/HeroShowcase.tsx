@@ -1,29 +1,53 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { portfolioItems } from "@/data/portfolio";
+import type { PortfolioItem } from "@/data/portfolio";
 import { cn } from "@/lib/cn";
 
-const featured = [
-  { id: "osk-studio", title: "OSK Studio", type: "Свой бизнес · Founder", line: "Студия разработки и автоматизации. Клиентские проекты, собственные продукты и команда." },
-  { id: "osk-ai", title: "OSK AI / Оскар", type: "Собственный продукт · Applied AI", line: "Десктопный AI-ассистент: агентные режимы, инструменты, локальные и облачные модели." },
-  { id: "osk-platform", title: "OSK Platform", type: "Система для бизнеса · Operations", line: "CRM, Genesis и Control: внутренний цикл работы студии от лида до запуска сайта." },
-  { id: "osk-leads", title: "OSK Leads", type: "AI-автоматизация · Sales", line: "Поиск клиентов, AI-оценка потенциальных лидов и управление воронкой." },
-  { id: "osk-ai-logistics", title: "OSK AI Logistics", type: "AI-автоматизация · Logistics", line: "От текста заявки до проверенного расчёта стоимости перевозки и предложения." },
-  { id: "osk-ai-documents", title: "OSK AI Documents", type: "Командная работа · Document AI", line: "Структурированное извлечение данных, сверка документа и экспорт после подтверждения." },
-  { id: "osk-ai-support", title: "OSK AI Support", type: "Командная работа · Customer support", line: "Классификация обращений, база знаний, черновики ответов и эскалация." },
-].flatMap(meta => {
-  const item = portfolioItems.find(p => p.id === meta.id);
-  const shot = item?.shots?.[0];
-  return item && shot ? [{...meta, src: shot.src}] : [];
-});
+const captions: Record<string, { type: string; line: string }> = {
+  "osk-studio": { type: "Свой бизнес · Founder", line: "Студия разработки и автоматизации. Клиентские проекты, собственные продукты и команда." },
+  "osk-ai": { type: "Собственный продукт · Applied AI", line: "Десктопный AI-ассистент: агентные режимы, инструменты, локальные и облачные модели." },
+  "osk-platform": { type: "Система для бизнеса · Operations", line: "CRM, Genesis и Control: внутренний цикл работы студии от лида до запуска сайта." },
+  "osk-leads": { type: "AI-автоматизация · Sales", line: "Поиск клиентов, AI-оценка потенциальных лидов и управление воронкой." },
+  "osk-ai-logistics": { type: "AI-автоматизация · Logistics", line: "От текста заявки до проверенного расчёта стоимости перевозки и предложения." },
+  "osk-ai-documents": { type: "Командная работа · Document AI", line: "Структурированное извлечение данных, сверка документа и экспорт после подтверждения." },
+  "osk-ai-support": { type: "Командная работа · Customer support", line: "Классификация обращений, база знаний, черновики ответов и эскалация." },
+  "osk-audio": { type: "Собственный продукт · macOS", line: "Автоматизация коммуникаций: аудиосценарии и глобальные горячие клавиши." },
+  "osk-ai-code-reviewer": { type: "Инженерный инструмент · AI", line: "Анализ изменений кода с привязкой к строкам, тестам и ручной проверкой." },
+  "clothes-custom": { type: "Коммерческий проект · E-commerce", line: "Интернет-магазин с интерактивным конструктором принтов для одежды." },
+  "centr-shtor": { type: "Коммерческий проект · E-commerce", line: "Каталог штор и текстиля, карточки товаров и адаптивные разделы." },
+  "elisheba": { type: "Коммерческий проект · E-commerce", line: "Интернет-магазин косметики с мобильной версией и каталогом." },
+  "pobeda-cinema": { type: "Коммерческий проект · Web", line: "Сайт кинотеатра с расписанием и сценарием бронирования билетов." },
+  "billposter": { type: "Коммерческий проект · Web", line: "Сервис наружной рекламы с калькулятором стоимости." },
+  "sib-lombard": { type: "Коммерческий проект · Web", line: "Сайт ломбарда с калькулятором предварительной оценки залога." },
+  "kislorod": { type: "Коммерческий проект · Media", line: "Промо-сайт медийного проекта с адаптивной подачей." },
+  "master-sborki": { type: "Коммерческий проект · Web", line: "Сайт услуг по сборке мебели и оборудования с формой заявки." },
+  "portfolio-site": { type: "Веб-проект · Portfolio", line: "Персональное портфолио с презентацией работ и анимацией интерфейса." },
+};
+
+function VideoPreview({ url, poster, active, title }: {url:string; poster?:string; active:boolean; title:string}) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (active && !window.matchMedia("(pointer: coarse)").matches) void video.play().catch(() => {});
+    else video.pause();
+    return () => video.pause();
+  }, [active, url]);
+  return <video ref={ref} src={url} poster={poster} muted loop playsInline preload="none" aria-label={`Видео: ${title}`} className="block h-full w-full object-contain" />;
+}
 
 function Chevron({ next }: {next?: boolean}) {
   return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={next ? "m10 6 6 6-6 6" : "m14 6-6 6 6 6"}/></svg>;
 }
 
-const time = 6200;
-
-export default function HeroShowcase({ onCase }: {onCase: (id: string) => void}) {
+export default function HeroShowcase({ items, onCase, onVideo }: {items: PortfolioItem[]; onCase: (id: string) => void; onVideo: (id: string) => void}) {
+  // The hero and portfolio use the same ranked collection. Every project with
+  // a real image or video appears automatically, and media-less rows stay text-only.
+  const featured = useMemo(() => items.filter(item => item.shots?.length || item.image || item.video).map(item => ({
+    ...item,
+    src: item.shots?.[0]?.src ?? item.image ?? item.poster,
+    ...((captions[item.id]) ?? {type: item.category, line: item.description}),
+  })), [items]);
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [playing, setPlaying] = useState(true);
@@ -35,6 +59,7 @@ export default function HeroShowcase({ onCase }: {onCase: (id: string) => void})
   const inView = useInView(root, { amount: 0.3 });
   const item = featured[index];
   const count = featured.length;
+  const time = item?.video ? 9000 : 6200;
   const running = playing && !reduced && inView && !hovering && !focusWithin;
   useEffect(() => {
     if (!running || count < 2) return;
@@ -43,7 +68,7 @@ export default function HeroShowcase({ onCase }: {onCase: (id: string) => void})
       setIndex(current => (current+1) % count);
     }, time);
     return () => window.clearTimeout(timer);
-  }, [running, count, index]);
+  }, [running, count, index, time]);
   if (!item) return null;
   const choose = (i: number) => {
     setDirection(i >= index ? 1 : -1);
@@ -76,19 +101,19 @@ export default function HeroShowcase({ onCase }: {onCase: (id: string) => void})
   return (
     <div ref={root} role="region" aria-roledescription="карусель" aria-label="Избранные проекты" onKeyDown={key} onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)} onFocusCapture={() => setFocusWithin(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocusWithin(false); }} className="relative min-w-0 w-full">
       <div className="mb-3 flex items-center justify-between gap-3 md:mb-4">
-        <h2 className="text-[11px] font-semibold uppercase tracking-[.16em] text-white/70 md:text-xs">Избранные работы</h2>
+        <h2 className="text-[11px] font-semibold uppercase tracking-[.16em] text-white/70 md:text-xs">Проекты · фото и видео</h2>
         <span className="font-mono text-xs tabular-nums text-white/55">{String(index+1).padStart(2,"0")} <span className="text-white/30">/</span> {String(count).padStart(2,"0")}</span>
       </div>
       <div className="relative overflow-hidden rounded-[18px] border border-white/15 bg-[#0b0b0b] shadow-[0_24px_70px_rgba(0,0,0,.4)] md:rounded-[24px]">
         <div className="relative flex aspect-[16/10] w-full lg:max-h-[52svh] touch-pan-y select-none items-center justify-center bg-[#0b0b0b]" onPointerDown={pointerStart} onPointerUp={pointerEnd} onPointerCancel={()=>{swipe.current=null}}>
           <AnimatePresence initial={false} custom={direction}>
             <motion.div key={item.id} custom={direction} variants={variants} initial={reduced ? false : "enter"} animate="center" exit={reduced ? "center" : "exit"} transition={{duration:reduced ? 0 : .42,ease:[.22,1,.36,1]}} className="absolute inset-0">
-              <img src={item.src} alt={`${item.title} — рабочий интерфейс`} className="block h-full w-full object-contain" draggable={false} fetchPriority={index === 0 ? "high" : "auto"}/>
+              {item.video && !reduced ? <VideoPreview url={item.video} poster={item.src} active={inView} title={item.title}/> : <img src={item.src} alt={`${item.title} — рабочий интерфейс`} className="block h-full w-full object-contain" draggable={false} fetchPriority={index === 0 ? "high" : "auto"}/> }
             </motion.div>
           </AnimatePresence>
         </div>
       </div>
-      <div className="mt-3 grid grid-cols-7 gap-1.5" aria-label="Выбрать проект">
+      <div className="mt-3 grid gap-1 md:gap-1.5" style={{gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))`}} aria-label="Выбрать проект">
         {featured.map((f,i)=><button key={f.id} type="button" aria-label={`Показать ${f.title}`} aria-pressed={i===index} title={f.title} onClick={()=>choose(i)} className="group relative flex h-5 min-w-0 items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
           <span className={cn("relative block h-[3px] w-full overflow-hidden rounded-full bg-white/15 transition group-hover:bg-white/35",i===index && !running && "bg-white/90")}>
             {i===index && running && <motion.span key={`${index}-${running}`} className="absolute inset-0 origin-left rounded-full bg-white" initial={{scaleX:0}} animate={{scaleX:1}} transition={{duration:time/1000,ease:"linear"}}/>}
@@ -111,7 +136,10 @@ export default function HeroShowcase({ onCase }: {onCase: (id: string) => void})
           <button type="button" className={arrowClass} aria-label="Следующий проект" onClick={()=>choose(index+1)}><Chevron next/></button>
         </div>
       </div>
-      <button type="button" onClick={()=>{setPlaying(false);onCase(item.id)}} className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-white/88 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">Подробнее о проекте <span aria-hidden="true">↗</span></button>
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button type="button" onClick={()=>{setPlaying(false);onCase(item.id)}} className="inline-flex items-center gap-1.5 text-sm font-medium text-white/88 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">Подробнее о проекте <span aria-hidden="true">↗</span></button>
+        {item.video && <button type="button" onClick={()=>{setPlaying(false);onVideo(item.id)}} className="inline-flex items-center gap-1.5 text-sm font-medium text-white/88 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><span aria-hidden="true">▶</span> Смотреть видео</button>}
+      </div>
     </div>
   );
 }
