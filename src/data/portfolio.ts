@@ -253,7 +253,8 @@ export const portfolioItems: PortfolioItem[] = [
     description:
       "Интернет-магазин с каталогом и карточками товаров, адаптированный для мобильных устройств.",
     stack: ["E-commerce", "Каталог", "Mobile First"],
-    video: asset("/works/elisheba.mp4")
+    video: asset("/works/elisheba.mp4"),
+    poster: asset("/works/posters/elisheba.mp4.png")
   },
 {
     id: "clothes-custom",

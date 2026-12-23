@@ -1,13 +1,10 @@
-import { useRef, useState } from "react";
+import ShotGallery from "@/components/ShotGallery";
 import type { PortfolioItem } from "@/data/portfolio";
 import { cn } from "@/lib/cn";
 
 export default function FeaturedCaseCard({ item }: {item: PortfolioItem}) {
   const info = item.caseStudy!;
   const shots = item.shots ?? [];
-  const [selected, setSelected] = useState(() => shots.length > 1 && window.matchMedia("(max-width: 640px)").matches ? 1 : 0);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const shot = shots[selected];
   const palette = {
     text: "text-neutral-200",
     border: "border-neutral-300/20",
@@ -26,19 +23,7 @@ export default function FeaturedCaseCard({ item }: {item: PortfolioItem}) {
       </header>
       <div className="mt-5 grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] xl:items-start xl:gap-8 md:mt-7">
         <div className="min-w-0">
-          {shot && <>
-            <button type="button" className="group relative block w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d0d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" onClick={() => dialog.current?.showModal()} aria-label={`Увеличить: ${shot.label}`}>
-              <img src={shot.src} alt={`${item.title}: ${shot.label}`} className={cn("mx-auto block max-h-[34rem] w-full object-contain", selected > 0 && "max-w-[360px]")} loading="lazy" />
-              <span className="absolute bottom-3 right-3 rounded-lg bg-black/75 px-3 py-1.5 text-xs text-white/85">Увеличить ↗</span>
-            </button>
-            <div className="mt-2 flex flex-wrap gap-2" aria-label="Скриншоты проекта">
-              {shots.map((s, i) => <button key={s.src} type="button" aria-pressed={i === selected} onClick={() => setSelected(i)} className={cn("min-h-11 rounded-xl border px-3 py-2 text-xs md:text-sm", i === selected ? "border-white/30 bg-white/10 text-white" : "border-white/10 text-white/60 hover:text-white")}>{i === 0 ? "Рабочий экран" : i === 1 ? "Мобильный экран" : s.label}</button>)}
-            </div>
-            <dialog ref={dialog} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }} className="m-auto max-h-[96dvh] w-[96vw] max-w-[1500px] overflow-auto rounded-2xl border border-white/20 bg-[#131313] p-3 text-white backdrop:bg-black/85">
-              <div className="flex items-center justify-between gap-3 pb-3 text-sm text-white/70"><span>{shot.label}</span><button autoFocus type="button" onClick={() => dialog.current?.close()} className="min-h-11 shrink-0 rounded-xl bg-white/10 px-4 text-white">Закрыть</button></div>
-              <img src={shot.src} alt={`${item.title}: ${shot.label}`} className="mx-auto max-h-[80dvh] max-w-full object-contain" />
-            </dialog>
-          </>}
+          {shots.length > 0 && <ShotGallery title={item.title} shots={shots} preferMobile />}
           {info.diagram && <div className={cn("rounded-2xl border bg-[#131313] p-5 md:p-8", palette.border)} aria-label="Схема процесса проекта">
             <div className="flex items-center justify-between gap-3"><span className={cn("text-xs font-semibold tracking-widest uppercase", accent)}>OSK AI / WORKFLOW</span><span className="rounded-full border border-white/15 px-3 py-1 text-[11px] text-white/65">Закрытый репозиторий</span></div>
             <div className="mt-4 flex items-center gap-3"><img src={info.icon} alt="" width={44} height={44}/><h4 className="text-lg font-semibold text-white/95 md:text-2xl">Обработка документов</h4></div>

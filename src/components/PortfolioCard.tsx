@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import type { PortfolioItem } from "@/data/portfolio";
 import { cn } from "@/lib/cn";
+import ShotGallery from "@/components/ShotGallery";
 
 type Props = {
   item: PortfolioItem;
@@ -11,36 +12,10 @@ type Props = {
 
 export default function PortfolioCard({ item, index, onOpen }: Props) {
   const subtitle = useMemo(() => item.stack.slice(0, 3).join(" · "), [item.stack]);
-  const shots = item.shots ?? [];
+  const shots = item.shots ?? (item.image ? [{ src: item.image, label: "Рабочий экран" }] : []);
   const hasShots = shots.length > 0;
-  const [shotIndex, setShotIndex] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
-  const [zoomOpen, setZoomOpen] = useState(false);
-  const activeShot = shots[Math.min(shotIndex, Math.max(shots.length - 1, 0))];
-  const dragX = useRef<number | null>(null);
   const reverse = index % 2 === 1;
   const showMedia = Boolean(item.video) || hasShots;
-
-  const stepShot = (delta: number) => {
-    if (shots.length < 2) return;
-    setShotIndex((current) => (current + delta + shots.length) % shots.length);
-  };
-  useEffect(() => {
-    if (!autoPlay || shots.length < 2) return;
-    const timer = window.setInterval(() => {
-      setShotIndex((current) => (current + 1) % shots.length);
-    }, 2000);
-    return () => window.clearInterval(timer);
-  }, [autoPlay, shots.length]);
-
-  useEffect(() => {
-    if (!zoomOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setZoomOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [zoomOpen]);
 
   const mediaRef = useRef<HTMLDivElement | null>(null);
   const previewVideoRef = useRef<HTMLVideoElement | null>(null);
@@ -78,6 +53,7 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
 
   return (
     <motion.div
+      id={item.id}
       className="min-w-0"
       initial={false}
       animate={{ opacity: 1, y: 0 }}
@@ -147,75 +123,8 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
                 </div>
               )}
             </button>
-          ) : activeShot ? (
-            <div
-              className="glass-soft relative min-w-0 overflow-hidden rounded-[28px] border border-white/10 bg-[#0b0b0b]"
-              onPointerDown={(event) => {
-                dragX.current = event.clientX;
-              }}
-              onPointerUp={(event) => {
-                if (dragX.current === null) return;
-                const delta = event.clientX - dragX.current;
-                dragX.current = null;
-                if (delta > 48) stepShot(-1);
-                else if (delta < -48) stepShot(1);
-              }}
-              onPointerCancel={() => {
-                dragX.current = null;
-              }}
-            >
-              <button type="button" className="flex w-full items-center justify-center cursor-zoom-in" onClick={() => setZoomOpen(true)} aria-label="Увеличить скриншот">
-                <img
-                  key={activeShot.src}
-                  src={activeShot.src}
-                  alt={`${item.title}: ${activeShot.label}`}
-                  className="block max-h-[34rem] w-full object-contain"
-                  loading="lazy"
-                  draggable={false}
-                />
-              </button>
-              {zoomOpen ? (
-                <div className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-black/90 p-4 backdrop-blur-xl" onClick={() => setZoomOpen(false)}>
-                  <button type="button" className="absolute right-5 top-5 rounded-full bg-white/10 px-4 py-2 text-white" onClick={() => setZoomOpen(false)}>Закрыть ✕</button>
-                  <img src={activeShot.src} alt={`${item.title}: ${activeShot.label}`} className="max-h-full max-w-full object-contain" onClick={(event) => event.stopPropagation()} />
-                </div>
-              ) : null}
-              {shots.length > 1 ? (
-                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/80 to-transparent px-3 pb-3 pt-10">
-                  <button
-                    type="button"
-                    onClick={() => { setAutoPlay(false); stepShot(-1); }}
-                    className="glass-pill grid h-9 w-9 place-items-center rounded-full text-sm text-white/85"
-                    aria-label="Предыдущий скриншот"
-                  >
-                    ←
-                  </button>
-                  <div className="flex items-center gap-2">
-                    {shots.map((shot, shotIdx) => (
-                      <button
-                        key={shot.src}
-                        type="button"
-                        onClick={() => { setAutoPlay(false); setShotIndex(shotIdx); }}
-                        aria-label={shot.label}
-                        className={cn(
-                          "h-1.5 rounded-full transition",
-                          shotIdx === shotIndex ? "w-6 bg-neonCyan" : "w-1.5 bg-white/40"
-                        )}
-                      />
-                    ))}
-                    <span className="ml-1 text-[11px] text-white/70">{activeShot.label}</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => { setAutoPlay(false); stepShot(1); }}
-                    className="glass-pill grid h-9 w-9 place-items-center rounded-full text-sm text-white/85"
-                    aria-label="Следующий скриншот"
-                  >
-                    →
-                  </button>
-                </div>
-              ) : null}
-            </div>
+          ) : hasShots ? (
+            <ShotGallery title={item.title} shots={shots} />
           ) : null}
         </div>
         ) : null}

@@ -5,8 +5,7 @@ import CustomCursor from "@/components/CustomCursor";
 import NeonLoader from "@/components/NeonLoader";
 import NavBar from "@/components/NavBar";
 import Section from "@/components/Section";
-import Counter from "@/components/Counter";
-import HeroArchitecture from "@/components/HeroArchitecture";
+import HeroShowcase from "@/components/HeroShowcase";
 import TechGrid from "@/components/TechGrid";
 import FeaturedCaseCard from "@/components/FeaturedCaseCard";
 import PortfolioCard from "@/components/PortfolioCard";
@@ -27,11 +26,12 @@ const projectPriority = [
   "subscription-service", "hr-crm", "tiktok-publisher", "llm-assistant", "osk-studio"
 ];
 
-function scrollToId(id: string) {
+function scrollToId(id: string, behavior: ScrollBehavior = "smooth") {
   const el = document.getElementById(id);
   if (!el) return;
-  const y = el.getBoundingClientRect().top + window.scrollY - 72;
-  window.scrollTo({ top: y, behavior: "smooth" });
+  const offset = (document.querySelector(".glass-header")?.getBoundingClientRect().bottom ?? 76) + 12;
+  const y = el.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: y, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : behavior });
 }
 
 function isGitHubPagesHost() {
@@ -100,111 +100,54 @@ export default function App() {
             className="hero-shell flex w-full flex-col justify-start px-4 py-7 md:px-8 md:py-12 xl:px-10"
             style={{ minHeight: "calc(100svh - 5.25rem)" }}
           >
-          <div className="grid items-start gap-8 xl:grid-cols-[1.2fr_0.8fr] xl:gap-12">
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="glass-pill inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full px-3 py-2 text-xs text-white/70 sm:px-4 sm:text-sm">
-                <span className="h-2.5 w-2.5 rounded-full bg-neonCyan shadow-[0_0_20px_rgba(235,235,235,0.75)]" />
-                <span className="font-display tracking-wide">AI Automation / Applied AI</span>
-                <span className="text-white/35">/</span>
-                <span className="text-white/55">Основатель OSK Studio · удалёнка</span>
+          <div className="grid min-w-0 items-center gap-7 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-8 xl:gap-12">
+            <div className="contents lg:block lg:min-w-0">
+              <div className="order-1 min-w-0">
+              <div className="glass-pill inline-flex max-w-full flex-wrap items-center gap-2 rounded-full px-3 py-2 text-xs text-white/75 md:px-4 md:text-sm">
+                <span className="h-2 w-2 rounded-full bg-white shadow-[0_0_14px_rgba(255,255,255,.55)]" />
+                <span>Основатель OSK Studio</span><span className="text-white/35">/</span><span className="text-white/65">Applied AI</span>
               </div>
 
-              <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-white md:mt-7 md:text-7xl">
-                <span
-                  className="glitch glitch-static"
-                  data-text="Олег. AI Automation Engineer."
-                >
-                  Олег. AI Automation Engineer.
-                </span>
+              <h1 className="mt-4 font-display text-[clamp(2rem,4.2vw,4.2rem)] font-semibold leading-[1.05] tracking-tight text-white">
+                <span className="block text-white/70">Олег.</span>
+                <span className="block">AI Automation Engineer</span>
               </h1>
-
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70 md:mt-5 md:text-xl">
-                Проектирую и собираю AI-инструменты и автоматизацию бизнес-процессов: интегрирую LLM в приложения, связываю модели с API и рабочими сценариями, создаю AI-ассистентов и browser-автоматизацию.
-                <span className="text-white/60">
-                  {" "}Практика — собственные AI-продукты, AI-оценка лидов и автоматизация реальных операций. 100+ проектов, 4 года разработки и запуска цифровых продуктов.
-                </span>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
+                Создаю прикладные AI-системы и автоматизации: агенты, LLM-интеграции, API, рабочие инструменты. Как основатель OSK Studio довожу проекты от бизнес-задачи до работающего продукта.
               </p>
-
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <div className="glass-panel rounded-[24px] px-4 py-3 md:rounded-[28px] md:px-5 md:py-4">
-                  <div className="text-sm text-white/50">Специализация</div>
-                  <div className="mt-2 min-h-[2.5rem] font-display text-base tracking-tight text-white/90 md:min-h-[3rem] md:text-xl">
-                    AI-автоматизация
-                  </div>
+              </div>
+              <div className="order-3 min-w-0 lg:mt-5">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] p-3 md:p-4">
+                  <div className="font-display text-xl font-semibold tracking-tight text-white md:text-3xl">100+</div>
+                  <div className="mt-1 text-[11px] leading-snug text-white/60 md:text-xs">Цифровых проектов</div>
                 </div>
-
-                <div className="glass-panel rounded-[24px] px-4 py-3 md:rounded-[28px] md:px-5 md:py-4">
-                  <div className="text-sm text-white/50">Проектов</div>
-                  <div className="mt-2 font-display text-xl text-white/90 md:text-3xl">
-                    <Counter to={100} suffix="+" />
-                  </div>
+                <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] p-3 md:p-4">
+                  <div className="font-display text-xl font-semibold tracking-tight text-white md:text-3xl">4 года</div>
+                  <div className="mt-1 text-[11px] leading-snug text-white/60 md:text-xs">Практики</div>
                 </div>
-
-                <div className="glass-panel rounded-[24px] px-4 py-3 md:rounded-[28px] md:px-5 md:py-4">
-                  <div className="text-sm text-white/50">Опыт</div>
-                  <div className="mt-2 font-display text-xl text-white/90 md:text-3xl">
-                    <Counter to={4} suffix=" года" />
-                  </div>
+                <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] p-3 md:p-4">
+                  <div className="font-display text-xl font-semibold tracking-tight text-white md:text-3xl">{portfolioItems.length}</div>
+                  <div className="mt-1 text-[11px] leading-snug text-white/60 md:text-xs">Работы в портфолио</div>
                 </div>
               </div>
-
-              <div className="mt-5 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
-                <button
-                  type="button"
-                  onClick={() => scrollToId("portfolio")}
-                  className="glass-pill rounded-3xl px-6 py-3.5 text-base text-white/85 transition hover:bg-white/10"
-                >
-                  Портфолио
-                </button>
-                <a
-                  href={config.links.telegram}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="glass-pill rounded-3xl px-6 py-3.5 text-base text-white/85 transition hover:bg-white/10"
-                >
-                  Telegram
-                </a>
-                <a
-                  href={config.links.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="glass-pill rounded-3xl px-6 py-3.5 text-base text-white/85 transition hover:bg-white/10"
-                >
-                  GitHub
-                </a>
-                <button
-                  type="button"
-                  onClick={() => scrollToId("contacts")}
-                  className="glass-pill rounded-3xl px-6 py-3.5 text-base text-white/75 transition hover:bg-white/10"
-                >
-                  Написать
-                </button>
+              <div className="mt-5 flex flex-wrap gap-2 md:gap-3">
+                <button type="button" onClick={() => scrollToId("portfolio")} className="rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-neutral-950 transition hover:bg-neutral-200 md:px-5 md:text-base">Все проекты ↗</button>
+                <a href={config.links.telegram} target="_blank" rel="noreferrer" className="glass-pill rounded-2xl px-4 py-3 text-sm text-white/90 transition hover:bg-white/10 md:px-5 md:text-base">Telegram</a>
+                <a href={config.links.github} target="_blank" rel="noreferrer" className="glass-pill rounded-2xl px-4 py-3 text-sm text-white/90 transition hover:bg-white/10 md:px-5 md:text-base">GitHub</a>
               </div>
-
-              <div className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-xl">
-                <div className="flex flex-wrap gap-x-6 gap-y-2">
-                  <span className="text-white/85">LLM-ассистенты</span>
-                  <span className="text-white/35">/</span>
-                  <span className="text-white/85">AI-интеграции</span>
-                  <span className="text-white/35">/</span>
-                  <span className="text-white/85">Бизнес-автоматизация</span>
-                  <span className="text-white/35">/</span>
-                  <span className="text-white/85">API и инструменты</span>
-                </div>
+              <div className="mt-4 flex flex-wrap gap-x-2 gap-y-1 text-xs leading-relaxed text-white/60 md:text-sm">
+                <span>LLM-ассистенты</span><span aria-hidden="true">·</span><span>AI-интеграции</span><span aria-hidden="true">·</span><span>Автоматизация</span>
               </div>
-            </motion.div>
+              </div>
+            </div>
 
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45, delay: 0.02 }}
-              className="pointer-events-none order-last mx-auto hidden w-full max-w-[180px] justify-center sm:pointer-events-auto sm:flex sm:max-w-[400px] md:max-w-[445px] xl:order-none"
-            >
-              <HeroArchitecture />
+            <motion.div initial={false} animate={{ opacity: 1 }} className="order-2 min-w-0 w-full lg:order-none">
+              <HeroShowcase onCase={(id) => {
+                setCategory("Все");
+                setViewerIndex(null);
+                window.requestAnimationFrame(() => window.requestAnimationFrame(() => scrollToId(id, "auto")));
+              }} />
             </motion.div>
           </div>
           </div>
