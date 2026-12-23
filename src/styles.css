@@ -433,3 +433,32 @@ html.viewer-open .custom-cursor-dot {
 .ai-architecture-review{display:flex;align-items:center;gap:7px;margin-top:13px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);font-size:10px;color:#cfcfcf;line-height:1.4}.ai-architecture-review svg{width:15px;height:15px}.ai-architecture-review b{font-weight:550;color:#b3b3b3}.ai-architecture-footer{display:flex;justify-content:space-between;gap:8px;padding:11px 19px;border-top:1px solid rgba(255,255,255,.07);white-space:normal;font-size:9px;line-height:1.4}.ai-architecture-footer span{white-space:nowrap}
 @media (max-width:767px){.ai-architecture-title{padding:13px 15px}.ai-architecture-inner{padding:13px 15px}.ai-architecture-core{padding:12px}.ai-architecture-merge{height:24px}.ai-architecture-merge i{height:10px}.ai-architecture-merge b{top:10px;height:14px}.ai-architecture-footer{padding:9px 15px}}
 @media (prefers-reduced-motion:reduce){.ai-architecture *{animation:none!important;transition:none!important}}
+
+
+/* Native modal viewer sits in the browser top layer: show its native cursor. */
+html.photo-viewer-open .custom-cursor-ring,
+html.photo-viewer-open .custom-cursor-dot {
+  opacity: 0 !important;
+}
+html.cursor-none .shot-gallery-dialog,
+html.cursor-none .shot-gallery-dialog * {
+  cursor: auto !important;
+}
+html.cursor-none .shot-gallery-dialog button,
+html.cursor-none .shot-gallery-dialog button * {
+  cursor: pointer !important;
+}
+.shot-gallery-dialog::backdrop {
+  background: rgba(8, 8, 8, .91);
+  backdrop-filter: blur(14px);
+}
+.shot-gallery-dialog[open] .photo-viewer-frame {
+  animation: photo-viewer-in .22s ease-out both;
+}
+@keyframes photo-viewer-in {
+  from { opacity: 0; transform: scale(.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-gallery-dialog[open] .photo-viewer-frame { animation: none; }
+}
