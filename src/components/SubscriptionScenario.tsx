@@ -26,7 +26,7 @@ function pushMessages(current: Msg[], next: Msg[]) {
   return [...current, ...next];
 }
 
-export default function BotChatDemo() {
+export default function SubscriptionScenario() {
   const [messages, setMessages] = useState<Msg[]>(initialMessages);
   const [step, setStep] = useState<Step>("idle");
   const messagesViewportRef = useRef<HTMLDivElement | null>(null);
@@ -276,7 +276,7 @@ export default function BotChatDemo() {
                   OA
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-white/92">Подписка · demo</div>
+                  <div className="text-sm font-semibold text-white/92">Подписка · сценарий</div>
                   <div className="text-[11px] text-white/45">Telegram-бот</div>
                 </div>
               </div>
@@ -296,7 +296,7 @@ export default function BotChatDemo() {
               <div className="flex w-full aspect-[16/9] max-h-[7rem] items-center justify-center bg-[radial-gradient(circle_at_top,rgba(78,138,255,0.28),transparent_42%),linear-gradient(180deg,#132130_0%,#070b10_100%)] sm:max-h-[8.5rem]">
                 <div className="text-center">
                   <div className="text-2xl font-black uppercase tracking-[-0.05em] text-white drop-shadow-[0_0_18px_rgba(78,138,255,0.35)] md:text-4xl">
-                    SUB DEMO
+                    SUBSCRIPTION
                   </div>
                   <div className="mt-1 text-xs font-semibold uppercase tracking-[0.35em] text-[#7ec8ff] md:mt-2 md:text-base">
                     access

@@ -10,7 +10,7 @@ import IconCube from "@/components/IconCube";
 import TechGrid from "@/components/TechGrid";
 import PortfolioCard from "@/components/PortfolioCard";
 import PortfolioViewer from "@/components/PortfolioViewer";
-import BotChatDemo from "@/components/BotChatDemo";
+import SubscriptionScenario from "@/components/SubscriptionScenario";
 import MetricsGrid from "@/components/MetricsGrid";
 import Toast from "@/components/Toast";
 import { config } from "@/config";
@@ -271,7 +271,7 @@ export default function App() {
           subtitle="Интерактивный сценарий подписочного сервиса: оплата запускает обработку заказа и автоматическую выдачу доступа."
           variant="section-pet"
         >
-          <BotChatDemo />
+          <SubscriptionScenario />
         </Section>
 
         {/* ABOUT */}

@@ -10,7 +10,7 @@ const items: NavItem[] = [
   { id: "metrics", label: "Опыт" },
   { id: "portfolio", label: "Портфолио" },
   { id: "do", label: "AI-направления" },
-  { id: "pet", label: "Демо" },
+  { id: "pet", label: "Платежи" },
   { id: "about", label: "Профиль" },
   { id: "tech", label: "Инструменты" },
   { id: "contacts", label: "Контакты" }
