@@ -114,10 +114,10 @@ export default function App() {
                 </p>
               </div>
               <div className="order-3 min-w-0 lg:mt-8">
-                <div className="grid grid-cols-3 gap-3 border-y border-white/10 py-4 md:gap-5 md:py-5">
-                  <div className="min-w-0"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">100+</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Цифровых проектов</div></div>
-                  <div className="min-w-0 border-l border-white/10 pl-3 md:pl-5"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">4 года</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Практики</div></div>
-                  <div className="min-w-0 border-l border-white/10 pl-3 md:pl-5"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">{portfolioItems.length}</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Работы в портфолио</div></div>
+                <div className="grid grid-cols-3 gap-2 md:gap-3">
+                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">100+</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Цифровых проектов</div></div>
+                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">4 года</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Практики</div></div>
+                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">{portfolioItems.length}</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Работы в портфолио</div></div>
                 </div>
                 <div className="mt-5 flex flex-wrap items-center gap-2 md:gap-3">
                   <button type="button" onClick={() => scrollToId("portfolio")} className="rounded-full bg-white px-5 py-3.5 text-sm font-semibold text-neutral-950 transition hover:-translate-y-0.5 hover:bg-neutral-200 md:px-6 md:text-base">Посмотреть работы ↗</button>
