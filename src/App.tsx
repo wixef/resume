@@ -480,7 +480,7 @@ export default function App() {
                     <input
                       name="name"
                       placeholder="Как к вам обращаться?"
-                      className="glass-soft rounded-3xl border border-white/10 px-4 py-3.5 text-sm text-white/85 outline-none ring-0 transition focus:border-white/20 focus:shadow-[0_0_0_1px_rgba(235,235,235,0.22),0_0_26px_rgba(235,235,235,0.10)] md:px-5 md:py-4 md:text-base"
+                      className="glass-soft rounded-3xl border border-white/10 px-4 py-3.5 text-sm text-white/85 outline-none ring-0 ring-neutral-300/30 transition focus:border-white/20 focus:shadow-[0_0_0_1px_rgba(235,235,235,0.22),0_0_26px_rgba(235,235,235,0.10)] md:px-5 md:py-4 md:text-base"
                     />
                   </label>
                   <label className="grid gap-1">

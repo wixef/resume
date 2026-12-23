@@ -135,7 +135,7 @@ export default function NavBar() {
             transition={{ duration: 0.2 }}
           >
             <div
-              className="fixed inset-0 z-0 bg-[#07090dcc] backdrop-blur-sm"
+              className="fixed inset-0 z-0 bg-[#0d0d0dcc] backdrop-blur-sm"
               onClick={() => setOpen(false)}
             />
             <div className="relative z-10 px-3 pb-3 md:px-8 xl:px-14">

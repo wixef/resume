@@ -9,16 +9,16 @@ export default function FeaturedCaseCard({ item }: {item: PortfolioItem}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const shot = shots[selected];
   const palette = {
-    route: { text: "text-emerald-300", border: "border-emerald-300/20", panel: "bg-emerald-300/[0.045]", button: "border-emerald-300/35 bg-emerald-300/10 text-emerald-100" },
-    review: { text: "text-neutral-200", border: "border-neutral-300/20", panel: "bg-neutral-300/[0.045]", button: "border-neutral-300/35 bg-neutral-300/10 text-neutral-100" },
-    support: { text: "text-amber-300", border: "border-amber-300/20", panel: "bg-amber-300/[0.045]", button: "border-amber-300/35 bg-amber-300/10 text-amber-100" },
-    documents: { text: "text-neutral-200", border: "border-neutral-300/20", panel: "bg-neutral-300/[0.045]", button: "border-neutral-300/35 bg-neutral-300/10 text-neutral-100" }
-  }[info.accent];
+    text: "text-neutral-200",
+    border: "border-neutral-300/20",
+    panel: "bg-neutral-300/[0.045]",
+    button: "border-neutral-300/35 bg-neutral-300/10 text-neutral-100"
+  };
   const accent = palette.text;
   return (
     <article id={item.id} className={cn("glass-panel relative min-w-0 overflow-hidden rounded-[24px] border p-4 md:rounded-[30px] md:p-7", palette.border)}>
       <header className="relative flex min-w-0 items-center gap-3 md:gap-4">
-        <img src={info.icon} alt="" width={58} height={58} className="h-12 w-12 shrink-0 rounded-xl md:h-[58px] md:w-[58px]" />
+        <img src={info.icon} alt="" width={58} height={58} className="h-12 w-12 shrink-0 rounded-xl grayscale md:h-[58px] md:w-[58px]" />
         <div className="min-w-0 flex-1">
           <p className={cn("text-xs font-medium tracking-wide md:text-sm", accent)}>{info.role}</p>
           <h3 className="mt-1 break-words font-display text-2xl font-semibold leading-tight text-white/95 md:text-4xl">{item.title}</h3>

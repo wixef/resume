@@ -15,6 +15,7 @@ export default {
         neonCyan: "#ebebeb",
         neonPink: "#bcbcbc"
       },
+      ringColor: { DEFAULT: "#d4d4d4" },
       boxShadow: {
         neon: "0 0 0 1px rgba(235,235,235,0.6), 0 0 24px rgba(235,235,235,0.18), 0 0 36px rgba(188,188,188,0.12)"
       },

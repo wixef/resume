@@ -76,8 +76,8 @@ export default function IconCube({ faces = defaultFaces }: Props) {
         {cssFaces.map((f, i) => {
           const accent =
             f.accent === "cyan"
-              ? "rgba(0,243,255,1)"
-              : "rgba(255,0,229,1)";
+              ? "rgba(235,235,235,1)"
+              : "rgba(188,188,188,1)";
 
           const common =
             "absolute inset-0 grid place-items-center rounded-[28px] border border-white/10 bg-black/35 text-base font-semibold tracking-wide backdrop-blur-md";
