@@ -233,7 +233,13 @@ export const portfolioItems: PortfolioItem[] = [
     description:
       "Веб-студия, которую я основал и развиваю. Работаю с клиентами и командой, выстраиваю процессы и отвечаю за путь проекта от задачи и оценки до запуска и поддержки. Это предпринимательская база, на которой создаются внутренние продукты и инструменты автоматизации.",
     stack: ["Product Ownership","B2B","Business Operations"],
-    href: "https://osk-studio.com"
+    href: "https://osk-studio.com",
+    shots: [
+      { src: asset("/works/osk-studio-home.jpg"), label: "Публичный сайт OSK Studio" },
+      { src: asset("/works/osk-studio-projects.jpg"), label: "Клиентские проекты" },
+      { src: asset("/works/osk-studio-process.jpg"), label: "Рабочий процесс студии" },
+      { src: asset("/works/osk-studio-mobile.jpg"), label: "Мобильная версия сайта" }
+    ]
   },
 {
     id: "centr-shtor",

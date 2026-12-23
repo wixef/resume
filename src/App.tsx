@@ -21,9 +21,9 @@ import { tech } from "@/data/tech";
 // Recruiter-first: visual, technically substantial AI and automation projects first.
 // Works without actual screenshots or video always remain at the end.
 const projectPriority = [
-  "osk-ai", "osk-ai-code-reviewer", "osk-ai-logistics", "osk-ai-documents", "osk-leads", "osk-platform", "osk-ai-support", "osk-audio",
+  "osk-ai", "osk-studio", "osk-platform", "osk-leads", "osk-ai-logistics", "osk-ai-documents", "osk-ai-support", "osk-audio", "osk-ai-code-reviewer",
   "clothes-custom", "centr-shtor", "elisheba", "pobeda-cinema", "billposter", "sib-lombard", "kislorod", "master-sborki", "portfolio-site",
-  "subscription-service", "hr-crm", "tiktok-publisher", "llm-assistant", "osk-studio"
+  "subscription-service", "hr-crm", "tiktok-publisher", "llm-assistant"
 ];
 
 function scrollToId(id: string, behavior: ScrollBehavior = "smooth") {
@@ -100,45 +100,31 @@ export default function App() {
             className="hero-shell flex w-full flex-col justify-start px-4 py-7 md:px-8 md:py-12 xl:px-10"
             style={{ minHeight: "calc(100svh - 5.25rem)" }}
           >
-          <div className="grid min-w-0 items-center gap-7 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-8 xl:gap-12">
+          <div className="grid min-w-0 items-center gap-7 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-9 xl:gap-14">
             <div className="contents lg:block lg:min-w-0">
               <div className="order-1 min-w-0">
-              <div className="glass-pill inline-flex max-w-full flex-wrap items-center gap-2 rounded-full px-3 py-2 text-xs text-white/75 md:px-4 md:text-sm">
-                <span className="h-2 w-2 rounded-full bg-white shadow-[0_0_14px_rgba(255,255,255,.55)]" />
-                <span>Основатель OSK Studio</span><span className="text-white/35">/</span><span className="text-white/65">Applied AI</span>
+                <motion.div initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:.55,delay:.12}} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium uppercase tracking-[.13em] text-white/65 md:text-xs">
+                  <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-white"/>Олег</span><span className="h-3 w-px bg-white/25" aria-hidden="true"/><span>Основатель OSK Studio</span>
+                </motion.div>
+                <h1 className="mt-4 font-display text-[clamp(2.2rem,4.35vw,4.35rem)] font-semibold leading-[1.03] tracking-[-.055em] text-white">
+                  AI Automation<br className="hidden lg:block"/> Engineer
+                </h1>
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
+                  Создаю AI-продукты и автоматизирую рабочие процессы бизнеса. Проектирую агентов, LLM-интеграции и внутренние системы, довожу решения от идеи до запуска.
+                </p>
               </div>
-
-              <h1 className="mt-4 font-display text-[clamp(2rem,4.2vw,4.2rem)] font-semibold leading-[1.05] tracking-tight text-white">
-                <span className="block text-white/70">Олег.</span>
-                <span className="block">AI Automation Engineer</span>
-              </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
-                Создаю прикладные AI-системы и автоматизации: агенты, LLM-интеграции, API, рабочие инструменты. Как основатель OSK Studio довожу проекты от бизнес-задачи до работающего продукта.
-              </p>
-              </div>
-              <div className="order-3 min-w-0 lg:mt-5">
-              <div className="grid grid-cols-3 gap-2 sm:gap-3">
-                <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] p-3 md:p-4">
-                  <div className="font-display text-xl font-semibold tracking-tight text-white md:text-3xl">100+</div>
-                  <div className="mt-1 text-[11px] leading-snug text-white/60 md:text-xs">Цифровых проектов</div>
+              <div className="order-3 min-w-0 lg:mt-8">
+                <div className="grid grid-cols-3 gap-3 border-y border-white/10 py-4 md:gap-5 md:py-5">
+                  <div className="min-w-0"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">100+</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Цифровых проектов</div></div>
+                  <div className="min-w-0 border-l border-white/10 pl-3 md:pl-5"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">4 года</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Практики</div></div>
+                  <div className="min-w-0 border-l border-white/10 pl-3 md:pl-5"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">{portfolioItems.length}</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Работы в портфолио</div></div>
                 </div>
-                <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] p-3 md:p-4">
-                  <div className="font-display text-xl font-semibold tracking-tight text-white md:text-3xl">4 года</div>
-                  <div className="mt-1 text-[11px] leading-snug text-white/60 md:text-xs">Практики</div>
+                <div className="mt-5 flex flex-wrap items-center gap-2 md:gap-3">
+                  <button type="button" onClick={() => scrollToId("portfolio")} className="rounded-full bg-white px-5 py-3.5 text-sm font-semibold text-neutral-950 transition hover:-translate-y-0.5 hover:bg-neutral-200 md:px-6 md:text-base">Посмотреть работы ↗</button>
+                  <a href={config.links.telegram} target="_blank" rel="noreferrer" className="rounded-full border border-white/15 px-4 py-3.5 text-sm text-white/85 transition hover:bg-white/10 md:px-5 md:text-base">Telegram</a>
+                  <a href={config.links.github} target="_blank" rel="noreferrer" className="rounded-full border border-white/15 px-4 py-3.5 text-sm text-white/85 transition hover:bg-white/10 md:px-5 md:text-base">GitHub</a>
                 </div>
-                <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] p-3 md:p-4">
-                  <div className="font-display text-xl font-semibold tracking-tight text-white md:text-3xl">{portfolioItems.length}</div>
-                  <div className="mt-1 text-[11px] leading-snug text-white/60 md:text-xs">Работы в портфолио</div>
-                </div>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-2 md:gap-3">
-                <button type="button" onClick={() => scrollToId("portfolio")} className="rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-neutral-950 transition hover:bg-neutral-200 md:px-5 md:text-base">Все проекты ↗</button>
-                <a href={config.links.telegram} target="_blank" rel="noreferrer" className="glass-pill rounded-2xl px-4 py-3 text-sm text-white/90 transition hover:bg-white/10 md:px-5 md:text-base">Telegram</a>
-                <a href={config.links.github} target="_blank" rel="noreferrer" className="glass-pill rounded-2xl px-4 py-3 text-sm text-white/90 transition hover:bg-white/10 md:px-5 md:text-base">GitHub</a>
-              </div>
-              <div className="mt-4 flex flex-wrap gap-x-2 gap-y-1 text-xs leading-relaxed text-white/60 md:text-sm">
-                <span>LLM-ассистенты</span><span aria-hidden="true">·</span><span>AI-интеграции</span><span aria-hidden="true">·</span><span>Автоматизация</span>
-              </div>
+                <p className="mt-4 text-xs leading-relaxed text-white/55 md:text-sm">Открыт к удалённой работе и международным возможностям.</p>
               </div>
             </div>
 
