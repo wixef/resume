@@ -1,503 +1,160 @@
-import { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import BackgroundGrid from "@/components/BackgroundGrid";
-import CustomCursor from "@/components/CustomCursor";
-import NeonLoader from "@/components/NeonLoader";
-import NavBar from "@/components/NavBar";
-import Section from "@/components/Section";
-import Counter from "@/components/Counter";
-import IconCube from "@/components/IconCube";
-import TechGrid from "@/components/TechGrid";
-import FeaturedCaseCard from "@/components/FeaturedCaseCard";
-import PortfolioCard from "@/components/PortfolioCard";
-import PortfolioViewer from "@/components/PortfolioViewer";
-import SubscriptionScenario from "@/components/SubscriptionScenario";
-import MetricsGrid from "@/components/MetricsGrid";
-import Toast from "@/components/Toast";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { config } from "@/config";
-import { metrics } from "@/data/metrics";
-import { portfolioItems } from "@/data/portfolio";
-import { tech } from "@/data/tech";
+import { portfolioItems, type PortfolioItem } from "@/data/portfolio";
 
-function scrollToId(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const y = el.getBoundingClientRect().top + window.scrollY - 72;
-  window.scrollTo({ top: y, behavior: "smooth" });
+const selectedIds = ["osk-ai", "osk-ai-logistics", "osk-ai-code-reviewer", "osk-leads", "osk-ai-support", "osk-ai-documents"];
+const categories = [
+  { id: "selected", label: "Избранные", match: (p: PortfolioItem) => selectedIds.includes(p.id) },
+  { id: "ai", label: "AI и LLM", match: (p: PortfolioItem) => ["AI & LLM", "AI & автоматизация"].includes(p.category) },
+  { id: "automation", label: "Автоматизация", match: (p: PortfolioItem) => p.category === "Автоматизация" },
+  { id: "product", label: "Продукты", match: (p: PortfolioItem) => p.category === "Продукты" },
+  { id: "web", label: "Веб-проекты", match: (p: PortfolioItem) => ["Лендинги", "Интернет‑магазины", "Админ‑панели", "Telegram‑боты"].includes(p.category) },
+  { id: "all", label: "Все", match: (_p: PortfolioItem) => true }
+];
+
+const highlights: Record<string, {label: string; tone?: "good" | "team" | "neutral"}> = {
+  "osk-ai": {label:"Рабочий продукт · активная разработка",tone:"good"},
+  "osk-ai-logistics": {label:"14 автотестов · живой AI",tone:"good"},
+  "osk-ai-code-reviewer": {label:"16 автотестов · живой AI",tone:"good"},
+  "osk-leads": {label:"Внутренний инструмент студии",tone:"good"},
+  "osk-ai-support": {label:"19 автотестов · командный кейс",tone:"team"},
+  "osk-ai-documents": {label:"Локальный прототип · командный кейс",tone:"team"},
+  "llm-assistant": {label:"Экспериментальный прототип",tone:"neutral"},
+};
+
+const cardSummaries: Record<string, string> = {
+  "osk-ai": "AI-ассистент для macOS: агентные режимы, контекст проекта, работа с файлами и терминалом, локальные и облачные модели.",
+  "osk-ai-logistics": "Из сообщения о перевозке в проверенный расчёт маршрута, тарифа и КП. Модель извлекает данные, стоимость рассчитывается по правилам.",
+  "osk-ai-code-reviewer": "Ревью изменений с точными цитатами из diff, независимыми результатами тестов и решением инженера.",
+  "osk-leads": "Сбор компаний из внешних источников, AI-оценка потенциальных клиентов и автоматизация обработки лидов.",
+  "osk-ai-support": "База знаний, классификация обращений, черновик ответа, ручное подтверждение и эскалация.",
+  "osk-ai-documents": "Извлечение полей из счетов и накладных, сверка сумм, ручная проверка и CSV.",
+  "osk-platform": "Операционная система студии: CRM, задачи, коммерческие предложения, шаблоны и управление контентом.",
+  "llm-assistant": "Экспериментальный мультимодальный ассистент с контекстом экрана и звука для LLM API.",
+  "osk-audio": "Голосовые и аудиосценарии для операторов: фразы и глобальные горячие клавиши в macOS."
+};
+
+const skillGroups = [
+  {title:"Прикладной AI", description:"Интеграции моделей, агентские сценарии, извлечение и валидация данных.", skills:["OpenRouter", "Ollama", "LLM API", "AI-агенты", "Human-in-the-loop"]},
+  {title:"Backend и интеграции", description:"API, хранилища, очереди, платежи и бизнес-процессы.", skills:["Python", "FastAPI", "Django", "Node.js", "PostgreSQL", "REST", "Webhooks", "Telegram Bot API"]},
+  {title:"Автоматизация и эксплуатация", description:"Браузерные сценарии, тестирование, деплой и сопровождение.", skills:["Playwright", "Git / GitHub", "Docker", "Linux / VPS", "Nginx"]},
+  {title:"Интерфейсы", description:"Рабочие пространства, CRM и доступные веб-интерфейсы.", skills:["TypeScript", "React", "Next.js", "Tailwind CSS", "Figma"]}
+];
+
+function labelOf(p: PortfolioItem) {
+  if (["AI & LLM", "AI & автоматизация"].includes(p.category)) return "Прикладной AI";
+  if (p.category === "Интернет‑магазины") return "E-commerce";
+  return p.category === "Лендинги" ? "Веб-проект" : p.category;
 }
 
-function isGitHubPagesHost() {
-  if (typeof window === "undefined") return false;
-  return window.location.hostname.endsWith(".github.io");
+function External({href, children, className = "inline-link"}: {href: string; children: React.ReactNode; className?: string}) {
+  return <a className={className} href={href} target="_blank" rel="noreferrer">{children}<span aria-hidden="true"> ↗</span></a>;
+}
+
+function ProjectCard({item, onOpen}: {item: PortfolioItem; onOpen: () => void}) {
+  const shot = item.shots?.[0];
+  const preview = shot?.src || item.poster;
+  const flag = highlights[item.id];
+  const isTeam = item.id === "osk-ai-support" || item.id === "osk-ai-documents";
+  return <article id={item.id} className="project-card">
+    <div className="project-card-heading">
+      <span className="project-kicker">{labelOf(item)}{isTeam && <span className="team-dot"> · Командный</span>}</span>
+      <h3>{item.title}</h3>
+    </div>
+    {(preview || item.video) ? <button className="project-media" onClick={onOpen} type="button" aria-label={`Подробнее о проекте ${item.title}`}>
+      {preview ? <img src={preview} alt={shot ? `${item.title}: ${shot.label}` : `Кадр проекта ${item.title}`} loading="lazy" decoding="async"/> : <span className="media-placeholder">Видео работы</span>}
+      {item.video && <span className="play-badge" aria-hidden="true">▶</span>}
+      <span className="media-open">Смотреть {item.video ? "видео" : "интерфейс"} ↗</span>
+    </button> : item.caseStudy?.diagram ? <button className="project-diagram" type="button" onClick={onOpen} aria-label={`Подробнее о проекте ${item.title}`}>
+      <img src={item.caseStudy.icon} width="48" height="48" alt="" />
+      <div><strong>Обработка документов</strong><span>Загрузка → сверка → экспорт</span></div>
+    </button> : null}
+    <div className="project-content">
+      {flag && <span className={`project-status ${flag.tone || "neutral"}`}><span aria-hidden="true" className="status-dot"/>{flag.label}</span>}
+      <p className="project-description">{cardSummaries[item.id] || item.description}</p>
+      <div className="tag-list" aria-label="Технологии">{item.stack.slice(0,4).map(s=><span className="tag" key={s}>{s}</span>)}</div>
+      <div className="project-actions">
+        <button type="button" className="button button-small" onClick={onOpen}>Подробнее <span aria-hidden="true">→</span></button>
+        {item.links?.[0] && <External href={item.links[0].href} className="text-action">{item.links[0].href.includes("github.com/") ? "GitHub" : "Открыть проект"}</External>}
+        {!item.links?.length && item.href && <External href={item.href} className="text-action">Открыть проект</External>}
+      </div>
+    </div>
+  </article>
+}
+
+function ProjectDetails({item, onClose}: {item: PortfolioItem; onClose: () => void}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [selected, setSelected] = useState(0);
+  const shot = item.shots?.[selected];
+  const info = item.caseStudy;
+  useEffect(() => {
+    const el = dialog.current;
+    if (el && !el.open) el.showModal();
+  }, []);
+  return <dialog ref={dialog} className="case-dialog" aria-labelledby="case-title" onCancel={onClose} onClose={onClose} onClick={e=>{ if(e.target === e.currentTarget) e.currentTarget.close(); }}>
+    <div className="dialog-inner">
+      <div className="dialog-head">
+        <div><span className="eyebrow">{info?.role || labelOf(item)}</span><h2 id="case-title">{item.title}</h2></div>
+        <button type="button" className="icon-button" onClick={()=>dialog.current?.close()} aria-label="Закрыть проект">×</button>
+      </div>
+      {item.video && <video className="detail-video" controls preload="none" playsInline poster={item.poster} src={item.video}/>}
+      {shot && <figure className="detail-media"><a href={shot.src} target="_blank" rel="noreferrer" aria-label="Открыть изображение в полном размере"><img src={shot.src} alt={`${item.title}: ${shot.label}`} className={selected>0 && item.caseStudy ? "mobile-shot" : ""}/></a><figcaption>{shot.label} <span>· нажмите для полного размера</span></figcaption></figure>}
+      {item.shots && item.shots.length>1 && <div className="gallery-tabs" aria-label="Скриншоты проекта">{item.shots.map((s,i)=><button type="button" key={s.src} className={`filter-button ${selected===i ? "active" : ""}`} aria-pressed={selected===i} onClick={()=>setSelected(i)}>{s.label}</button>)}</div>}
+      <p className="detail-description">{item.description}</p>
+      {info && <>
+        <div className="detail-section"><h3>Как работает</h3><ol className="workflow">{info.workflow.map((s,i)=><li key={s}><span>{String(i+1).padStart(2,"0")}</span>{s}</li>)}</ol></div>
+        <div className="detail-section"><h3>Инженерный подход</h3><ul className="bullet-list">{info.engineering.map(s=><li key={s}>{s}</li>)}</ul></div>
+        <div className="evidence"><h3>{info.validationTitle || "Результат проверки"}</h3><p>{info.validation}</p></div>
+        <p className="detail-note">{info.availability}</p>
+        <p className="detail-note">{info.contribution || "Мой вклад: требования, разработка и приёмка с AI-инструментами."}</p>
+      </>}
+      <div className="tag-list detail-tags">{item.stack.map(s=><span className="tag" key={s}>{s}</span>)}</div>
+      <div className="detail-links">{item.links?.map((link,i)=><External key={link.href} href={link.href} className={i===0?"button button-primary":"button"}>{link.label.replace(/\s*→$/, "")}</External>)}{item.href && <External href={item.href} className="button button-primary">{item.href.includes("t.me/")?"Открыть бота":"Открыть сайт"}</External>}</div>
+    </div>
+  </dialog>
 }
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
-  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
-  const [sending, setSending] = useState(false);
-  const [toast, setToast] = useState<{ title: string; text?: string } | null>(null);
-
-  useEffect(() => {
-    const t = window.setTimeout(() => setLoading(false), 850);
-    return () => window.clearTimeout(t);
-  }, []);
-
-  const filtered = useMemo(() => portfolioItems, []);
-
-  return (
-    <div className="min-h-screen">
-      <BackgroundGrid />
-      <CustomCursor />
-      <NeonLoader show={loading} />
-      <NavBar />
-
-      <main className="overflow-x-hidden">
-        {/* HERO */}
-        <section
-          id="hero"
-          className="w-full px-3 pb-6 pt-20 md:px-8 md:pb-10 md:pt-28 xl:px-14"
-        >
-          <div
-            className="hero-shell flex w-full flex-col justify-start px-4 py-7 md:px-8 md:py-12 xl:px-10"
-            style={{ minHeight: "calc(100svh - 5.25rem)" }}
-          >
-          <div className="grid items-start gap-8 xl:grid-cols-[1.2fr_0.8fr] xl:gap-12">
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="glass-pill inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full px-3 py-2 text-xs text-white/70 sm:px-4 sm:text-sm">
-                <span className="h-2.5 w-2.5 rounded-full bg-neonCyan shadow-[0_0_20px_rgba(0,243,255,0.75)]" />
-                <span className="font-display tracking-wide">AI Automation / Applied AI</span>
-                <span className="text-white/35">/</span>
-                <span className="text-white/55">Основатель OSK Studio · удалёнка</span>
-              </div>
-
-              <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-white md:mt-7 md:text-7xl">
-                <span
-                  className="glitch glitch-static"
-                  data-text="Олег. AI Automation Engineer."
-                >
-                  Олег. AI Automation Engineer.
-                </span>
-              </h1>
-
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70 md:mt-5 md:text-xl">
-                Проектирую и собираю AI-инструменты и автоматизацию бизнес-процессов: интегрирую LLM в приложения, связываю модели с API и рабочими сценариями, создаю AI-ассистентов и browser-автоматизацию.
-                <span className="text-white/45">
-                  {" "}Практика — собственные AI-продукты, AI-оценка лидов и автоматизация реальных операций. 100+ проектов, 4 года разработки и запуска цифровых продуктов.
-                </span>
-              </p>
-
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <div className="glass-panel rounded-[24px] px-4 py-3 md:rounded-[28px] md:px-5 md:py-4">
-                  <div className="text-sm text-white/50">Специализация</div>
-                  <div className="mt-2 min-h-[2.5rem] font-display text-base tracking-tight text-white/90 md:min-h-[3rem] md:text-xl">
-                    AI-автоматизация
-                  </div>
-                </div>
-
-                <div className="glass-panel rounded-[24px] px-4 py-3 md:rounded-[28px] md:px-5 md:py-4">
-                  <div className="text-sm text-white/50">Проектов</div>
-                  <div className="mt-2 font-display text-xl text-white/90 md:text-3xl">
-                    <Counter to={100} suffix="+" />
-                  </div>
-                </div>
-
-                <div className="glass-panel rounded-[24px] px-4 py-3 md:rounded-[28px] md:px-5 md:py-4">
-                  <div className="text-sm text-white/50">Опыт</div>
-                  <div className="mt-2 font-display text-xl text-white/90 md:text-3xl">
-                    <Counter to={4} suffix=" года" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-5 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
-                <button
-                  type="button"
-                  onClick={() => scrollToId("portfolio")}
-                  className="glass-pill rounded-3xl px-6 py-3.5 text-base text-white/85 transition hover:bg-white/10"
-                >
-                  Портфолио
-                </button>
-                <a
-                  href={config.links.telegram}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="glass-pill rounded-3xl px-6 py-3.5 text-base text-white/85 transition hover:bg-white/10"
-                >
-                  Telegram
-                </a>
-                <a
-                  href={config.links.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="glass-pill rounded-3xl px-6 py-3.5 text-base text-white/85 transition hover:bg-white/10"
-                >
-                  GitHub
-                </a>
-                <button
-                  type="button"
-                  onClick={() => scrollToId("contacts")}
-                  className="glass-pill rounded-3xl px-6 py-3.5 text-base text-white/75 transition hover:bg-white/10"
-                >
-                  Написать
-                </button>
-              </div>
-
-              <div className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-xl">
-                <div className="flex flex-wrap gap-x-6 gap-y-2">
-                  <span className="text-white/85">LLM-ассистенты</span>
-                  <span className="text-white/35">/</span>
-                  <span className="text-white/85">AI-интеграции</span>
-                  <span className="text-white/35">/</span>
-                  <span className="text-white/85">Бизнес-автоматизация</span>
-                  <span className="text-white/35">/</span>
-                  <span className="text-white/85">API и инструменты</span>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45, delay: 0.02 }}
-              className="pointer-events-none order-first mx-auto -mb-4 hidden w-full max-w-[180px] justify-center sm:pointer-events-auto sm:flex sm:max-w-sm md:mb-0 md:max-w-none xl:order-none"
-            >
-              <div className="relative">
-                <div className="absolute -inset-6 rounded-[28px] bg-gradient-to-b from-neonCyan/10 via-transparent to-neonPink/10 blur-2xl" />
-                <IconCube />
-              </div>
-            </motion.div>
-          </div>
-          </div>
-        </section>
-
-        {/* METRICS */}
-        <Section
-          id="metrics"
-          title="Опыт в цифрах"
-          subtitle="Практический опыт создания и запуска продуктов. Отдельный фокус — прикладной AI, LLM-интеграции и автоматизация процессов."
-          variant="section-metrics"
-        >
-          <MetricsGrid items={metrics} />
-        </Section>
-
-        {/* PORTFOLIO */}
-        <Section
-          id="portfolio"
-          title="Портфолио"
-          subtitle="Сначала — собственные AI-продукты, совместные инженерные кейсы OSK, LLM-интеграции и автоматизация. Далее — CRM, сервисы и коммерческие проекты."
-          variant="section-portfolio"
-        >
-          <div className="grid gap-6">
-            {filtered.map((it, itemIndex) => (
-              it.caseStudy ? <FeaturedCaseCard key={it.id} item={it} /> : <PortfolioCard
-                key={it.id}
-                item={it}
-                index={itemIndex}
-                onOpen={() => setViewerIndex(itemIndex)}
-              />
-            ))}
-          </div>
-
-          <PortfolioViewer
-            items={filtered}
-            index={viewerIndex}
-            onClose={() => setViewerIndex(null)}
-            onChange={setViewerIndex}
-          />
-        </Section>
-
-        {/* WHAT I DO */}
-        <Section
-          id="do"
-          title="AI и автоматизация"
-          subtitle="Прикладные задачи, которые уже решал в собственных продуктах и рабочих процессах."
-          variant="section-do"
-        >
-          <div className="grid gap-5 lg:grid-cols-3">
-            <div className="glass-panel relative rounded-[32px] p-8 transition hover:shadow-neon">
-              <div className="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-neonPink/8 blur-2xl" />
-              <div className="relative">
-                <div className="font-display text-2xl font-semibold text-white/90 md:text-3xl">
-                  LLM и AI-ассистенты
-                </div>
-                <ul className="mt-4 grid gap-3 text-lg text-white/70">
-                  <li>Подключение локальных моделей через Ollama и облачных моделей через OpenRouter.</li>
-                  <li>AI-ассистент с режимами Ask, Agent, Plan и Auto, работой с файлами, проектами, терминалом и HTTP.</li>
-                  <li>Голосовой интерфейс: распознавание речи и озвучивание ответов.</li>
-                  <li>Отдельный realtime-прототип с передачей контекста экрана и звука в LLM API.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="glass-panel relative rounded-[32px] p-8 transition hover:shadow-neon">
-              <div className="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-neonCyan/8 blur-2xl" />
-              <div className="relative">
-                <div className="font-display text-2xl font-semibold text-white/90 md:text-3xl">
-                  Автоматизация операций
-                </div>
-                <ul className="mt-4 grid gap-3 text-lg text-white/70">
-                  <li>OSK Leads: сбор компаний, AI-оценка потенциальных клиентов и ведение лидов по этапам.</li>
-                  <li>Playwright: автоматизация браузерных действий и повторяющихся операций.</li>
-                  <li>TikTok Publisher: подготовка видео, очередь задач и автоматизация публикаций.</li>
-                  <li>Внутренние инструменты OSK объединяют лиды, задачи, команду, предложения и производство сайтов.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="glass-panel relative rounded-[32px] p-8 transition hover:shadow-neon">
-              <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-neonPink/8 blur-2xl" />
-              <div className="relative">
-                <div className="font-display text-2xl font-semibold text-white/90 md:text-3xl">
-                  Интеграции и внедрение
-                </div>
-                <ul className="mt-4 grid gap-3 text-lg text-white/70">
-                  <li>Связка сервисов через API, webhooks и базы данных.</li>
-                  <li>Сценарий оплаты и автоматической выдачи доступа в Telegram-сервисе.</li>
-                  <li>CRM и внутренние инструменты для рекрутинга и операционных процессов.</li>
-                  <li>Довожу решения до использования: тестирование, деплой, мониторинг и поддержка.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </Section>
-
-        {/* PET */}
-        <Section
-          id="pet"
-          title="Автоматизация оплаты и доступа"
-          subtitle="Интерактивный сценарий подписочного сервиса: оплата запускает обработку заказа и автоматическую выдачу доступа."
-          variant="section-pet"
-        >
-          <SubscriptionScenario />
-        </Section>
-
-        {/* ABOUT */}
-        <Section id="about" title="Обо мне" variant="section-about">
-          <div className="glass-panel relative rounded-[32px] p-8 md:p-10 transition hover:shadow-neon">
-            <div className="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-neonCyan/10 blur-2xl" />
-            <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-neonPink/10 blur-2xl" />
-
-            <div className="relative max-w-4xl text-lg leading-relaxed text-white/75 md:text-xl">
-              Мой профессиональный фокус — прикладной AI и автоматизация: интеграция готовых LLM-моделей, проектирование AI-ассистентов и подключение моделей к реальным рабочим процессам. В OSK AI я создаю desktop-ассистента с локальными и облачными моделями, контекстом проекта и инструментами для выполнения задач. В OSK Leads использую AI-оценку потенциальных клиентов и автоматизацию их обработки. Также разрабатывал realtime-прототип с контекстом экрана и звука, браузерную автоматизацию и внутренние системы для бизнеса.
-              <br />
-              <br />
-              Моя специализация — не обучение фундаментальных моделей с нуля, а их практическое применение: спроектировать сценарий, связать LLM с API и данными, собрать интерфейс и backend, протестировать, внедрить и поддерживать решение. Ищу удалённую позицию AI Automation Engineer / Applied AI Engineer, где смогу создавать полезные AI-системы и автоматизации.
-            </div>
-          </div>
-        </Section>
-
-        {/* TECH */}
-        <Section
-          id="tech"
-          title="Инструменты реализации"
-          subtitle="Подбираю инструменты под AI-задачу, интеграции и требования к эксплуатации. Стек — средство собрать надёжное решение, а не самоцель."
-          variant="section-tech"
-        >
-          <TechGrid items={tech} />
-        </Section>
-
-        {/* CONTACTS */}
-        <Section
-          id="contacts"
-          title="Контакты"
-          subtitle="Обсудить AI-автоматизацию, LLM-интеграцию или разработку внутреннего инструмента можно напрямую в Telegram или по email."
-          variant="section-contacts"
-        >
-          <div className="grid items-start gap-4 md:grid-cols-2">
-            <div className="grid gap-4">
-              {[
-                {
-                  title: "Telegram",
-                  value: config.links.telegramHandle,
-                  action: "Открыть",
-                  href: config.links.telegram,
-                  accent: "cyan"
-                },
-                {
-                  title: "GitHub",
-                  value: "github.com/wixef",
-                  action: "Открыть",
-                  href: config.links.github,
-                  accent: "pink"
-                },
-                {
-                  title: "Email",
-                  value: config.links.email,
-                  action: "Скопировать",
-                  onClick: async () => {
-                    try {
-                      await navigator.clipboard.writeText(config.links.email);
-                      setToast({
-                        title: "Email скопирован",
-                        text: config.links.email
-                      });
-                    } catch {
-                      setToast({
-                        title: "Не удалось скопировать",
-                        text: "Откройте сайт через http(s) (dev/preview) или скопируйте вручную."
-                      });
-                    }
-                  },
-                  accent: "cyan"
-                }
-              ].map((c) => (
-                <div key={c.title} className="glass-panel relative rounded-[24px] p-5 transition hover:shadow-neon md:rounded-[32px] md:p-8">
-                  <div
-                    className="pointer-events-none absolute -left-16 -top-16 h-40 w-40 rounded-full blur-2xl"
-                    style={{
-                      background:
-                        c.accent === "cyan"
-                          ? "rgba(0,243,255,0.10)"
-                          : "rgba(255,0,229,0.10)"
-                    }}
-                  />
-                  <div className="relative flex items-start justify-between gap-4">
-                    <div>
-                      <div className="text-sm text-white/55">{c.title}</div>
-                      <div className="mt-2 break-all font-display text-lg font-semibold text-white/90 md:text-2xl">
-                        {c.value}
-                      </div>
-                    </div>
-                    {c.href ? (
-                      <a
-                        href={c.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="glass-pill rounded-2xl px-4 py-3 text-xs text-white/80 hover:bg-white/10 md:text-sm"
-                      >
-                        {c.action} →
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        className="glass-pill rounded-2xl px-4 py-3 text-xs text-white/80 hover:bg-white/10 md:text-sm"
-                        onClick={c.onClick}
-                      >
-                        {c.action}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="glass-panel relative rounded-[24px] p-5 md:rounded-[32px] md:p-8 md:pb-10">
-              <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-neonPink/10 blur-2xl" />
-              <div className="relative">
-                <div className="font-display text-xl font-semibold text-white/90 md:text-3xl">
-                  Форма обратной связи
-                </div>
-                <form
-                  className="mt-5 grid gap-4 pb-2 md:mt-6"
-                  onSubmit={async (e) => {
-                    e.preventDefault();
-                    const form = e.currentTarget;
-                    const fd = new FormData(form);
-                    const name = String(fd.get("name") ?? "").trim();
-                    const message = String(fd.get("message") ?? "").trim();
-
-                    if (!message) {
-                      setToast({
-                        title: "Добавь сообщение",
-                        text: "Нужно заполнить поле с текстом."
-                      });
-                      return;
-                    }
-
-                    if (isGitHubPagesHost()) {
-                      void navigator.clipboard
-                        .writeText(`Имя: ${name || "Без имени"}\nСообщение: ${message}`)
-                        .catch(() => {});
-                      window.open(config.links.telegram, "_blank", "noopener,noreferrer");
-                      setToast({
-                        title: "Открываю Telegram",
-                        text: "Текст сообщения скопирован. На GitHub Pages связь идёт через Telegram."
-                      });
-                      return;
-                    }
-
-                    try {
-                      setSending(true);
-                      const response = await fetch("/api/contact", {
-                        method: "POST",
-                        headers: {
-                          "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify({ name, message })
-                      });
-
-                      const data = (await response.json()) as { ok?: boolean; error?: string };
-
-                      if (!response.ok || !data.ok) {
-                        throw new Error(data.error || "Ошибка отправки");
-                      }
-
-                      setToast({
-                        title: "Сообщение отправлено",
-                        text: "Заявка улетела в Telegram."
-                      });
-                      form.reset();
-                    } catch (error) {
-                      setToast({
-                        title: "Не удалось отправить",
-                        text:
-                          error instanceof Error
-                            ? error.message
-                            : "Попробуй ещё раз через пару секунд."
-                      });
-                    } finally {
-                      setSending(false);
-                    }
-                  }}
-                >
-                  <label className="grid gap-1">
-                    <span className="text-sm text-white/55">Имя</span>
-                    <input
-                      name="name"
-                      placeholder="Как к вам обращаться?"
-                      className="glass-soft rounded-3xl border border-white/10 px-4 py-3.5 text-sm text-white/85 outline-none ring-0 transition focus:border-white/20 focus:shadow-[0_0_0_1px_rgba(0,243,255,0.22),0_0_26px_rgba(0,243,255,0.10)] md:px-5 md:py-4 md:text-base"
-                    />
-                  </label>
-                  <label className="grid gap-1">
-                    <span className="text-sm text-white/55">Сообщение</span>
-                    <textarea
-                      name="message"
-                      placeholder="Опишите процесс, AI-задачу или интеграцию, которую нужно реализовать…"
-                      rows={5}
-                      className="glass-soft resize-none rounded-3xl border border-white/10 px-4 py-3.5 text-sm text-white/85 outline-none transition focus:border-white/20 focus:shadow-[0_0_0_1px_rgba(255,0,229,0.18),0_0_26px_rgba(255,0,229,0.10)] md:px-5 md:py-4 md:text-base"
-                    />
-                  </label>
-                  <button
-                    type="submit"
-                    disabled={sending}
-                    className="glass-pill rounded-3xl px-6 py-3.5 text-sm text-white/85 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60 md:py-4 md:text-base"
-                  >
-                    {sending ? "Отправляю..." : "Отправить"}
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </Section>
-      </main>
-
-      <footer className="w-full px-3 pb-8 pt-4 md:px-8 md:pb-14 md:pt-8 xl:px-14">
-        <div className="glass-panel rounded-[22px] p-4 text-center text-xs text-white/55 md:rounded-[28px] md:p-5 md:text-sm">
-          <span className="font-display text-white/75">{config.person.name}</span>{" "}
-          — {config.person.title} · AI Automation & Applied AI.
+  const [category, setCategory] = useState("selected");
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState<PortfolioItem | null>(null);
+  const [copied, setCopied] = useState(false);
+  const ordered = useMemo(()=>[...portfolioItems].sort((a,b)=>{const ia=selectedIds.indexOf(a.id),ib=selectedIds.indexOf(b.id);return (ia<0?100:ia)-(ib<0?100:ib)}),[]);
+  const counts = useMemo(()=>Object.fromEntries(categories.map(c=>[c.id,ordered.filter(c.match).length])),[ordered]);
+  const filtered = useMemo(()=>{const cat=categories.find(c=>c.id===category) || categories[0];const q=query.trim().toLocaleLowerCase("ru");return ordered.filter(p=>cat.match(p)&&(!q||[p.title,p.description,p.category,...p.stack].join(" ").toLocaleLowerCase("ru").includes(q)))},[category,query,ordered]);
+  const selectCategory = (id: string) => {setCategory(id);setQuery("");};
+  useEffect(()=>{
+    const target=window.location.hash.slice(1);
+    if(target && ordered.some(p=>p.id===target)) {
+      setCategory("all");
+      window.setTimeout(()=>document.getElementById(target)?.scrollIntoView(),100);
+    }
+  },[ordered]);
+  const copyEmail = async()=>{try{await navigator.clipboard.writeText(config.links.email);setCopied(true);window.setTimeout(()=>setCopied(false),2400)}catch{setCopied(false)}};
+  return <div className="resume-site">
+    <a className="skip-link" href="#portfolio">Перейти к кейсам</a>
+    <header className="site-header"><div className="container header-inner"><a href="#hero" className="brand"><span className="monogram" aria-hidden="true">ОМ</span><span>Олег Милютин</span></a><nav aria-label="Основная навигация"><a href="#portfolio">Кейсы</a><a href="#experience">Опыт</a><a href="#tech">Стек</a><a href="#contacts">Контакты</a></nav><External href={config.links.telegram} className="header-contact">Связаться</External></div></header>
+    <main id="main">
+      <section id="hero" className="hero container">
+        <div className="hero-copy">
+          <span className="eyebrow availability"><span aria-hidden="true" className="availability-dot"/> Открыт к удалённой работе</span>
+          <h1>Олег Милютин<span>AI Automation Engineer</span></h1>
+          <p className="hero-description">Создаю прикладные AI-системы и автоматизацию бизнес-процессов: от интеграции LLM и API до работающего интерфейса, тестирования и запуска.</p>
+          <div className="hero-actions"><a href="#portfolio" className="button button-primary">Смотреть кейсы <span aria-hidden="true">↓</span></a><External href={config.links.telegram} className="button">Telegram</External><External href={config.links.github} className="button">GitHub</External></div>
         </div>
-      </footer>
-
-      <Toast
-        show={!!toast}
-        title={toast?.title ?? ""}
-        text={toast?.text}
-        onClose={() => setToast(null)}
-      />
-    </div>
-  );
+        <aside className="profile-panel" aria-label="Краткий профиль"><div className="profile-heading"><span className="profile-mark">OSK</span><div><strong>Основатель OSK Studio</strong><span>Applied AI · интеграции · автоматизация</span></div></div><div className="profile-metrics"><div><strong>4 года</strong><span>практики разработки</span></div><div><strong>100+</strong><span>цифровых проектов, включая веб</span></div></div><div className="profile-focus"><strong>Фокус</strong><p>AI-ассистенты, human-in-the-loop, автоматизация операций, backend и интеграции.</p></div><External href={config.links.oskStudio}>OSK Studio</External></aside>
+      </section>
+      <section id="portfolio" className="container page-section portfolio-section">
+        <div className="section-heading"><div><span className="eyebrow">Портфолио</span><h2>Проекты и инженерные кейсы</h2><p>Прикладные AI-продукты, бизнес-автоматизация и коммерческие веб-проекты.</p></div><span className="section-count">{portfolioItems.length} работ</span></div>
+        <div className="portfolio-filter"><div className="category-filter" role="group" aria-label="Категории портфолио">{categories.map(c=><button type="button" className={`filter-button ${category===c.id?"active":""}`} key={c.id} onClick={()=>selectCategory(c.id)} aria-pressed={category===c.id}>{c.label}<span>{counts[c.id]}</span></button>)}</div><label className="search-box"><span aria-hidden="true">⌕</span><input aria-label="Поиск проектов" type="search" value={query} onChange={e=>{ if(category==="selected" && e.currentTarget.value.trim()) setCategory("all"); setQuery(e.currentTarget.value); }} placeholder="Поиск по проектам"/></label></div>
+        <div className="results-heading"><span role="status" aria-live="polite">Показано {filtered.length} из {portfolioItems.length}</span>{category!=="all" && <button className="text-action" onClick={()=>selectCategory("all")} type="button">Все работы →</button>}</div>
+        {filtered.length ? <div className="project-grid">{filtered.map(p=><ProjectCard key={p.id} item={p} onOpen={()=>setActive(p)}/>)}</div> : <div className="empty-results"><h3>Ничего не найдено</h3><p>Попробуйте другой запрос или посмотрите все проекты.</p><button className="button" type="button" onClick={()=>selectCategory("all")}>Все работы</button></div>}
+      </section>
+      <section id="experience" className="container page-section"><div className="section-heading"><div><span className="eyebrow">Опыт</span><h2>От задачи до работающего продукта</h2></div></div><div className="experience-card"><div><span className="eyebrow">OSK Studio</span><h3>Основатель · разработчик цифровых продуктов</h3><p className="muted">Предпринимательский и инженерный опыт</p></div><div><p>Развиваю собственные AI-инструменты и автоматизацию для бизнеса. Работаю с требованиями, проектирую интерфейсы и backend, интегрирую сервисы и проверяю результат на практических сценариях.</p><ul className="bullet-list"><li>OSK AI: LLM-ассистент для macOS, режимы Ask, Agent, Plan и Auto.</li><li>OSK Leads и Platform: обработка лидов, CRM и операционные процессы.</li><li>Совместные кейсы OSK: логистика, анализ кода, поддержка и обработка документов.</li></ul></div></div></section>
+      <section id="tech" className="container page-section"><div className="section-heading"><div><span className="eyebrow">Стек</span><h2>Инструменты реализации</h2><p>Использую технологии под задачи интеграции, автоматизации, проверки и эксплуатации.</p></div></div><div className="skills-grid">{skillGroups.map(g=><article className="skill-card" key={g.title}><h3>{g.title}</h3><p>{g.description}</p><div className="tag-list">{g.skills.map(s=><span className="tag" key={s}>{s}</span>)}</div></article>)}</div></section>
+      <section id="contacts" className="container page-section contact-section"><div className="contact-card"><div><span className="eyebrow">Контакты</span><h2>Обсудим рабочие задачи</h2><p>Ищу позицию AI Automation Engineer / Applied AI Engineer. Открыт к удалённой работе и международным возможностям.</p></div><div className="contact-links"><External href={config.links.telegram} className="button button-primary">Telegram {config.links.telegramHandle}</External><External href={config.links.github} className="button">GitHub / wixef</External><div className="email-row"><a className="inline-link" href={`mailto:${config.links.email}`}>{config.links.email}</a><button type="button" className="button button-small" onClick={copyEmail}>{copied?"Скопировано":"Копировать"}</button></div><span className="sr-only" role="status">{copied?"Email скопирован":""}</span></div></div></section>
+    </main>
+    <footer className="container footer"><span>Олег Милютин · AI Automation Engineer</span><a className="inline-link" href="#hero">Наверх ↑</a></footer>
+    {active && <ProjectDetails key={active.id} item={active} onClose={()=>setActive(null)}/>}
+  </div>
 }
