@@ -302,11 +302,26 @@ export default function App() {
             <div className="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-neonCyan/10 blur-2xl" />
             <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-neonPink/10 blur-2xl" />
 
-            <div className="relative max-w-4xl text-lg leading-relaxed text-white/75 md:text-xl">
+            <div className="relative grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,200px)] md:gap-9 xl:grid-cols-[minmax(0,1fr)_minmax(0,244px)]">
+              <div className="order-2 max-w-4xl text-lg leading-relaxed text-white/75 md:order-1 md:text-xl">
               Мой профессиональный фокус — прикладной AI и автоматизация: интеграция готовых LLM-моделей, проектирование AI-ассистентов и подключение моделей к реальным рабочим процессам. В OSK AI я создаю desktop-ассистента с локальными и облачными моделями, контекстом проекта и инструментами для выполнения задач. В OSK Leads использую AI-оценку потенциальных клиентов и автоматизацию их обработки. Также разрабатывал realtime-прототип с контекстом экрана и звука, браузерную автоматизацию и внутренние системы для бизнеса.
               <br />
               <br />
               Моя специализация — не обучение фундаментальных моделей с нуля, а их практическое применение: спроектировать сценарий, связать LLM с API и данными, собрать интерфейс и backend, протестировать, внедрить и поддерживать решение. Ищу удалённую позицию AI Automation Engineer / Applied AI Engineer, где смогу создавать полезные AI-системы и автоматизации.
+              </div>
+              <figure className="order-1 mx-auto w-full max-w-[174px] md:order-2 md:max-w-none">
+                <div className="overflow-hidden rounded-[24px] border border-white/15 bg-white/5 shadow-[0_16px_40px_rgba(0,0,0,0.28)]">
+                  <img
+                    src={`${import.meta.env.BASE_URL}portrait.webp`}
+                    alt="Олег за ноутбуком"
+                    width={640}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    className="block h-auto w-full grayscale"
+                  />
+                </div>
+              </figure>
             </div>
           </div>
         </Section>
