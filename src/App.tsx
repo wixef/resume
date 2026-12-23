@@ -6,7 +6,7 @@ import NeonLoader from "@/components/NeonLoader";
 import NavBar from "@/components/NavBar";
 import Section from "@/components/Section";
 import Counter from "@/components/Counter";
-import IconCube from "@/components/IconCube";
+import HeroArchitecture from "@/components/HeroArchitecture";
 import TechGrid from "@/components/TechGrid";
 import FeaturedCaseCard from "@/components/FeaturedCaseCard";
 import PortfolioCard from "@/components/PortfolioCard";
@@ -84,7 +84,7 @@ export default function App() {
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="glass-pill inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full px-3 py-2 text-xs text-white/70 sm:px-4 sm:text-sm">
-                <span className="h-2.5 w-2.5 rounded-full bg-neonCyan shadow-[0_0_20px_rgba(0,243,255,0.75)]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-neonCyan shadow-[0_0_20px_rgba(131,189,243,0.75)]" />
                 <span className="font-display tracking-wide">AI Automation / Applied AI</span>
                 <span className="text-white/35">/</span>
                 <span className="text-white/55">Основатель OSK Studio · удалёнка</span>
@@ -101,7 +101,7 @@ export default function App() {
 
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70 md:mt-5 md:text-xl">
                 Проектирую и собираю AI-инструменты и автоматизацию бизнес-процессов: интегрирую LLM в приложения, связываю модели с API и рабочими сценариями, создаю AI-ассистентов и browser-автоматизацию.
-                <span className="text-white/45">
+                <span className="text-white/60">
                   {" "}Практика — собственные AI-продукты, AI-оценка лидов и автоматизация реальных операций. 100+ проектов, 4 года разработки и запуска цифровых продуктов.
                 </span>
               </p>
@@ -179,12 +179,9 @@ export default function App() {
               initial={false}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.45, delay: 0.02 }}
-              className="pointer-events-none order-first mx-auto -mb-4 hidden w-full max-w-[180px] justify-center sm:pointer-events-auto sm:flex sm:max-w-sm md:mb-0 md:max-w-none xl:order-none"
+              className="pointer-events-none order-last mx-auto hidden w-full max-w-[180px] justify-center sm:pointer-events-auto sm:flex sm:max-w-[400px] md:max-w-[445px] xl:order-none"
             >
-              <div className="relative">
-                <div className="absolute -inset-6 rounded-[28px] bg-gradient-to-b from-neonCyan/10 via-transparent to-neonPink/10 blur-2xl" />
-                <IconCube />
-              </div>
+              <HeroArchitecture />
             </motion.div>
           </div>
           </div>
@@ -375,8 +372,8 @@ export default function App() {
                     style={{
                       background:
                         c.accent === "cyan"
-                          ? "rgba(0,243,255,0.10)"
-                          : "rgba(255,0,229,0.10)"
+                          ? "rgba(131,189,243,0.10)"
+                          : "rgba(165,169,223,0.10)"
                     }}
                   />
                   <div className="relative flex items-start justify-between gap-4">
@@ -483,7 +480,7 @@ export default function App() {
                     <input
                       name="name"
                       placeholder="Как к вам обращаться?"
-                      className="glass-soft rounded-3xl border border-white/10 px-4 py-3.5 text-sm text-white/85 outline-none ring-0 transition focus:border-white/20 focus:shadow-[0_0_0_1px_rgba(0,243,255,0.22),0_0_26px_rgba(0,243,255,0.10)] md:px-5 md:py-4 md:text-base"
+                      className="glass-soft rounded-3xl border border-white/10 px-4 py-3.5 text-sm text-white/85 outline-none ring-0 transition focus:border-white/20 focus:shadow-[0_0_0_1px_rgba(131,189,243,0.22),0_0_26px_rgba(131,189,243,0.10)] md:px-5 md:py-4 md:text-base"
                     />
                   </label>
                   <label className="grid gap-1">
@@ -492,7 +489,7 @@ export default function App() {
                       name="message"
                       placeholder="Опишите процесс, AI-задачу или интеграцию, которую нужно реализовать…"
                       rows={5}
-                      className="glass-soft resize-none rounded-3xl border border-white/10 px-4 py-3.5 text-sm text-white/85 outline-none transition focus:border-white/20 focus:shadow-[0_0_0_1px_rgba(255,0,229,0.18),0_0_26px_rgba(255,0,229,0.10)] md:px-5 md:py-4 md:text-base"
+                      className="glass-soft resize-none rounded-3xl border border-white/10 px-4 py-3.5 text-sm text-white/85 outline-none transition focus:border-white/20 focus:shadow-[0_0_0_1px_rgba(165,169,223,0.18),0_0_26px_rgba(165,169,223,0.10)] md:px-5 md:py-4 md:text-base"
                     />
                   </label>
                   <button

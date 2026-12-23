@@ -12,11 +12,11 @@ export default {
       colors: {
         bg0: "#0a0a0a",
         bg1: "#0f0f1a",
-        neonCyan: "#00f3ff",
-        neonPink: "#ff00e5"
+        neonCyan: "#83bdf3",
+        neonPink: "#a5a9df"
       },
       boxShadow: {
-        neon: "0 0 0 1px rgba(0,243,255,0.6), 0 0 24px rgba(0,243,255,0.18), 0 0 36px rgba(255,0,229,0.12)"
+        neon: "0 0 0 1px rgba(131,189,243,0.6), 0 0 24px rgba(131,189,243,0.18), 0 0 36px rgba(165,169,223,0.12)"
       },
       keyframes: {
         floaty: {

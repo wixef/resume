@@ -69,8 +69,8 @@ export default function BackgroundGrid({ intensity = 14 }: Props) {
         className="absolute inset-0"
         style={{
           background: `
-            radial-gradient(1200px 800px at -10% 12%, rgba(0,243,255,0.12), transparent 60%),
-            radial-gradient(1000px 760px at 110% 14%, rgba(255,0,229,0.10), transparent 62%),
+            radial-gradient(1200px 800px at -10% 12%, rgba(131,189,243,0.12), transparent 60%),
+            radial-gradient(1000px 760px at 110% 14%, rgba(165,169,223,0.10), transparent 62%),
             radial-gradient(900px 720px at 50% 100%, rgba(70,110,255,0.08), transparent 65%),
             linear-gradient(180deg, rgba(6,10,16,0.98), rgba(8,11,17,0.98))
           `

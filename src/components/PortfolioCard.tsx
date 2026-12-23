@@ -112,7 +112,7 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
               <div className="absolute inset-0 z-[1] bg-[linear-gradient(180deg,transparent,rgba(6,8,12,0.14)_45%,rgba(6,8,12,0.72))]" />
               <div className="absolute left-5 top-5 z-[2]">
                 <span className="glass-pill inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs text-white/85 md:px-4 md:py-2 md:text-sm">
-                  <span className="h-2.5 w-2.5 rounded-full bg-neonCyan shadow-[0_0_16px_rgba(0,243,255,0.85)]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-neonCyan shadow-[0_0_16px_rgba(131,189,243,0.85)]" />
                   Смотреть проект
                 </span>
               </div>
@@ -140,7 +140,7 @@ export default function PortfolioCard({ item, index, onOpen }: Props) {
                   loading="lazy"
                 />
               ) : (
-                <div className="flex aspect-[16/10] h-full min-h-[13rem] w-full items-end bg-[radial-gradient(circle_at_top,rgba(0,243,255,0.12),transparent_42%),linear-gradient(180deg,#101924_0%,#070b10_100%)] p-4 md:min-h-[18rem] md:p-6 xl:min-h-[31rem]">
+                <div className="flex aspect-[16/10] h-full min-h-[13rem] w-full items-end bg-[radial-gradient(circle_at_top,rgba(131,189,243,0.12),transparent_42%),linear-gradient(180deg,#101924_0%,#070b10_100%)] p-4 md:min-h-[18rem] md:p-6 xl:min-h-[31rem]">
                   <div className="font-display text-2xl font-semibold text-white/92 md:text-5xl">
                     {item.title}
                   </div>

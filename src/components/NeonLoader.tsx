@@ -21,12 +21,12 @@ export default function NeonLoader({ show }: Props) {
                 className="absolute inset-0 rounded-full"
                 style={{
                   boxShadow:
-                    "0 0 0 1px rgba(0,243,255,0.45), 0 0 26px rgba(0,243,255,0.20), 0 0 36px rgba(255,0,229,0.14)"
+                    "0 0 0 1px rgba(131,189,243,0.45), 0 0 26px rgba(131,189,243,0.20), 0 0 36px rgba(165,169,223,0.14)"
                 }}
                 animate={{ rotate: 360 }}
                 transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
               >
-                <div className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rounded-full bg-neonCyan shadow-[0_0_18px_rgba(0,243,255,0.9)]" />
+                <div className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rounded-full bg-neonCyan shadow-[0_0_18px_rgba(131,189,243,0.9)]" />
               </motion.div>
             </div>
 

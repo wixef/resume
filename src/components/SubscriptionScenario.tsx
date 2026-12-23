@@ -267,7 +267,7 @@ export default function SubscriptionScenario() {
 
       <div className="order-1 mx-auto w-full max-w-[340px] sm:max-w-[390px] xl:order-2">
         <div className="relative">
-          <div className="pointer-events-none absolute -inset-4 rounded-[40px] bg-[radial-gradient(circle_at_50%_20%,rgba(0,243,255,0.10),transparent_40%),radial-gradient(circle_at_50%_85%,rgba(255,0,229,0.08),transparent_42%)] blur-2xl" />
+          <div className="pointer-events-none absolute -inset-4 rounded-[40px] bg-[radial-gradient(circle_at_50%_20%,rgba(131,189,243,0.10),transparent_40%),radial-gradient(circle_at_50%_85%,rgba(165,169,223,0.08),transparent_42%)] blur-2xl" />
         <div className="relative flex h-[min(68svh,640px)] min-h-[500px] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#17212b] shadow-[0_26px_70px_rgba(0,0,0,0.42)] sm:h-[min(74svh,760px)] sm:min-h-[560px] sm:rounded-[34px]">
           <div className="border-b border-white/6 bg-[#223242] px-3 py-2 sm:px-4">
             <div className="flex items-center justify-between gap-3">

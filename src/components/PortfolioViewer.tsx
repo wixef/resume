@@ -241,7 +241,7 @@ export default function PortfolioViewer({ items, index, onClose, onChange }: Pro
                 <button
                   type="button"
                   onClick={togglePlay}
-                  className="glass-pill absolute left-1/2 top-1/2 z-[2] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-white shadow-[0_0_32px_rgba(0,243,255,0.16)] transition hover:scale-105 md:h-20 md:w-20"
+                  className="glass-pill absolute left-1/2 top-1/2 z-[2] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-white shadow-[0_0_32px_rgba(131,189,243,0.16)] transition hover:scale-105 md:h-20 md:w-20"
                 >
                   <span className="ml-1 text-xl md:text-2xl">▶</span>
                 </button>
@@ -269,7 +269,7 @@ export default function PortfolioViewer({ items, index, onClose, onChange }: Pro
                       }}
                       className="video-slider"
                       style={{
-                        background: `linear-gradient(90deg, rgba(0,243,255,0.95) 0%, rgba(255,0,229,0.9) ${progress}%, rgba(255,255,255,0.12) ${progress}%, rgba(255,255,255,0.12) 100%)`
+                        background: `linear-gradient(90deg, rgba(131,189,243,0.95) 0%, rgba(165,169,223,0.9) ${progress}%, rgba(255,255,255,0.12) ${progress}%, rgba(255,255,255,0.12) 100%)`
                       }}
                     />
                   </div>
