@@ -8,6 +8,7 @@ import Section from "@/components/Section";
 import Counter from "@/components/Counter";
 import IconCube from "@/components/IconCube";
 import TechGrid from "@/components/TechGrid";
+import FeaturedCaseCard from "@/components/FeaturedCaseCard";
 import PortfolioCard from "@/components/PortfolioCard";
 import PortfolioViewer from "@/components/PortfolioViewer";
 import SubscriptionScenario from "@/components/SubscriptionScenario";
@@ -192,7 +193,7 @@ export default function App() {
         >
           <div className="grid gap-6">
             {filtered.map((it, itemIndex) => (
-              <PortfolioCard
+              it.caseStudy ? <FeaturedCaseCard key={it.id} item={it} /> : <PortfolioCard
                 key={it.id}
                 item={it}
                 index={itemIndex}

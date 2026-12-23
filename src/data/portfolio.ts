@@ -19,6 +19,16 @@ export type PortfolioShot = {
   label: string;
 };
 
+export type PortfolioCaseStudy = {
+  icon: string;
+  accent: "route" | "review";
+  role: string;
+  workflow: string[];
+  engineering: string[];
+  validation: string;
+  availability: string;
+};
+
 export type PortfolioItem = {
   id: string;
   title: string;
@@ -31,6 +41,7 @@ export type PortfolioItem = {
   image?: string;
   video?: string;
   poster?: string;
+  caseStudy?: PortfolioCaseStudy;
 };
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
@@ -53,9 +64,18 @@ export const portfolioItems: PortfolioItem[] = [
     title: "OSK AI Logistics",
     category: "AI & автоматизация",
     description:
-      "Веб-сервис автоматизации заявок на автоперевозку: извлечение данных из сообщения с помощью OpenRouter, проверка полей, построение маршрута через OSRM, детерминированный расчёт тарифа, подтверждение логистом и экспорт КП. В контрольном живом запросе AI извлёк 6 из 6 заданных полей за 3,72 секунды. Открытый интерактивный сценарий использует подготовленные данные; полноценный AI-разбор проверен в локальном backend. Мой вклад — постановка сценария, разработка и приёмка с AI-инструментами.",
+      "Автоматизация обработки заявок на автоперевозку: от неструктурированного клиентского сообщения до проверенного расчёта стоимости и коммерческого предложения. LLM извлекает данные, но не определяет цену и не отправляет предложение без подтверждения оператора.",
+    caseStudy: {
+      icon: asset("/works/osk-logistics-mark.svg"),
+      accent: "route",
+      role: "Транспортная логистика · Operations",
+      workflow: ["Заявка", "Сверка данных", "Расчёт и КП"],
+      engineering: ["Структурированное извлечение данных с OpenRouter", "Прозрачный тариф, маршрут и контроль загрузки", "Блокировка расчёта при пропусках или перегрузе; подтверждение оператором"],
+      validation: "В контрольном живом запросе извлечено 6 из 6 заданных полей за 3,72 с. Это результат одного запроса, не общая точность модели.",
+      availability: "В открытом сценарии три подготовленные заявки: штатная, неполная и с перегрузом. Ставки условные. Локальная версия подключает OpenRouter и OSRM."
+    },
     stack: ["Node.js", "OpenRouter", "OSRM / OpenStreetMap", "Workflow Automation"],
-    shots: [{ src: asset("/works/osk-ai-logistics-workspace.png"), label: "Расчёт и подтверждение заявки" }, { src: asset("/works/osk-ai-logistics-mobile.png"), label: "Мобильное рабочее пространство" }],
+    shots: [{ src: asset("/works/osk-ai-logistics-workspace.png"), label: "Расчёт и подтверждение заявки" }, { src: asset("/works/osk-ai-logistics-mobile.png"), label: "Расчёт на телефоне" }, { src: asset("/works/osk-ai-logistics-mobile-intake.png"), label: "Приём заявки" }],
     links: [
       { href: "https://wixef.github.io/osk-ai-logistics/", label: "Открыть интерактивный сценарий →" },
       { href: "https://github.com/wixef/osk-ai-logistics", label: "GitHub · код и тесты →" }
@@ -66,9 +86,18 @@ export const portfolioItems: PortfolioItem[] = [
     title: "OSK AI Code Reviewer",
     category: "AI & LLM",
     description:
-      "Сервис AI-ревью GitHub PR и unified diff: показывает изменённые строки, независимые результаты тестов и структурированные замечания OpenRouter; валидирует файл, строку и точную цитату, а решение оставляет человеку. В контрольном живом запросе модель обнаружила преднамеренный баг и привязала его к реальной строке кода. Нет автоматического merge, комментариев или исполнения чужого кода. В интерактивном сценарии используются подготовленные изменения; реальные запросы OpenRouter выполняются локальным backend. Мой вклад — постановка требований, разработка и приёмка с AI-инструментами.",
+      "Инженерный инструмент для проверки изменений кода перед слиянием. Связывает AI-замечания с конкретными строками diff, отдельно показывает результаты тестов и оставляет решение о принятии изменений разработчику.",
+    caseStudy: {
+      icon: asset("/works/osk-review-mark.svg"),
+      accent: "review",
+      role: "Инженерная продуктивность · Developer tools",
+      workflow: ["Изменения кода", "Проверка замечаний", "Решение"],
+      engineering: ["Импорт GitHub PR и unified diff", "Привязка замечаний к точной строке diff и цитате", "Четыре контрольных этапа, SHA-256 и журнал решений", "Экспорт отчёта с доказательствами и происхождением тестов"],
+      validation: "В двух контрольных запросах бесплатные модели обнаружили преднамеренный баг и указали точную изменённую строку. Неподтверждённые ссылки отбрасываются валидатором.",
+      availability: "Открытый сценарий содержит подготовленные изменения и отчёты. Локальный backend выполняет живое AI-ревью без автоматического merge и исполнения чужого кода."
+    },
     stack: ["Node.js", "OpenRouter", "GitHub API", "Evidence Validation"],
-    shots: [{ src: asset("/works/osk-ai-code-review-workspace.png"), label: "Ревью изменений, результаты тестов и решение" }, { src: asset("/works/osk-ai-code-review-mobile.png"), label: "Мобильная версия" }],
+    shots: [{ src: asset("/works/osk-ai-code-review-workspace.png"), label: "Ревью изменений, результаты тестов и решение" }, { src: asset("/works/osk-ai-code-review-mobile.png"), label: "Замечание на телефоне" }, { src: asset("/works/osk-ai-code-review-mobile-gates.png"), label: "Контрольные этапы" }],
     links: [
       { href: "https://wixef.github.io/osk-ai-code-reviewer/", label: "Открыть интерактивный сценарий →" },
       { href: "https://github.com/wixef/osk-ai-code-reviewer", label: "GitHub · код и тесты →" }
