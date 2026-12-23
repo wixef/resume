@@ -21,6 +21,7 @@ export type PortfolioShot = {
 
 export type PortfolioCaseStudy = {
   icon: string;
+  accent: "route" | "review";
   role: string;
   workflow: string[];
   engineering: string[];
@@ -65,7 +66,8 @@ export const portfolioItems: PortfolioItem[] = [
     description:
       "Автоматизация обработки заявок на автоперевозку: от неструктурированного клиентского сообщения до проверенного расчёта стоимости и коммерческого предложения. LLM извлекает данные, но не определяет цену и не отправляет предложение без подтверждения оператора.",
     caseStudy: {
-      icon: asset("/works/osk-logistics-mark.svg"),
+      icon: asset("/works/osk-logistics-mark.svg?v=06ab397"),
+      accent: "route",
       role: "Транспортная логистика · Operations",
       workflow: ["Заявка", "Сверка данных", "Расчёт и КП"],
       engineering: ["Структурированное извлечение данных с OpenRouter", "Прозрачный тариф, маршрут и контроль загрузки", "Блокировка расчёта при пропусках или перегрузе; подтверждение оператором"],
@@ -73,7 +75,7 @@ export const portfolioItems: PortfolioItem[] = [
       availability: "В открытом сценарии три подготовленные заявки: штатная, неполная и с перегрузом. Ставки условные. Локальная версия подключает OpenRouter и OSRM."
     },
     stack: ["Node.js", "OpenRouter", "OSRM / OpenStreetMap", "Workflow Automation"],
-    shots: [{ src: asset("/works/osk-ai-logistics-workspace.png"), label: "Расчёт и подтверждение заявки" }, { src: asset("/works/osk-ai-logistics-mobile.png"), label: "Расчёт на телефоне" }, { src: asset("/works/osk-ai-logistics-mobile-intake.png"), label: "Приём заявки" }],
+    shots: [{ src: asset("/works/osk-ai-logistics-workspace.png?v=06ab397"), label: "Расчёт и подтверждение заявки" }, { src: asset("/works/osk-ai-logistics-mobile.png?v=06ab397"), label: "Расчёт на телефоне" }, { src: asset("/works/osk-ai-logistics-mobile-intake.png?v=06ab397"), label: "Приём заявки" }],
     links: [
       { href: "https://wixef.github.io/osk-ai-logistics/", label: "Открыть интерактивный сценарий →" },
       { href: "https://github.com/wixef/osk-ai-logistics", label: "GitHub · код и тесты →" }
@@ -86,7 +88,8 @@ export const portfolioItems: PortfolioItem[] = [
     description:
       "Инженерный инструмент для проверки изменений кода перед слиянием. Связывает AI-замечания с конкретными строками diff, отдельно показывает результаты тестов и оставляет решение о принятии изменений разработчику.",
     caseStudy: {
-      icon: asset("/works/osk-review-mark.svg"),
+      icon: asset("/works/osk-review-mark.svg?v=06ab397"),
+      accent: "review",
       role: "Инженерная продуктивность · Developer tools",
       workflow: ["Изменения кода", "Проверка замечаний", "Решение"],
       engineering: ["Импорт GitHub PR и unified diff", "Привязка замечаний к точной строке diff и цитате", "Четыре контрольных этапа, SHA-256 и журнал решений", "Экспорт отчёта с доказательствами и происхождением тестов"],
@@ -94,7 +97,7 @@ export const portfolioItems: PortfolioItem[] = [
       availability: "Открытый сценарий содержит подготовленные изменения и отчёты. Локальный backend выполняет живое AI-ревью без автоматического merge и исполнения чужого кода."
     },
     stack: ["Node.js", "OpenRouter", "GitHub API", "Evidence Validation"],
-    shots: [{ src: asset("/works/osk-ai-code-review-workspace.png"), label: "Ревью изменений, результаты тестов и решение" }, { src: asset("/works/osk-ai-code-review-mobile.png"), label: "Замечание на телефоне" }, { src: asset("/works/osk-ai-code-review-mobile-gates.png"), label: "Контрольные этапы" }],
+    shots: [{ src: asset("/works/osk-ai-code-review-workspace.png?v=06ab397"), label: "Ревью изменений, результаты тестов и решение" }, { src: asset("/works/osk-ai-code-review-mobile.png?v=06ab397"), label: "Замечание на телефоне" }, { src: asset("/works/osk-ai-code-review-mobile-gates.png?v=06ab397"), label: "Контрольные этапы" }],
     links: [
       { href: "https://wixef.github.io/osk-ai-code-reviewer/", label: "Открыть интерактивный сценарий →" },
       { href: "https://github.com/wixef/osk-ai-code-reviewer", label: "GitHub · код и тесты →" }
