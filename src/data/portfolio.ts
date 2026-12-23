@@ -48,6 +48,32 @@ export const portfolioCategories: PortfolioCategory[] = [
 ];
 
 export const portfolioItems: PortfolioItem[] = [
+  {
+    id: "osk-ai-logistics",
+    title: "OSK AI Logistics",
+    category: "AI & автоматизация",
+    description:
+      "MVP автоматизации заявок на автоперевозку: извлечение данных из сообщения с помощью OpenRouter, проверка полей, построение маршрута через OSRM, детерминированный расчёт тарифа, подтверждение логистом и экспорт КП. В контрольном живом запросе AI извлёк 6 из 6 заданных полей за 3,72 секунды. Публичное демо работает на синтетических данных без ключа; реальный AI проверен в локальном backend. Мой вклад — постановка сценария, разработка и приёмка с AI-инструментами.",
+    stack: ["Node.js", "OpenRouter", "OSRM / OpenStreetMap", "Workflow Automation"],
+    shots: [{ src: asset("/works/osk-ai-logistics-demo.png"), label: "Расчёт и подтверждение заявки — демо" }, { src: asset("/works/osk-ai-logistics-mobile.png"), label: "Мобильная версия после исправления" }],
+    links: [
+      { href: "https://wixef.github.io/osk-ai-logistics/", label: "Интерактивное демо →" },
+      { href: "https://github.com/wixef/osk-ai-logistics", label: "GitHub · код и тесты →" }
+    ]
+  },
+  {
+    id: "osk-ai-code-reviewer",
+    title: "OSK AI Code Reviewer",
+    category: "AI & LLM",
+    description:
+      "Read-only MVP AI-ревью GitHub PR и unified diff: показывает изменённые строки, независимые результаты тестов и структурированные замечания OpenRouter; валидирует файл, строку и точную цитату, а решение оставляет человеку. В контрольном живом запросе модель обнаружила преднамеренный баг и привязала его к реальной строке кода. Нет автоматического merge, комментариев или исполнения чужого кода. Публичное демо использует явно помеченные синтетические сценарии; локальный backend работает с настоящим AI. Мой вклад — постановка требований, разработка и приёмка с AI-инструментами.",
+    stack: ["Node.js", "OpenRouter", "GitHub API", "Evidence Validation"],
+    shots: [{ src: asset("/works/osk-ai-code-review-demo.png"), label: "Ревью diff, тестовое доказательство и решение — демо" }, { src: asset("/works/osk-ai-code-review-mobile.png"), label: "Мобильная версия" }],
+    links: [
+      { href: "https://wixef.github.io/osk-ai-code-reviewer/", label: "Интерактивное демо →" },
+      { href: "https://github.com/wixef/osk-ai-code-reviewer", label: "GitHub · код и тесты →" }
+    ]
+  },
 {
     id: "osk-ai",
     title: "OSK AI — Оскар",
