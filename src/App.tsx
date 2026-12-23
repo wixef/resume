@@ -22,9 +22,9 @@ import { tech } from "@/data/tech";
 // Recruiter-first: visual, technically substantial AI and automation projects first.
 // Works without actual screenshots or video always remain at the end.
 const projectPriority = [
-  "osk-ai", "osk-ai-code-reviewer", "osk-ai-logistics", "osk-leads", "osk-platform", "osk-ai-support", "osk-audio",
+  "osk-ai", "osk-ai-code-reviewer", "osk-ai-logistics", "osk-ai-documents", "osk-leads", "osk-platform", "osk-ai-support", "osk-audio",
   "clothes-custom", "centr-shtor", "elisheba", "pobeda-cinema", "billposter", "sib-lombard", "kislorod", "master-sborki", "portfolio-site",
-  "subscription-service", "hr-crm", "tiktok-publisher", "llm-assistant", "osk-studio", "osk-ai-documents"
+  "subscription-service", "hr-crm", "tiktok-publisher", "llm-assistant", "osk-studio"
 ];
 
 function scrollToId(id: string) {
