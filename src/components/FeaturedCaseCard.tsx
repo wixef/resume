@@ -8,7 +8,6 @@ export default function FeaturedCaseCard({ item }: {item: PortfolioItem}) {
   const palette = {
     text: "text-neutral-200",
     border: "border-neutral-300/20",
-    panel: "bg-neutral-300/[0.045]",
     button: "border-neutral-300/35 bg-neutral-300/10 text-neutral-100"
   };
   const accent = palette.text;
@@ -37,14 +36,9 @@ export default function FeaturedCaseCard({ item }: {item: PortfolioItem}) {
           <ol className="mt-4 grid grid-cols-1 gap-1 min-[400px]:grid-cols-3" aria-label="Этапы процесса">
             {info.workflow.map((step, index) => <li key={step} className="flex min-w-0 items-center gap-2 rounded-lg border border-white/10 bg-black/15 p-2 text-xs leading-snug text-white/80 md:text-sm"><span className={cn("font-mono font-semibold", accent)}>0{index+1}</span><span>{step}</span></li>)}
           </ol>
-          <h4 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-widest text-white/60">Инженерный подход</h4>
+          <h4 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-widest text-white/60">Что реализовано</h4>
           <ul className="grid gap-2 text-sm leading-relaxed text-white/80 md:text-base">{info.engineering.map(point => <li key={point} className="flex gap-2"><span aria-hidden="true" className={accent}>✓</span><span>{point}</span></li>)}</ul>
-          <div className={cn("mt-5 rounded-xl border p-3 md:p-4", palette.border, palette.panel)}>
-            <h4 className={cn("text-xs font-semibold tracking-wide uppercase", accent)}>{info.validationTitle ?? "Проверка на живой модели"}</h4>
-            <p className="mt-1.5 text-sm leading-relaxed text-white/85">{info.validation}</p>
-          </div>
-          <p className="mt-3 text-xs leading-relaxed text-white/60 md:text-sm">{info.availability}</p>
-          <p className="mt-2 text-xs leading-relaxed text-white/55 md:text-sm">{info.contribution ?? "Мой вклад: требования, разработка и приёмка с AI-инструментами."}</p>
+          {info.contribution && <p className="mt-4 text-sm leading-relaxed text-white/65">{info.contribution}</p>}
           <div className="mt-5 flex flex-wrap gap-2">{item.links?.map((link, index) => <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className={cn("inline-flex min-h-11 items-center justify-center rounded-xl border px-4 py-2 text-sm font-medium transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white", index === 0 ? palette.button : "border-white/15 text-white/80")}>{link.label}</a>)}</div>
         </div>
       </div>

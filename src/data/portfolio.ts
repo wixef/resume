@@ -25,9 +25,6 @@ export type PortfolioCaseStudy = {
   role: string;
   workflow: string[];
   engineering: string[];
-  validation: string;
-  availability: string;
-  validationTitle?: string;
   contribution?: string;
   diagram?: boolean;
 };
@@ -67,21 +64,19 @@ export const portfolioItems: PortfolioItem[] = [
     title: "OSK AI Logistics",
     category: "AI & автоматизация",
     description:
-      "Автоматизация обработки заявок на автоперевозку: от неструктурированного клиентского сообщения до проверенного расчёта стоимости и коммерческого предложения. LLM извлекает данные, но не определяет цену и не отправляет предложение без подтверждения оператора.",
+      "Сервис для обработки заявок на грузоперевозку. Извлекает данные из сообщений клиентов, рассчитывает маршрут и стоимость перевозки, готовит коммерческое предложение для подтверждения оператором.",
     caseStudy: {
       icon: asset("/works/osk-logistics-mark.svg?v=06ab397"),
       accent: "route",
-      role: "Транспортная логистика · Operations",
+      role: "Транспортная логистика",
       workflow: ["Заявка", "Сверка данных", "Расчёт и КП"],
-      engineering: ["Структурированное извлечение данных с OpenRouter", "Прозрачный тариф, маршрут и контроль загрузки", "Блокировка расчёта при пропусках или перегрузе; подтверждение оператором"],
-      validation: "В контрольном живом запросе извлечено 6 из 6 заданных полей за 3,72 с. Это результат одного запроса, не общая точность модели.",
-      availability: "В открытом сценарии три подготовленные заявки: штатная, неполная и с перегрузом. Ставки условные. Локальная версия подключает OpenRouter и OSRM."
+      engineering: ["Извлечение данных из текста заявки с помощью LLM", "Расчёт тарифа, маршрута и загрузки транспорта", "Проверка полноты заявки и допустимой нагрузки"],
     },
     stack: ["Node.js", "OpenRouter", "OSRM / OpenStreetMap", "Workflow Automation"],
     shots: [{ src: asset("/works/osk-ai-logistics-workspace.png?v=06ab397"), label: "Расчёт и подтверждение заявки" }, { src: asset("/works/osk-ai-logistics-mobile.png?v=06ab397"), label: "Расчёт на телефоне" }, { src: asset("/works/osk-ai-logistics-mobile-intake.png?v=06ab397"), label: "Приём заявки" }],
     links: [
-      { href: "https://wixef.github.io/osk-ai-logistics/", label: "Открыть интерактивный сценарий →" },
-      { href: "https://github.com/wixef/osk-ai-logistics", label: "GitHub · код и тесты →" }
+      { href: "https://wixef.github.io/osk-ai-logistics/", label: "Демо →" },
+      { href: "https://github.com/wixef/osk-ai-logistics", label: "GitHub →" }
     ]
   },
   {
@@ -89,72 +84,64 @@ export const portfolioItems: PortfolioItem[] = [
     title: "OSK AI Code Reviewer",
     category: "AI & LLM",
     description:
-      "Инженерный инструмент для проверки изменений кода перед слиянием. Связывает AI-замечания с конкретными строками diff, отдельно показывает результаты тестов и оставляет решение о принятии изменений разработчику.",
+      "AI-инструмент для ревью кода перед слиянием изменений. Находит потенциальные ошибки, привязывает замечания к строкам кода и помогает разработчику принять решение.",
     caseStudy: {
       icon: asset("/works/osk-review-mark.svg?v=06ab397"),
       accent: "review",
-      role: "Инженерная продуктивность · Developer tools",
+      role: "Автоматизация ревью кода",
       workflow: ["Изменения кода", "Проверка замечаний", "Решение"],
-      engineering: ["Импорт GitHub PR и unified diff", "Привязка замечаний к точной строке diff и цитате", "Четыре контрольных этапа, SHA-256 и журнал решений", "Экспорт отчёта с доказательствами и происхождением тестов"],
-      validation: "В двух контрольных запросах бесплатные модели обнаружили преднамеренный баг и указали точную изменённую строку. Неподтверждённые ссылки отбрасываются валидатором.",
-      availability: "Открытый сценарий содержит подготовленные изменения и отчёты. Локальный backend выполняет живое AI-ревью без автоматического merge и исполнения чужого кода."
+      engineering: ["Интеграция с GitHub Pull Requests", "Привязка замечаний к изменённым строкам кода", "Проверка обоснованности замечаний и история решений", "Отчёт по замечаниям и результатам тестов"],
     },
     stack: ["Node.js", "OpenRouter", "GitHub API", "Evidence Validation"],
     shots: [{ src: asset("/works/osk-ai-code-review-workspace.png?v=06ab397"), label: "Ревью изменений, результаты тестов и решение" }, { src: asset("/works/osk-ai-code-review-mobile.png?v=06ab397"), label: "Замечание на телефоне" }, { src: asset("/works/osk-ai-code-review-mobile-gates.png?v=06ab397"), label: "Контрольные этапы" }],
     links: [
-      { href: "https://wixef.github.io/osk-ai-code-reviewer/", label: "Открыть интерактивный сценарий →" },
-      { href: "https://github.com/wixef/osk-ai-code-reviewer", label: "GitHub · код и тесты →" }
+      { href: "https://wixef.github.io/osk-ai-code-reviewer/", label: "Демо →" },
+      { href: "https://github.com/wixef/osk-ai-code-reviewer", label: "GitHub →" }
     ]
   },
   {
     id: "osk-ai-support",
     title: "OSK AI Support",
     category: "AI & автоматизация",
-    description: "Рабочее пространство оператора поддержки: принимает обращения, подбирает статьи базы знаний, формирует классификацию и черновик ответа. Спорные или неизвестные запросы передаются человеку; автоматической отправки сообщений клиентам нет.",
+    description: "Прототип помощника для службы поддержки. Классифицирует обращения, подбирает информацию из базы знаний и готовит черновики ответов. Сложные случаи передаются оператору.",
     caseStudy: {
       icon: asset("/works/osk-support-mark.svg"),
       accent: "support",
-      role: "Клиентская поддержка · Совместный кейс OSK",
+      role: "Клиентская поддержка",
       workflow: ["Обращение", "База знаний и черновик", "Решение оператора"],
-      engineering: ["Поиск релевантных статей и ограниченный контекст для модели", "Проверка структуры, источников и защитная эскалация", "Черновики, история обработки и ручное подтверждение"],
-      validationTitle: "Проверяемая реализация",
-      validation: "Независимо проверено: 19 из 19 автотестов и сквозные сценарии на компьютере и телефоне. Живой ответ модели пока не подтверждён: бесплатный провайдер возвращал 429 и 502.",
-      availability: "Открытое рабочее пространство работает на локальных правилах и базе знаний; живой AI требует отдельного локального backend с ключом OpenRouter.",
-      contribution: "Командная работа в рамках OSK Studio совместно с Данилом Беженарём."
+      engineering: ["Поиск подходящих статей в базе знаний", "Проверка источников и передача сложных обращений оператору", "Черновики ответов и история обработки"],
+      contribution: "Совместный проект с Данилом Беженарём."
     },
     stack: ["Node.js", "OpenRouter", "Knowledge Base", "Human-in-the-loop"],
     shots: [{ src: asset("/works/osk-ai-support-workspace.png"), label: "Обработка обращения и черновик ответа" }, { src: asset("/works/osk-ai-support-mobile.png"), label: "Рабочий экран на телефоне" }],
     links: [
-      { href: "https://daniilbezhenar.github.io/osk-ai-support/", label: "Открыть интерактивный сценарий →" },
-      { href: "https://github.com/DaniilBezhenar/osk-ai-support", label: "GitHub · код и тесты →" }
+      { href: "https://daniilbezhenar.github.io/osk-ai-support/", label: "Демо →" },
+      { href: "https://github.com/DaniilBezhenar/osk-ai-support", label: "GitHub →" }
     ]
   },
   {
     id: "osk-ai-documents",
     title: "OSK AI Documents",
     category: "AI & автоматизация",
-    description: "Локальный инструмент обработки счетов и накладных: извлечение данных из PDF или изображения, сверка с оригиналом, ручное подтверждение и выгрузка в CSV. Не заменяет бухгалтерскую систему или юридически значимый ЭДО.",
+    description: "Приложение для обработки счетов и накладных. Извлекает данные из PDF и изображений, выявляет расхождения и выгружает проверенные данные в CSV.",
     caseStudy: {
       icon: asset("/works/osk-documents-mark.svg"),
       accent: "documents",
-      role: "Обработка документов · Совместный кейс OSK",
+      role: "Обработка документов",
       workflow: ["Загрузка документа", "Извлечение и сверка", "Подтверждение и CSV"],
-      engineering: ["Структурированное извлечение реквизитов и строк", "Детерминированная проверка сумм, обязательных полей и дубликатов", "Оригинал для ручной сверки; экспорт после подтверждения"],
-      validationTitle: "Проверяемая реализация",
-      validation: "18 автотестов пройдены в локальном прогоне. По опубликованному отчёту, два текстовых PDF: 24 из 24 ожидаемых полей; отдельный PNG через OCR: 14 из 14 полей и две обнаруженные арифметические ошибки. Результаты относятся к синтетическому тестовому набору.",
-      availability: "Исходники и запуск доступны на GitHub. Скриншоты реального рабочего пространства на синтетических документах. Живой AI подключается через локальный backend; публичный хостинг пока не настроен.",
-      contribution: "Командная работа в рамках OSK Studio совместно с Данилом Беженарём."
+      engineering: ["Структурированное извлечение реквизитов и строк", "Проверка сумм, обязательных полей и дубликатов", "Сверка с оригиналом и экспорт после подтверждения"],
+      contribution: "Совместный проект с Данилом Беженарём."
     },
     stack: ["Document AI", "OpenRouter", "OCR / PDF", "CSV Export"],
     shots: [{ src: asset("/works/osk-ai-documents-workspace.png"), label: "Сверка документа и выявленные расхождения" }, { src: asset("/works/osk-ai-documents-mobile.png"), label: "Мобильный экран сверки" }, { src: asset("/works/osk-ai-documents-mobile-preview.png"), label: "Просмотр оригинала" }],
-    links: [{ href: "https://github.com/DaniilBezhenar/osk-ai-documents", label: "GitHub · код и тесты →" }]
+    links: [{ href: "https://github.com/DaniilBezhenar/osk-ai-documents", label: "GitHub →" }]
   },
 {
     id: "osk-ai",
     title: "OSK AI — Оскар",
     category: "AI & LLM",
     description:
-      "Desktop AI-ассистент для macOS с поддержкой локальных моделей через Ollama и облачных моделей через OpenRouter. Объединяет режимы Ask, Agent, Plan и Auto; умеет работать с контекстом проекта и файлами, выполнять действия через терминал и HTTP, обращаться к локальным серверам и браузеру через Playwright. Есть голосовой ввод и озвучивание ответов. Продукт находится в активной разработке: отдельные интеграции и голосовые сценарии продолжают дорабатываться.",
+      "AI-ассистент для macOS с локальными и облачными моделями. Работает с файлами и контекстом проекта, выполняет задачи через терминал, API и браузер. Поддерживает агентные режимы и голосовой интерфейс.",
     stack: ["AI Assistant","Local & Cloud LLM","Agent Workflows","Voice Interface"],
     shots: [{ src: asset("/works/osk-ai-assistant.webp"), label: "Оскар — рабочее пространство" }]
   },
@@ -163,7 +150,7 @@ export const portfolioItems: PortfolioItem[] = [
     title: "OSK Leads",
     category: "AI & автоматизация",
     description:
-      "Инструмент поиска и обработки потенциальных клиентов. Собирает компании из 2ГИС, Яндекс Карт и Telegram, помогает находить бизнесы без сайта, оценивает лиды с помощью AI и ведёт их по этапам работы. Дополнительный модуль автоматизирует отправку подготовленных сообщений в поддерживаемых каналах. Используется в рабочих процессах OSK Studio.",
+      "Инструмент поиска и обработки потенциальных клиентов. Собирает компании из 2ГИС, помогает находить бизнесы без сайта, оценивает лиды с помощью AI и ведёт их по этапам работы. Используется в рабочих процессах OSK Studio.",
     stack: ["AI Lead Scoring","Lead Generation","Workflow Automation","Data Collection"],
     shots: [{ src: asset("/works/osk-leads.jpg"), label: "Воронка" }]
   },
@@ -172,7 +159,7 @@ export const portfolioItems: PortfolioItem[] = [
     title: "LLM Real-time Assistant",
     category: "AI & LLM",
     description:
-      "Экспериментальный desktop-прототип, который обрабатывает контекст экрана и звука и передаёт данные в LLM API для ответов в реальном времени. Показывает направление работы с мультимодальным контекстом; прототип требует дальнейшей проверки и развития.",
+      "Прототип ассистента, который передаёт контекст экрана и звука в LLM для ответов в реальном времени.",
     stack: ["LLM Integration","Realtime Context","Audio & Screen Context","Prototype"]
   },
 {
@@ -180,7 +167,7 @@ export const portfolioItems: PortfolioItem[] = [
     title: "TikTok Publisher",
     category: "Автоматизация",
     description:
-      "Инструмент автоматизации публикаций: подготовка видео, очередь задач и управление загрузкой через браузерную автоматизацию на Python и Playwright. Проектный внутренний инструмент, не публичный сервис.",
+      "Инструмент автоматизации публикаций: подготовка видео, очередь задач и управление загрузкой через браузерную автоматизацию на Python и Playwright.",
     stack: ["Browser Automation","Task Queue","Publishing Workflow","Python"]
   },
 {

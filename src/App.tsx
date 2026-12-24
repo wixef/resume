@@ -147,7 +147,7 @@ export default function App() {
         <Section
           id="metrics"
           title="Опыт в цифрах"
-          subtitle="Практический опыт создания и запуска продуктов. Отдельный фокус — прикладной AI, LLM-интеграции и автоматизация процессов."
+          subtitle="Разработка продуктов, AI-интеграции и автоматизация процессов."
           variant="section-metrics"
         >
           <MetricsGrid items={metrics} />
@@ -161,10 +161,10 @@ export default function App() {
 
             <div className="relative grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,248px)] md:gap-9 xl:grid-cols-[minmax(0,1fr)_minmax(0,310px)]">
               <div className="order-2 max-w-4xl text-lg leading-relaxed text-white/75 lg:order-1 md:text-xl">
-              Мой профессиональный фокус — прикладной AI и автоматизация: интеграция готовых LLM-моделей, проектирование AI-ассистентов и подключение моделей к реальным рабочим процессам. В OSK AI я создаю desktop-ассистента с локальными и облачными моделями, контекстом проекта и инструментами для выполнения задач. В OSK Leads использую AI-оценку потенциальных клиентов и автоматизацию их обработки. Также разрабатывал realtime-прототип с контекстом экрана и звука, браузерную автоматизацию и внутренние системы для бизнеса.
+              Разрабатываю AI-ассистентов и сервисы автоматизации для бизнеса. Основал OSK Studio, где создаю собственные продукты, интегрирую языковые модели с API и автоматизирую рабочие процессы.
               <br />
               <br />
-              Моя специализация — не обучение фундаментальных моделей с нуля, а их практическое применение: спроектировать сценарий, связать LLM с API и данными, собрать интерфейс и backend, протестировать, внедрить и поддерживать решение. Ищу удалённую позицию AI Automation Engineer / Applied AI Engineer, где смогу создавать полезные AI-системы и автоматизации.
+              Работаю над полным циклом продукта: от задачи и архитектуры до разработки, запуска и поддержки. Ищу удалённую позицию AI Automation Engineer / Applied AI Engineer.
               </div>
               <figure className="order-1 mx-auto w-full max-w-[228px] sm:max-w-[270px] lg:order-2 lg:max-w-none">
                 <div className="overflow-hidden rounded-[24px] border border-white/15 bg-white/5 shadow-[0_16px_40px_rgba(0,0,0,0.28)]">
@@ -187,7 +187,7 @@ export default function App() {
         <Section
           id="portfolio"
           title="Портфолио"
-          subtitle="Сначала — собственные AI-продукты, совместные инженерные кейсы OSK, LLM-интеграции и автоматизация. Далее — CRM, сервисы и коммерческие проекты."
+          subtitle="AI-продукты, автоматизация, CRM и коммерческие веб-проекты."
           variant="section-portfolio"
         >
           <div role="group" aria-label="Категории портфолио" className="mb-6 flex flex-wrap items-center gap-2 md:mb-8 md:gap-3">
@@ -286,7 +286,7 @@ export default function App() {
         <Section
           id="tech"
           title="Инструменты реализации"
-          subtitle="Подбираю инструменты под AI-задачу, интеграции и требования к эксплуатации. Стек — средство собрать надёжное решение, а не самоцель."
+          subtitle="Технологии, с которыми работаю при создании продуктов и автоматизаций."
           variant="section-tech"
         >
           <TechGrid items={tech} />
