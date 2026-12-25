@@ -165,6 +165,9 @@ export default function App() {
               <br />
               <br />
               Работаю над полным циклом продукта: от задачи и архитектуры до разработки, запуска и поддержки. Ищу удалённую позицию AI Automation Engineer / Applied AI Engineer.
+              <div className="mt-5 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/70 md:text-base">
+                <span className="font-semibold text-white/90">Образование:</span> Международный многопрофильный колледж. Среднее профессиональное, обучение продолжается (окончание в 2027 г.).
+              </div>
               </div>
               <figure className="order-1 mx-auto w-full max-w-[228px] sm:max-w-[270px] lg:order-2 lg:max-w-none">
                 <div className="overflow-hidden rounded-[24px] border border-white/15 bg-white/5 shadow-[0_16px_40px_rgba(0,0,0,0.28)]">
