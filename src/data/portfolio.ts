@@ -243,7 +243,7 @@ export const portfolioItems: PortfolioItem[] = [
     title: "ELISHEBA",
     category: "Интернет‑магазины",
     description:
-      "Демонстрационный проект: дизайн и разработка интернет-магазина косметики с каталогом, карточками товаров и адаптивным интерфейсом.",
+      "Дизайн и разработка интерфейса интернет-магазина косметики с каталогом, карточками товаров и адаптивной версткой.",
     stack: ["E-commerce", "Каталог", "Mobile First"],
     video: asset("/works/elisheba.mp4"),
     poster: asset("/works/posters/elisheba.mp4.png")
