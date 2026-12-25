@@ -21,7 +21,7 @@ import { tech } from "@/data/tech";
 // Recruiter-first: visual, technically substantial AI and automation projects first.
 // Works without actual screenshots or video always remain at the end.
 const projectPriority = [
-  "osk-ai", "osk-studio", "osk-platform", "osk-leads", "osk-ai-logistics", "osk-ai-documents", "osk-ai-support", "osk-audio", "osk-ai-code-reviewer",
+  "osk-ai-logistics", "osk-ai-code-reviewer", "osk-ai", "osk-platform", "osk-leads", "osk-ai-documents", "osk-ai-support", "osk-audio", "osk-studio",
   "clothes-custom", "centr-shtor", "elisheba", "pobeda-cinema", "billposter", "sib-lombard", "kislorod", "master-sborki", "portfolio-site",
   "subscription-service", "hr-crm", "tiktok-publisher", "llm-assistant"
 ];
@@ -110,13 +110,13 @@ export default function App() {
                   AI Automation<br className="hidden lg:block"/> Engineer
                 </h1>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-                  Создаю AI-продукты и автоматизирую рабочие процессы бизнеса. Проектирую агентов, LLM-интеграции и внутренние системы, довожу решения от идеи до запуска.
+                  Разрабатываю прикладные AI-системы: интеграции LLM и внешних API, обработку данных и автоматизацию рабочих процессов. Уделяю внимание проверке результатов и контролю со стороны человека.
                 </p>
               </div>
               <div className="order-3 min-w-0 lg:mt-8">
                 <div className="grid grid-cols-3 gap-2 md:gap-3">
-                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">100+</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Цифровых проектов</div></div>
-                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">4 года</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Практики</div></div>
+                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">2</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Ключевых AI-кейса</div></div>
+                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">CRM</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Внутренние процессы</div></div>
                   <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="whitespace-nowrap font-display text-[clamp(.85rem,1.9vw,1.8rem)] font-semibold tracking-tight text-white md:leading-[1.4]">AI + API</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Интеграции</div></div>
                 </div>
                 <div className="mt-5 flex flex-wrap items-center gap-2 md:gap-3">
@@ -146,8 +146,8 @@ export default function App() {
         {/* METRICS */}
         <Section
           id="metrics"
-          title="Опыт в цифрах"
-          subtitle="Разработка продуктов, AI-интеграции и автоматизация процессов."
+          title="Ключевые направления"
+          subtitle="Задачи, которые решаю в собственных проектах и клиентской веб-разработке."
           variant="section-metrics"
         >
           <MetricsGrid items={metrics} />
@@ -161,10 +161,10 @@ export default function App() {
 
             <div className="relative grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,248px)] md:gap-9 xl:grid-cols-[minmax(0,1fr)_minmax(0,310px)]">
               <div className="order-2 max-w-4xl text-lg leading-relaxed text-white/75 lg:order-1 md:text-xl">
-              Разрабатываю AI-ассистентов и сервисы автоматизации для бизнеса. Основал OSK Studio, где создаю собственные продукты, интегрирую языковые модели с API и автоматизирую рабочие процессы.
+              Основатель OSK Studio. Коммерческий опыт — разработка клиентских сайтов и интернет-магазинов. Отдельно развиваю собственные прикладные AI-проекты и участвую в командных разработках: интегрирую языковые модели с API, проверяю данные и автоматизирую повторяющиеся операции.
               <br />
               <br />
-              Работаю над полным циклом продукта: от задачи и архитектуры до разработки, запуска и поддержки. Ищу удалённую позицию AI Automation Engineer / Applied AI Engineer.
+              В портфолио есть два самостоятельных AI-проекта с открытым кодом: обработка логистических заявок и ревью изменений кода. Ищу удалённую позицию AI Automation Engineer / Applied AI Engineer.
               <div className="mt-5 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/70 md:text-base">
                 <span className="font-semibold text-white/90">Образование:</span> Международный многопрофильный колледж. Среднее профессиональное, обучение продолжается (окончание в 2027 г.).
               </div>
@@ -190,7 +190,7 @@ export default function App() {
         <Section
           id="portfolio"
           title="Портфолио"
-          subtitle="AI-продукты, автоматизация, CRM и коммерческие веб-проекты."
+          subtitle="Самостоятельные AI-проекты и командные разработки, внутренние инструменты OSK Studio и клиентские веб-задачи."
           variant="section-portfolio"
         >
           <div role="group" aria-label="Категории портфолио" className="mb-6 flex flex-wrap items-center gap-2 md:mb-8 md:gap-3">
@@ -268,7 +268,7 @@ export default function App() {
                   <li>Связка сервисов через API, webhooks и базы данных.</li>
                   <li>Сценарий оплаты и автоматической выдачи доступа в Telegram-сервисе.</li>
                   <li>CRM и внутренние инструменты для рекрутинга и операционных процессов.</li>
-                  <li>Довожу решения до использования: тестирование, деплой, мониторинг и поддержка.</li>
+                  <li>В собственных проектах проверяю обработку ошибок, тестирую сценарии и настраиваю развёртывание.</li>
                 </ul>
               </div>
             </div>

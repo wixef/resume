@@ -6,21 +6,12 @@ export type TechItem = {
 };
 
 export const tech: TechItem[] = [
-  { name: "Ollama", accent: "cyan", short: "ollama", note: "Запуск и подключение локальных LLM" },
-  { name: "OpenRouter", accent: "pink", short: "OR", note: "Интеграция облачных моделей через API" },
-  { name: "Python", accent: "cyan", short: "py", note: "AI-интеграции, backend и автоматизация" },
-  { name: "Playwright", accent: "pink", short: "pw", note: "Браузерные сценарии и автоматизация действий" },
-  { name: "REST / Webhooks", accent: "cyan", short: "API", note: "Связь моделей, сервисов и бизнес-систем" },
-  { name: "FastAPI", accent: "pink", short: "fa", note: "Асинхронные API и интеграционные сервисы" },
-  { name: "PostgreSQL", accent: "cyan", short: "pg", note: "Хранение данных, схемы и миграции" },
-  { name: "Docker", accent: "pink", short: "dk", note: "Контейнеризация и развёртывание сервисов" },
-  { name: "Linux / VPS", accent: "cyan", short: "lnx", note: "Nginx, systemd, мониторинг и эксплуатация" },
-  { name: "TypeScript", accent: "pink", short: "TS", note: "Типизированная логика и API" },
-  { name: "React / Next.js", accent: "cyan", short: "⚛", note: "Интерфейсы AI-инструментов и веб-продуктов" },
-  { name: "Node.js", accent: "pink", short: "node", note: "Серверная логика и интеграции" },
-  { name: "Django", accent: "cyan", short: "dj", note: "CRM, админ-панели и бизнес-логика" },
-  { name: "Telegram Bot API", accent: "pink", short: "TG", note: "Боты, платежи и автоматическая выдача доступа" },
-  { name: "Git", accent: "cyan", short: "git", note: "Версионирование и командная работа" },
-  { name: "Tailwind CSS", accent: "pink", short: "TW", note: "Адаптивные интерфейсы" },
-  { name: "Figma", accent: "cyan", short: "F", note: "Проработка интерфейсов и UI-деталей" }
+  { name: "Node.js / TypeScript", accent: "cyan", short: "TS", note: "Серверная логика, обработка данных и интеграции" },
+  { name: "Python / FastAPI", accent: "pink", short: "py", note: "API, сервисы и автоматизация" },
+  { name: "OpenRouter / Ollama", accent: "cyan", short: "LLM", note: "Интеграции облачных и локальных моделей" },
+  { name: "REST / Webhooks", accent: "pink", short: "API", note: "Связь внешних сервисов и рабочих процессов" },
+  { name: "PostgreSQL", accent: "cyan", short: "pg", note: "Структура и хранение данных" },
+  { name: "Playwright", accent: "pink", short: "pw", note: "Автоматизация браузерных сценариев" },
+  { name: "React", accent: "cyan", short: "UI", note: "Интерфейсы прикладных инструментов" },
+  { name: "Docker", accent: "pink", short: "dk", note: "Контейнеризация и развёртывание сервисов" }
 ];

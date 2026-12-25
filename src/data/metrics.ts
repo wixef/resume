@@ -6,8 +6,8 @@ export type MetricItem = {
 };
 
 export const metrics: MetricItem[] = [
-  { value: "100+", label: "проектов", note: "сайты, сервисы, CRM и внутренние инструменты", accent: "cyan" },
-  { value: "4", label: "года практики", note: "разработка и запуск цифровых продуктов", accent: "pink" },
-  { value: "LLM", label: "AI-интеграции", note: "локальные и облачные модели в приложениях", accent: "cyan" },
-  { value: "0", label: "ручной выдачи", note: "оплата запускает автоматическую активацию доступа", accent: "pink" }
+  { value: "LLM", label: "AI-интеграции", note: "структурированные ответы и проверка данных", accent: "cyan" },
+  { value: "API", label: "Автоматизация", note: "связь внешних сервисов и рабочих процессов", accent: "pink" },
+  { value: "CRM", label: "Операционные инструменты", note: "лиды, статусы, задачи и документы", accent: "cyan" },
+  { value: "Web", label: "Коммерческая веб-разработка", note: "каталоги, формы и бизнес-сайты", accent: "pink" }
 ];

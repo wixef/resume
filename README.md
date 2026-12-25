@@ -1,6 +1,8 @@
-# Сайт‑резюме Олега (React + Tailwind + Framer Motion)
+# Олег — AI Automation Engineer
 
-Тёмный лендинг‑резюме с анимированным HERO, кастомным фоном, портфолио работ, fullscreen viewer и блоком Telegram‑бота.
+Портфолио прикладных AI-интеграций, автоматизации, внутренних инструментов и клиентских веб-проектов. Сайт разработан на React, Tailwind CSS и Framer Motion.
+
+[Открыть портфолио](https://wixef.github.io/resume/)
 
 ## Запуск
 
