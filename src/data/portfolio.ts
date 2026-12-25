@@ -230,12 +230,11 @@ export const portfolioItems: PortfolioItem[] = [
   },
 {
     id: "centr-shtor",
-    title: "Центр штор",
+    title: "Центр штор «Павлин»",
     category: "Интернет‑магазины",
     description:
-      "Коммерческий веб-проект: многостраничный интернет-магазин штор и текстиля с каталогом, карточками товаров и адаптивной структурой разделов.",
-    stack: ["E-commerce", "Каталог", "Наш дизайн"],
-    href: "https://pavlin-nsk.ru/",
+      "Коммерческий веб-проект: интернет-магазин штор и текстиля с большим каталогом. Самостоятельно выполнил дизайн, разработку, запуск, SEO и сопровождение.",
+    stack: ["E-commerce", "Каталог", "SEO", "Сопровождение"],
     video: asset("/works/centr-shtor.mp4"),
     poster: asset("/works/posters/centr-shtor.mp4.png")
   },
@@ -244,7 +243,7 @@ export const portfolioItems: PortfolioItem[] = [
     title: "ELISHEBA",
     category: "Интернет‑магазины",
     description:
-      "Коммерческий веб-проект: интернет-магазин с каталогом и карточками товаров, адаптированный для мобильных устройств.",
+      "Демонстрационный проект: дизайн и разработка интернет-магазина косметики с каталогом, карточками товаров и адаптивным интерфейсом.",
     stack: ["E-commerce", "Каталог", "Mobile First"],
     video: asset("/works/elisheba.mp4"),
     poster: asset("/works/posters/elisheba.mp4.png")
