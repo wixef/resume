@@ -70,7 +70,7 @@ export const portfolioItems: PortfolioItem[] = [
       accent: "route",
       role: "Транспортная логистика",
       workflow: ["Заявка", "Сверка данных", "Расчёт и КП"],
-      engineering: ["Извлечение данных из текста заявки с помощью LLM", "Расчёт тарифа, маршрута и загрузки транспорта", "Проверка полноты заявки и допустимой нагрузки"],
+      engineering: ["LLM через OpenRouter извлекает поля заявки в JSON", "Node.js валидирует данные, OSRM рассчитывает маршрут, код — тариф", "Некорректные данные блокируют расчёт до уточнения оператором"],
     },
     stack: ["Node.js", "OpenRouter", "OSRM / OpenStreetMap", "Workflow Automation"],
     shots: [{ src: asset("/works/osk-ai-logistics-workspace.png?v=06ab397"), label: "Расчёт и подтверждение заявки" }, { src: asset("/works/osk-ai-logistics-mobile.png?v=06ab397"), label: "Расчёт на телефоне" }, { src: asset("/works/osk-ai-logistics-mobile-intake.png?v=06ab397"), label: "Приём заявки" }],
@@ -90,7 +90,7 @@ export const portfolioItems: PortfolioItem[] = [
       accent: "review",
       role: "Автоматизация ревью кода",
       workflow: ["Изменения кода", "Проверка замечаний", "Решение"],
-      engineering: ["Интеграция с GitHub Pull Requests", "Привязка замечаний к изменённым строкам кода", "Проверка обоснованности замечаний и история решений", "Отчёт по замечаниям и результатам тестов"],
+      engineering: ["GitHub API получает изменения PR в формате diff", "LLM анализирует изменения, валидатор сверяет строки и цитаты", "Разработчик проверяет замечания и принимает решение о слиянии"],
     },
     stack: ["Node.js", "OpenRouter", "GitHub API", "Evidence Validation"],
     shots: [{ src: asset("/works/osk-ai-code-review-workspace.png?v=06ab397"), label: "Ревью изменений, результаты тестов и решение" }, { src: asset("/works/osk-ai-code-review-mobile.png?v=06ab397"), label: "Замечание на телефоне" }, { src: asset("/works/osk-ai-code-review-mobile-gates.png?v=06ab397"), label: "Контрольные этапы" }],
@@ -109,7 +109,7 @@ export const portfolioItems: PortfolioItem[] = [
       accent: "support",
       role: "Клиентская поддержка",
       workflow: ["Обращение", "База знаний и черновик", "Решение оператора"],
-      engineering: ["Поиск подходящих статей в базе знаний", "Проверка источников и передача сложных обращений оператору", "Черновики ответов и история обработки"],
+      engineering: ["Поиск релевантных статей и передача контекста в LLM", "Проверка структуры и источников ответа", "Эскалация сложных обращений и подтверждение черновика оператором"],
       contribution: "Совместный проект с Данилом Беженарём."
     },
     stack: ["Node.js", "OpenRouter", "Knowledge Base", "Human-in-the-loop"],
@@ -129,7 +129,7 @@ export const portfolioItems: PortfolioItem[] = [
       accent: "documents",
       role: "Обработка документов",
       workflow: ["Загрузка документа", "Извлечение и сверка", "Подтверждение и CSV"],
-      engineering: ["Структурированное извлечение реквизитов и строк", "Проверка сумм, обязательных полей и дубликатов", "Сверка с оригиналом и экспорт после подтверждения"],
+      engineering: ["Извлечение реквизитов и строк из PDF и изображений через OpenRouter", "Валидация сумм, обязательных полей и дубликатов", "Сверка с оригиналом и экспорт CSV после подтверждения"],
       contribution: "Совместный проект с Данилом Беженарём."
     },
     stack: ["Document AI", "OpenRouter", "OCR / PDF", "CSV Export"],
@@ -168,7 +168,7 @@ export const portfolioItems: PortfolioItem[] = [
     category: "Автоматизация",
     description:
       "Инструмент автоматизации публикаций: подготовка видео, очередь задач и управление загрузкой через браузерную автоматизацию на Python и Playwright.",
-    stack: ["Browser Automation","Task Queue","Publishing Workflow","Python"]
+    stack: ["Python","Playwright","Task Queue","Browser Automation"]
   },
 {
     id: "osk-platform",
@@ -193,7 +193,7 @@ export const portfolioItems: PortfolioItem[] = [
     category: "Автоматизация",
     description:
       "CRM для рекрутинга на Django. Помогает вести кандидатов по этапам, хранить информацию о подборе, просматривать статистику и работать с данными из hh.ru через API. Backend построен на Django и PostgreSQL.",
-    stack: ["Recruiting CRM","Candidate Pipeline","Analytics","API Integration"]
+    stack: ["Django","PostgreSQL","HH API","Recruiting CRM"]
   },
 {
     id: "subscription-service",
@@ -201,7 +201,7 @@ export const portfolioItems: PortfolioItem[] = [
     category: "Автоматизация",
     description:
       "Telegram-бот с подписочной моделью: принимает оплату, управляет сроком доступа и автоматически выдаёт подключение. Backend на Python и FastAPI, PostgreSQL, webhooks, Docker и nginx.",
-    stack: ["Payment Automation","Webhooks","Auto Provisioning","Telegram Bot"],
+    stack: ["Python","FastAPI","PostgreSQL","Docker"],
     href: "https://t.me/mogged_vpn_bot"
   },
 {
