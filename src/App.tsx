@@ -115,8 +115,8 @@ export default function App() {
               </div>
               <div className="order-3 min-w-0 lg:mt-8">
                 <div className="grid grid-cols-3 gap-2 md:gap-3">
-                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">2</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Ключевых AI-кейса</div></div>
-                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">CRM</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Внутренние процессы</div></div>
+                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">9</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Крупных проектов</div></div>
+                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">16+</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Проектов всего</div></div>
                   <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="whitespace-nowrap font-display text-[clamp(.85rem,1.9vw,1.8rem)] font-semibold tracking-tight text-white md:leading-[1.4]">AI + API</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Интеграции</div></div>
                 </div>
                 <div className="mt-5 flex flex-wrap items-center gap-2 md:gap-3">
