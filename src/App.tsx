@@ -40,6 +40,7 @@ function isGitHubPagesHost() {
 }
 
 export default function App() {
+  const pagesHost = isGitHubPagesHost();
   const [loading, setLoading] = useState(true);
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const [sending, setSending] = useState(false);
@@ -104,7 +105,7 @@ export default function App() {
             <div className="contents lg:block lg:min-w-0">
               <div className="order-1 min-w-0">
                 <motion.div initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:.55,delay:.12}} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium uppercase tracking-[.13em] text-white/65 md:text-xs">
-                  <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-white"/>Олег</span><span className="h-3 w-px bg-white/25" aria-hidden="true"/><span>Основатель OSK Studio</span>
+                  <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-white"/>Олег</span><span className="h-3 w-px bg-white/25" aria-hidden="true"/><span>Прикладной AI · Автоматизация</span>
                 </motion.div>
                 <h1 className="mt-4 font-display text-[clamp(2.2rem,4.35vw,4.35rem)] font-semibold leading-[1.03] tracking-[-.055em] text-white">
                   AI Automation<br className="hidden lg:block"/> Engineer
@@ -124,7 +125,7 @@ export default function App() {
                   <a href={config.links.telegram} target="_blank" rel="noreferrer" className="rounded-full border border-white/15 px-4 py-3.5 text-sm text-white/85 transition hover:bg-white/10 md:px-5 md:text-base">Telegram</a>
                   <a href={config.links.github} target="_blank" rel="noreferrer" className="rounded-full border border-white/15 px-4 py-3.5 text-sm text-white/85 transition hover:bg-white/10 md:px-5 md:text-base">GitHub</a>
                 </div>
-                <p className="mt-4 text-xs leading-relaxed text-white/55 md:text-sm">Открыт к удалённой работе и международным возможностям.</p>
+                <p className="mt-4 text-xs leading-relaxed text-white/55 md:text-sm">Рассматриваю удалённые позиции в AI-автоматизации.</p>
               </div>
             </div>
 
@@ -161,10 +162,10 @@ export default function App() {
 
             <div className="relative grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,248px)] md:gap-9 xl:grid-cols-[minmax(0,1fr)_minmax(0,310px)]">
               <div className="order-2 max-w-4xl text-lg leading-relaxed text-white/75 lg:order-1 md:text-xl">
-              Основатель OSK Studio. Коммерческий опыт — разработка клиентских сайтов и интернет-магазинов. Около 500 000 ₽ дохода от разработки и сопровождения клиентских сайтов за полгода. Отдельно развиваю собственные прикладные AI-проекты и участвую в командных разработках: интегрирую языковые модели с API, проверяю данные и автоматизирую повторяющиеся операции.
+              Развиваю прикладные AI-системы: интеграции LLM с API, структурированное извлечение данных, валидация результатов и автоматизация с участием человека. В самостоятельных открытых проектах реализовал обработку логистических заявок и ревью изменений кода.
               <br />
               <br />
-              В портфолио есть два самостоятельных AI-проекта с открытым кодом: обработка логистических заявок и ревью изменений кода. Ищу удалённую позицию AI Automation Engineer / Applied AI Engineer.
+              Основатель OSK Studio. Коммерческий опыт: разработка и сопровождение клиентских сайтов и интернет-магазинов. Доход от этой веб-разработки и сопровождения составил около 500 000 ₽ за полгода. Рассматриваю удалённые позиции AI Automation Engineer / Applied AI Engineer.
               <div className="mt-5 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/70 md:text-base">
                 <span className="font-semibold text-white/90">Образование:</span> Международный многопрофильный колледж. Среднее профессиональное, обучение продолжается (окончание в 2027 г.).
               </div>
@@ -190,7 +191,7 @@ export default function App() {
         <Section
           id="portfolio"
           title="Портфолио"
-          subtitle="Самостоятельные AI-проекты и командные разработки, внутренние инструменты OSK Studio и клиентские веб-задачи."
+          subtitle={`Самостоятельные AI-проекты, командные разработки и клиентские веб-задачи. 16+ подтверждённых проектов; ${portfolioItems.length} карточки также включают модули, прототипы и внутренние инструменты.`}
           variant="section-portfolio"
         >
           <div role="group" aria-label="Категории портфолио" className="mb-6 flex flex-wrap items-center gap-2 md:mb-8 md:gap-3">
@@ -238,7 +239,7 @@ export default function App() {
                   <li>Подключение локальных моделей через Ollama и облачных моделей через OpenRouter.</li>
                   <li>AI-ассистент с режимами Ask, Agent, Plan и Auto, работой с файлами, проектами, терминалом и HTTP.</li>
                   <li>Голосовой интерфейс: распознавание речи и озвучивание ответов.</li>
-                  <li>Отдельный realtime-прототип с передачей контекста экрана и звука в LLM API.</li>
+                  <li>Структурированные ответы LLM, проверка данных и сохранение контроля за результатом.</li>
                 </ul>
               </div>
             </div>
@@ -252,7 +253,7 @@ export default function App() {
                 <ul className="mt-4 grid gap-3 text-lg text-white/70">
                   <li>OSK Leads: сбор компаний, AI-оценка потенциальных клиентов и ведение лидов по этапам.</li>
                   <li>Playwright: автоматизация браузерных действий и повторяющихся операций.</li>
-                  <li>TikTok Publisher: подготовка видео, очередь задач и автоматизация публикаций.</li>
+                  <li>Logistics: извлечение данных из заявки, проверка обязательных полей, расчёт маршрута и ручное подтверждение предложения.</li>
                   <li>Внутренние инструменты OSK объединяют лиды, задачи, команду, предложения и производство сайтов.</li>
                 </ul>
               </div>
@@ -268,7 +269,7 @@ export default function App() {
                   <li>Связка сервисов через API, webhooks и базы данных.</li>
                   <li>Сценарий оплаты и автоматической выдачи доступа в Telegram-сервисе.</li>
                   <li>CRM и внутренние инструменты для рекрутинга и операционных процессов.</li>
-                  <li>В собственных проектах проверяю обработку ошибок, тестирую сценарии и настраиваю развёртывание.</li>
+                  <li>Code Reviewer: проверка строк и цитат из diff, обработка ошибок модели и решение разработчика.</li>
                 </ul>
               </div>
             </div>
@@ -299,7 +300,7 @@ export default function App() {
         <Section
           id="contacts"
           title="Контакты"
-          subtitle="Обсудить AI-автоматизацию, LLM-интеграцию или разработку внутреннего инструмента можно напрямую в Telegram или по email."
+          subtitle="Обсудить вакансию в AI-автоматизации или прикладную AI-задачу можно в Telegram или по email."
           variant="section-contacts"
         >
           <div className="grid items-start gap-4 md:grid-cols-2">
@@ -322,21 +323,8 @@ export default function App() {
                 {
                   title: "Email",
                   value: config.links.email,
-                  action: "Скопировать",
-                  onClick: async () => {
-                    try {
-                      await navigator.clipboard.writeText(config.links.email);
-                      setToast({
-                        title: "Email скопирован",
-                        text: config.links.email
-                      });
-                    } catch {
-                      setToast({
-                        title: "Не удалось скопировать",
-                        text: "Откройте сайт через http(s) (dev/preview) или скопируйте вручную."
-                      });
-                    }
-                  },
+                  action: "Написать",
+                  href: `mailto:${config.links.email}`,
                   accent: "cyan"
                 }
               ].map((c) => (
@@ -357,24 +345,14 @@ export default function App() {
                         {c.value}
                       </div>
                     </div>
-                    {c.href ? (
-                      <a
-                        href={c.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="glass-pill rounded-2xl px-4 py-3 text-xs text-white/80 hover:bg-white/10 md:text-sm"
-                      >
-                        {c.action} →
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        className="glass-pill rounded-2xl px-4 py-3 text-xs text-white/80 hover:bg-white/10 md:text-sm"
-                        onClick={c.onClick}
-                      >
-                        {c.action}
-                      </button>
-                    )}
+                    <a
+                      href={c.href}
+                      target={c.href.startsWith("mailto:") ? undefined : "_blank"}
+                      rel="noreferrer"
+                      className="glass-pill rounded-2xl px-4 py-3 text-xs text-white/80 hover:bg-white/10 md:text-sm"
+                    >
+                      {c.action} →
+                    </a>
                   </div>
                 </div>
               ))}
@@ -384,8 +362,9 @@ export default function App() {
               <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-neonPink/10 blur-2xl" />
               <div className="relative">
                 <div className="font-display text-xl font-semibold text-white/90 md:text-3xl">
-                  Форма обратной связи
+                  {pagesHost ? "Черновик сообщения" : "Форма обратной связи"}
                 </div>
+                {pagesHost && <p className="mt-2 text-sm leading-relaxed text-white/60">На публичном сайте черновик не отправляется автоматически. Откроется Telegram, а текст можно вставить вручную.</p>}
                 <form
                   className="mt-5 grid gap-4 pb-2 md:mt-6"
                   onSubmit={async (e) => {
@@ -403,15 +382,14 @@ export default function App() {
                       return;
                     }
 
-                    if (isGitHubPagesHost()) {
-                      void navigator.clipboard
-                        .writeText(`Имя: ${name || "Без имени"}\nСообщение: ${message}`)
-                        .catch(() => {});
+                    if (pagesHost) {
                       window.open(config.links.telegram, "_blank", "noopener,noreferrer");
-                      setToast({
-                        title: "Открываю Telegram",
-                        text: "Текст сообщения скопирован. На GitHub Pages связь идёт через Telegram."
-                      });
+                      try {
+                        await navigator.clipboard.writeText(`Имя: ${name || "Без имени"}\nСообщение: ${message}`);
+                        setToast({ title: "Черновик скопирован", text: "Вставьте его в Telegram. Сообщение ещё не отправлено." });
+                      } catch {
+                        setToast({ title: "Не удалось скопировать", text: "Текст остался в форме. Скопируйте его вручную и отправьте в Telegram." });
+                      }
                       return;
                     }
 
@@ -461,7 +439,7 @@ export default function App() {
                     <span className="text-sm text-white/55">Сообщение</span>
                     <textarea
                       name="message"
-                      placeholder="Опишите процесс, AI-задачу или интеграцию, которую нужно реализовать…"
+                      placeholder="Напишите о вакансии или AI-задаче…"
                       rows={5}
                       className="glass-soft resize-none rounded-3xl border border-white/10 px-4 py-3.5 text-sm text-white/85 outline-none transition focus:border-white/20 focus:shadow-[0_0_0_1px_rgba(188,188,188,0.18),0_0_26px_rgba(188,188,188,0.10)] md:px-5 md:py-4 md:text-base"
                     />
@@ -471,7 +449,7 @@ export default function App() {
                     disabled={sending}
                     className="glass-pill rounded-3xl px-6 py-3.5 text-sm text-white/85 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60 md:py-4 md:text-base"
                   >
-                    {sending ? "Отправляю..." : "Отправить"}
+                    {pagesHost ? "Открыть Telegram" : sending ? "Отправляю..." : "Отправить"}
                   </button>
                 </form>
               </div>

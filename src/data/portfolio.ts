@@ -64,7 +64,7 @@ export const portfolioItems: PortfolioItem[] = [
     title: "OSK AI Logistics",
     category: "AI & автоматизация",
     description:
-      "Самостоятельный AI-проект для обработки заявок на грузоперевозку. Извлекает данные из текста, рассчитывает маршрут и стоимость перевозки, готовит коммерческое предложение для подтверждения оператором.",
+      "Самостоятельный AI-проект для обработки заявок на грузоперевозку. Извлекает данные из текста, рассчитывает маршрут и стоимость перевозки, готовит коммерческое предложение для подтверждения оператором. Публичная страница включает подготовленные примеры.",
     caseStudy: {
       icon: asset("/works/osk-logistics-mark.svg?v=06ab397"),
       accent: "route",
@@ -75,7 +75,7 @@ export const portfolioItems: PortfolioItem[] = [
     stack: ["Node.js", "OpenRouter", "OSRM / OpenStreetMap", "Workflow Automation"],
     shots: [{ src: asset("/works/osk-ai-logistics-workspace.png?v=06ab397"), label: "Расчёт и подтверждение заявки" }, { src: asset("/works/osk-ai-logistics-mobile.png?v=06ab397"), label: "Расчёт на телефоне" }, { src: asset("/works/osk-ai-logistics-mobile-intake.png?v=06ab397"), label: "Приём заявки" }],
     links: [
-      { href: "https://wixef.github.io/osk-ai-logistics/", label: "Демо →" },
+      { href: "https://wixef.github.io/osk-ai-logistics/", label: "Интерактивная проверка →" },
       { href: "https://github.com/wixef/osk-ai-logistics", label: "GitHub →" }
     ]
   },
@@ -84,7 +84,7 @@ export const portfolioItems: PortfolioItem[] = [
     title: "OSK AI Code Reviewer",
     category: "AI & LLM",
     description:
-      "Самостоятельный AI-проект для ревью кода перед слиянием изменений. Находит потенциальные ошибки, привязывает замечания к строкам кода и помогает разработчику принять решение.",
+      "Самостоятельный AI-проект для ревью кода перед слиянием изменений. Находит потенциальные ошибки, привязывает замечания к строкам кода и помогает разработчику принять решение. Публичная страница показывает подготовленные отчёты; живой OpenRouter доступен в локальной версии.",
     caseStudy: {
       icon: asset("/works/osk-review-mark.svg?v=06ab397"),
       accent: "review",
@@ -95,7 +95,7 @@ export const portfolioItems: PortfolioItem[] = [
     stack: ["Node.js", "OpenRouter", "GitHub API", "Evidence Validation"],
     shots: [{ src: asset("/works/osk-ai-code-review-workspace.png?v=06ab397"), label: "Ревью изменений, результаты тестов и решение" }, { src: asset("/works/osk-ai-code-review-mobile.png?v=06ab397"), label: "Замечание на телефоне" }, { src: asset("/works/osk-ai-code-review-mobile-gates.png?v=06ab397"), label: "Контрольные этапы" }],
     links: [
-      { href: "https://wixef.github.io/osk-ai-code-reviewer/", label: "Демо →" },
+      { href: "https://wixef.github.io/osk-ai-code-reviewer/", label: "Интерактивная проверка →" },
       { href: "https://github.com/wixef/osk-ai-code-reviewer", label: "GitHub →" }
     ]
   },
@@ -103,19 +103,19 @@ export const portfolioItems: PortfolioItem[] = [
     id: "osk-ai-support",
     title: "OSK AI Support",
     category: "AI & автоматизация",
-    description: "Прототип помощника для службы поддержки. Классифицирует обращения, подбирает информацию из базы знаний и готовит черновики ответов. Сложные случаи передаются оператору.",
+    description: "Прототип помощника для службы поддержки. Классифицирует обращения, подбирает информацию из базы знаний и готовит черновики ответов. Сложные случаи передаются оператору. Публичная страница использует синтетические данные и не отправляет сообщения.",
     caseStudy: {
       icon: asset("/works/osk-support-mark.svg"),
       accent: "support",
       role: "Командный проект · Поддержка",
       workflow: ["Обращение", "База знаний и черновик", "Решение оператора"],
       engineering: ["Поиск релевантных статей и передача контекста в LLM", "Проверка структуры и источников ответа", "Эскалация сложных обращений и подтверждение черновика оператором"],
-      contribution: "Совместный проект с Данилом Беженарём."
+      contribution: "Командная разработка · репозиторий Данила Беженаря."
     },
     stack: ["Node.js", "OpenRouter", "Knowledge Base", "Human-in-the-loop"],
     shots: [{ src: asset("/works/osk-ai-support-workspace.png"), label: "Обработка обращения и черновик ответа" }, { src: asset("/works/osk-ai-support-mobile.png"), label: "Рабочий экран на телефоне" }],
     links: [
-      { href: "https://daniilbezhenar.github.io/osk-ai-support/", label: "Демо →" },
+      { href: "https://daniilbezhenar.github.io/osk-ai-support/", label: "Интерактивная проверка →" },
       { href: "https://github.com/DaniilBezhenar/osk-ai-support", label: "GitHub →" }
     ]
   },
@@ -130,7 +130,7 @@ export const portfolioItems: PortfolioItem[] = [
       role: "Командный проект · Документы",
       workflow: ["Загрузка документа", "Извлечение и сверка", "Подтверждение и CSV"],
       engineering: ["Извлечение реквизитов и строк из PDF и изображений через OpenRouter", "Валидация сумм, обязательных полей и дубликатов", "Сверка с оригиналом и экспорт CSV после подтверждения"],
-      contribution: "Совместный проект с Данилом Беженарём."
+      contribution: "Командная разработка · репозиторий Данила Беженаря."
     },
     stack: ["Document AI", "OpenRouter", "OCR / PDF", "CSV Export"],
     shots: [{ src: asset("/works/osk-ai-documents-workspace.png"), label: "Сверка документа и выявленные расхождения" }, { src: asset("/works/osk-ai-documents-mobile.png"), label: "Мобильный экран сверки" }, { src: asset("/works/osk-ai-documents-mobile-preview.png"), label: "Просмотр оригинала" }],
@@ -265,7 +265,6 @@ export const portfolioItems: PortfolioItem[] = [
     description:
       "Коммерческий веб-проект: промо-сайт для медийного проекта. Адаптивная посадочная страница с акцентом на визуальную подачу и аудиторию автора.",
     stack: ["Landing", "Адаптив", "Наш дизайн"],
-    href: "https://kislorodmedia.ru/",
     video: asset("/works/kislorod.mp4"),
     poster: asset("/works/posters/kislorod.mp4.png")
   },

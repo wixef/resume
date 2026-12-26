@@ -7,7 +7,7 @@ type NavItem = { id: string; label: string };
 
 const items: NavItem[] = [
   { id: "hero", label: "Главная" },
-  { id: "metrics", label: "Опыт" },
+  { id: "metrics", label: "Направления" },
   { id: "about", label: "Обо мне" },
   { id: "portfolio", label: "Портфолио" },
   { id: "do", label: "AI-направления" },
@@ -68,7 +68,7 @@ export default function NavBar() {
           </span>
         </button>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           {nav.map((it) => (
             <button
               key={it.id}
@@ -91,7 +91,7 @@ export default function NavBar() {
 
         <button
           type="button"
-          className="glass-pill relative grid h-10 w-10 shrink-0 place-items-center rounded-xl md:hidden"
+          className="glass-pill relative grid h-10 w-10 shrink-0 place-items-center rounded-xl xl:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label="Открыть меню"
         >
@@ -123,7 +123,7 @@ export default function NavBar() {
       <AnimatePresence>
         {open ? (
           <motion.div
-            className="relative md:hidden"
+            className="relative xl:hidden"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
