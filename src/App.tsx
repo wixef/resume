@@ -118,7 +118,7 @@ export default function App() {
                 <div className="grid grid-cols-3 gap-2 md:gap-3">
                   <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">4+ года</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Практики разработки</div></div>
                   <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">160+</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Макетов в OSK Genesis</div></div>
-                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="whitespace-nowrap font-display text-[clamp(.85rem,1.9vw,1.8rem)] font-semibold tracking-tight text-white md:leading-[1.4]">≈500 тыс. ₽</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Доход от веб-проектов за 6 мес.</div></div>
+                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="whitespace-nowrap font-display text-[clamp(.85rem,1.9vw,1.8rem)] font-semibold tracking-tight text-white md:leading-[1.4]">≈500 тыс. ₽</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Доход от веб-проектов за год</div></div>
                 </div>
                 <div className="mt-5 flex flex-wrap items-center gap-2 md:gap-3">
                   <button type="button" onClick={() => scrollToId("portfolio")} className="rounded-full bg-white px-5 py-3.5 text-sm font-semibold text-neutral-950 transition hover:-translate-y-0.5 hover:bg-neutral-200 md:px-6 md:text-base">Посмотреть работы ↗</button>
@@ -165,7 +165,7 @@ export default function App() {
               Развиваю прикладные AI-системы: интеграции LLM с API, структурированное извлечение данных, валидация результатов и автоматизация с участием человека. В самостоятельных открытых проектах реализовал обработку логистических заявок и ревью изменений кода.
               <br />
               <br />
-              Основатель OSK Studio. Коммерческий опыт: разработка и сопровождение клиентских сайтов и интернет-магазинов. Доход от этой веб-разработки и сопровождения составил около 500 000 ₽ за полгода. Рассматриваю удалённые позиции AI Automation Engineer / Applied AI Engineer.
+              Основатель OSK Studio. Коммерческий опыт: разработка и сопровождение клиентских сайтов и интернет-магазинов. Доход от этой веб-разработки и сопровождения составил около 500 000 ₽ за год. Рассматриваю удалённые позиции AI Automation Engineer / Applied AI Engineer.
               <div className="mt-5 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/70 md:text-base">
                 <span className="font-semibold text-white/90">Образование:</span> Международный многопрофильный колледж. Среднее профессиональное, обучение продолжается (окончание в 2027 г.).
               </div>
