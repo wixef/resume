@@ -116,9 +116,9 @@ export default function App() {
               </div>
               <div className="order-3 min-w-0 lg:mt-8">
                 <div className="grid grid-cols-3 gap-2 md:gap-3">
-                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">9</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Крупных проектов</div></div>
-                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">16+</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Проектов всего</div></div>
-                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="whitespace-nowrap font-display text-[clamp(.85rem,1.9vw,1.8rem)] font-semibold tracking-tight text-white md:leading-[1.4]">AI + API</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Интеграции</div></div>
+                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">4+ года</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Практики разработки</div></div>
+                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="font-display text-[clamp(1.2rem,2.4vw,2.1rem)] font-semibold tracking-tight text-white">160+</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Макетов в OSK Genesis</div></div>
+                  <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.035] px-2.5 py-3 md:px-4 md:py-4"><div className="whitespace-nowrap font-display text-[clamp(.85rem,1.9vw,1.8rem)] font-semibold tracking-tight text-white md:leading-[1.4]">≈500 тыс. ₽</div><div className="mt-1 text-[11px] leading-snug text-white/55 md:text-xs">Доход от веб-проектов за 6 мес.</div></div>
                 </div>
                 <div className="mt-5 flex flex-wrap items-center gap-2 md:gap-3">
                   <button type="button" onClick={() => scrollToId("portfolio")} className="rounded-full bg-white px-5 py-3.5 text-sm font-semibold text-neutral-950 transition hover:-translate-y-0.5 hover:bg-neutral-200 md:px-6 md:text-base">Посмотреть работы ↗</button>
@@ -191,7 +191,7 @@ export default function App() {
         <Section
           id="portfolio"
           title="Портфолио"
-          subtitle={`Самостоятельные AI-проекты, командные разработки и клиентские веб-задачи. 16+ подтверждённых проектов; ${portfolioItems.length} карточки также включают модули, прототипы и внутренние инструменты.`}
+          subtitle={`Самостоятельные AI-системы, внутренняя экосистема OSK Studio и коммерческие веб-проекты. В портфолио представлены работающие инструменты, модули и прототипы.`}
           variant="section-portfolio"
         >
           <div role="group" aria-label="Категории портфолио" className="mb-6 flex flex-wrap items-center gap-2 md:mb-8 md:gap-3">
